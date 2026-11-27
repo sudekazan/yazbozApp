@@ -288,9 +288,15 @@ void main() {
 
     /// Alttaki çiplerden [count] seçilir; odak sıradakine geçer.
     Future<void> pick(WidgetTester tester, int count) async {
-      await tester.tap(find.bySemanticsLabel('$count el'));
+      // Küçük ekranda çipler kayan içerikte durur.
+      await tapOn(tester, find.bySemanticsLabel('$count el'));
       await tester.pumpAndSettle();
     }
+
+    Finder chipsScroll() => find.descendant(
+      of: find.byType(SingleChildScrollView),
+      matching: find.bySemanticsLabel('0 el'),
+    );
 
     Finder row(String name, String value) =>
         find.bySemanticsLabel(RegExp('^$name, aldığı el: $value'));
@@ -342,6 +348,8 @@ void main() {
       expect(find.bySemanticsLabel('0 el'), findsOneWidget);
       expect(find.bySemanticsLabel('17 el'), findsOneWidget);
       expect(find.bySemanticsLabel('18 el'), findsNothing);
+      // Yer varsa çipler tuş takımı gibi altta sabit durur.
+      expect(chipsScroll(), findsNothing);
     });
 
     testApp('toplam tutmazsa kaç olması gerektiğini söyler', (
@@ -465,7 +473,12 @@ void main() {
       );
       await tester.tap(find.text('El Ekle'));
       await tester.pumpAndSettle();
+      // Sabit alan satırlara yer bırakmayacağı için çipler kayan içerikte.
+      expect(chipsScroll(), findsOneWidget);
+      // Odaktaki satır kaymış olabilir; kimin için seçildiği yazılır.
+      expect(find.text('Uzun İsimli Oyuncu 1 kaç el aldı?'), findsOneWidget);
       await pick(tester, 17);
+      expect(find.text('Uzun İsimli Oyuncu 2 kaç el aldı?'), findsOneWidget);
       await pick(tester, 0);
       expect(row('Oyuncu 3', '0'), findsOneWidget);
       for (final chip in [0, 17]) {

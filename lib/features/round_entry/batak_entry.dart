@@ -99,17 +99,42 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
     BatakSuit.spades => l10n.suitSpades,
   };
 
-  @override
-  Widget buildKeypad(BuildContext context) {
+  /// Çipler altta sabit dursun mu? Küçük ekranda ve büyük yazıda sabit
+  /// alan satırlara yer bırakmayacaksa çipler satırların altına, kayan
+  /// içeriğe alınır.
+  bool _pickerFixed(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final rows = _ChipLayout.of(
+      media.size.width - 2 * AppSpacing.screen,
+      _perDeal + 1,
+    ).rows;
+    final line = media.textScaler.scale(
+      Theme.of(context).textTheme.bodyMedium?.fontSize ?? AppSpacing.md,
+    );
+    // Sayaç ve Kaydet yazısı büyük yazıda ikişer satıra çıkabilir.
+    final footer =
+        rows * (AppSizes.keypadKeyHeight + AppSpacing.xxs) + line * 4;
+    final available = media.size.height - media.padding.vertical;
+    return footer <= available * AppSizes.entryPickerMaxHeightFactor;
+  }
+
+  /// Sayaç ve 0…el sayısı çipleri. Altta sabitken kimin için seçildiğini
+  /// odaktaki satır gösterir (çerçeve ve imleç), yer kalsın diye başlık
+  /// sadece ekran okuyucuya söylenir. Kayan içerikteyken satır görünmeyebilir;
+  /// başlık ([showTitle]) yazılır.
+  Widget _picker(BuildContext context, {required bool showTitle}) {
     final l10n = AppLocalizations.of(context);
     final focus = _fields.focus;
     final entry = _fields.entries[focus];
-    // Kimin için seçildiğini odaktaki satır gösterir (çerçeve ve imleç);
-    // küçük ekranda yer kalsın diye başlık sadece ekran okuyucuya söylenir.
+    final title = l10n.tricksPickerTitle(unitNames[focus]);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (showTitle)
+          ExcludeSemantics(
+            child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+          ),
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.xs),
           child: _TricksCounter(
@@ -119,7 +144,7 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
         ),
         Semantics(
           container: true,
-          label: l10n.tricksPickerTitle(unitNames[focus]),
+          label: title,
           child: _TrickChips(
             max: _perDeal,
             selected: entry.isEmpty ? null : entry.value,
@@ -129,6 +154,10 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
       ],
     );
   }
+
+  @override
+  Widget? buildKeypad(BuildContext context) =>
+      _pickerFixed(context) ? _picker(context, showTitle: false) : null;
 
   @override
   Widget buildBody(BuildContext context) {
@@ -201,6 +230,10 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
                   points: points == null ? '–' : formatPoints(points[unit]),
                   onTap: () => change(() => _fields.focusOn(context, unit)),
                 ),
+              if (!_pickerFixed(context)) ...[
+                const SizedBox(height: AppSpacing.sm),
+                _picker(context, showTitle: true),
+              ],
             ],
           ),
         ),
@@ -379,25 +412,14 @@ class _TrickChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      const gap = AppSpacing.xxs;
-      final count = max + 1;
-      final fit =
-          ((constraints.maxWidth + gap) / (AppSizes.minTouchTarget + gap))
-              .floor()
-              .clamp(1, count);
-      final rows = (count / fit).ceil();
-      final columns = (count / rows).ceil();
-      // Tam sayıya yuvarlanır ki kayan nokta artığı son çipi alt satıra
-      // atmasın.
-      final width = ((constraints.maxWidth - gap * (columns - 1)) / columns)
-          .floorToDouble();
+      final layout = _ChipLayout.of(constraints.maxWidth, max + 1);
       return Wrap(
-        spacing: gap,
-        runSpacing: gap,
+        spacing: _ChipLayout.gap,
+        runSpacing: _ChipLayout.gap,
         children: [
           for (var value = 0; value <= max; value++)
             SizedBox(
-              width: math.max(width, AppSizes.minTouchTarget),
+              width: layout.width,
               child: _TrickChip(
                 value: value,
                 selected: selected == value,
@@ -408,6 +430,29 @@ class _TrickChips extends StatelessWidget {
       );
     },
   );
+}
+
+/// Çip ızgarasının ölçüsü: genişliğe sığan sütun (çip 48 dp'den dar
+/// olmaz), dengeli satırlar ve çip genişliği.
+class _ChipLayout {
+  const _ChipLayout._(this.rows, this.width);
+
+  factory _ChipLayout.of(double maxWidth, int count) {
+    final fit = ((maxWidth + gap) / (AppSizes.minTouchTarget + gap))
+        .floor()
+        .clamp(1, count);
+    final rows = (count / fit).ceil();
+    final columns = (count / rows).ceil();
+    // Tam sayıya yuvarlanır ki kayan nokta artığı son çipi alt satıra
+    // atmasın.
+    final width = ((maxWidth - gap * (columns - 1)) / columns).floorToDouble();
+    return _ChipLayout._(rows, math.max(width, AppSizes.minTouchTarget));
+  }
+
+  static const double gap = AppSpacing.xxs;
+
+  final int rows;
+  final double width;
 }
 
 class _TrickChip extends ConsumerWidget {
