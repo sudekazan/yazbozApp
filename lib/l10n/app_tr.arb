@@ -253,7 +253,7 @@
   "@setupPlayersTitle": {
     "description": "Oyuncu listesinin başlığı."
   },
-  "setupPlayersHint": "Oturma sırasına göre sürükle.",
+  "setupPlayersHint": "Oturma sırasına göre dizmek için soldaki noktalardan tutup sürükle.",
   "@setupPlayersHint": {
     "description": "Oyuncu listesinin açıklaması."
   },
