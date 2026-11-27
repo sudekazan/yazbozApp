@@ -1559,11 +1559,11 @@
   "@okeyFinishOkey": {
     "description": "Okey: el girişindeki bitiş türü."
   },
-  "okeyFinishPairs": "Çifte",
+  "okeyFinishPairs": "Çift dizerek",
   "@okeyFinishPairs": {
     "description": "Okey: el girişindeki bitiş türü."
   },
-  "okeyFinishOkeyPairs": "Okey atarak çifte",
+  "okeyFinishOkeyPairs": "Çift dizip okey atarak",
   "@okeyFinishOkeyPairs": {
     "description": "Okey: el girişindeki bitiş türü."
   },

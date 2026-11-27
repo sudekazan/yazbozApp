@@ -161,6 +161,39 @@ void main() {
       );
     });
 
+    testApp('küçük ekran ve büyük yazıda bitiş seçenekleri taşmaz', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await pumpApp(
+        tester,
+        db: db,
+        location: AppRoutes.game(id),
+        size: const Size(320, 568),
+        textScale: 2,
+      );
+      await tester.tap(find.text('El Ekle'));
+      await tester.pumpAndSettle();
+      for (final label in [
+        'Normal',
+        'Okey atarak',
+        'Çift dizerek',
+        'Çift dizip okey atarak',
+      ]) {
+        await tapOn(tester, inSheet(label));
+        await tester.pumpAndSettle();
+      }
+      await tapOn(tester, inSheet('Kimse bitiremedi'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+
     testApp('eşlide bitiş puanı rakip takımdan düşer', (tester, db) async {
       final id = await createGame(
         db,
