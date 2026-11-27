@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_dimensions.dart';
+import '../../core/theme/app_typography.dart';
 import '../../domain/models/round.dart';
 import '../../domain/rules/pisti_rules.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -105,6 +106,45 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
     _Counter.pisti || _Counter.jackPisti => PistiCounts.maxPisti,
     _Counter.aces || _Counter.jacks => PistiCounts.cardsPerRank,
   };
+
+  /// Destedeki 4 astan (ya da valeden) henüz yazılmayan; eksiyse fazla.
+  int _left(_Counter counter) =>
+      PistiCounts.cardsPerRank - _counts.fold(0, (sum, c) => sum + c[counter]!);
+
+  /// As ve vale başlığının yanındaki canlı "kalan: 1 as" göstergesi.
+  Widget? _leftIndicator(AppLocalizations l10n, _Counter counter) {
+    final aces = counter == _Counter.aces;
+    if (!aces && counter != _Counter.jacks) return null;
+    final theme = Theme.of(context);
+    final left = _left(counter);
+    if (left >= 0) {
+      return Text(
+        aces ? l10n.pistiAcesLeft(left) : l10n.pistiJacksLeft(left),
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+          fontFeatures: AppTypography.tabularFigures,
+        ),
+      );
+    }
+    final color = theme.colorScheme.error;
+    return Semantics(
+      liveRegion: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.error_outline, color: color, size: AppSizes.iconSmall),
+          const SizedBox(width: AppSpacing.xxs),
+          Text(
+            aces ? l10n.pistiAcesOver(-left) : l10n.pistiJacksOver(-left),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: color,
+              fontFeatures: AppTypography.tabularFigures,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   void _setCount(_Counter counter, int unit, int value) => change(() {
     _counts[unit][counter] = value;
@@ -252,6 +292,7 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
           hint: l10n.perItem(_counterPoints(counter)),
           // Pişti olmayan el de olur; as ve valeler her elde dağılır.
           optional: counter == _Counter.pisti || counter == _Counter.jackPisti,
+          trailing: _leftIndicator(l10n, counter),
           child: Row(
             children: [
               for (var unit = 0; unit < _units; unit++) ...[

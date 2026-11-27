@@ -1388,6 +1388,42 @@
   "@pistiJacksQuestion": {
     "description": "Pişti: vale sayacının başlığı."
   },
+  "pistiAcesLeft": "kalan: {count} as",
+  "@pistiAcesLeft": {
+    "description": "Pişti: destede 4 astan henüz yazılmayanlar.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiJacksLeft": "kalan: {count} vale",
+  "@pistiJacksLeft": {
+    "description": "Pişti: destede 4 valeden henüz yazılmayanlar.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiAcesOver": "{count} as fazla",
+  "@pistiAcesOver": {
+    "description": "Pişti: yazılan aslar 4'ü geçti.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiJacksOver": "{count} vale fazla",
+  "@pistiJacksOver": {
+    "description": "Pişti: yazılan valeler 4'ü geçti.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pistiMajorityQuestion": "En çok kart kimde?",
   "@pistiMajorityQuestion": {
     "description": "Pişti: kart çoğunluğu seçiminin başlığı."

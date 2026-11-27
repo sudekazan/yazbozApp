@@ -290,6 +290,26 @@ void main() {
       }
     });
 
+    testApp('as ve valede kalan ve fazla canlı görünür', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        two,
+      );
+      await openEntry(tester, db, id);
+      expect(find.text('kalan: 4 as'), findsOneWidget);
+      expect(find.text('kalan: 4 vale'), findsOneWidget);
+
+      await tapOn(tester, find.byTooltip('Ayşe: As artır'));
+      // Mehmet'in ası 4'ten kalanla doldu.
+      expect(find.text('kalan: 0 as'), findsOneWidget);
+
+      await tapOn(tester, find.byTooltip('Mehmet: As artır'));
+      expect(find.text('1 as fazla'), findsOneWidget);
+      expect(find.text('kalan: 4 vale'), findsOneWidget);
+    });
+
     testApp('doğrudan puan girilebilir', (tester, db) async {
       final id = await createGame(
         db,
