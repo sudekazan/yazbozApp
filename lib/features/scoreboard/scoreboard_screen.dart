@@ -242,7 +242,26 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
     if (!mounted) return;
     if (load is GameLoaded && load.snapshot.status.isFinished) {
       context.go(AppRoutes.gameOver(_game.id));
+      return;
     }
+    if (roundId == null) await _showEditTipOnce();
+  }
+
+  /// İlk el kaydedilince "Düzeltmek için satıra dokun" ipucu bir kez görünür;
+  /// gösterildiği ayarlarda saklanır.
+  Future<void> _showEditTipOnce() async {
+    final repo = ref.read(settingsRepositoryProvider);
+    final settings = await repo.load();
+    if (settings.editHintShown || !mounted) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).editRoundTip),
+          persist: false,
+        ),
+      );
+    await repo.save(settings.copyWith(editHintShown: true));
   }
 
   Future<void> _undo() async {

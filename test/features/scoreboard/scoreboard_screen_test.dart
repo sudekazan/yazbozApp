@@ -5,6 +5,7 @@ import 'package:yazboz/core/router/app_router.dart';
 import 'package:yazboz/data/db/app_database.dart';
 import 'package:yazboz/data/repositories/game_models.dart';
 import 'package:yazboz/data/repositories/game_repository.dart';
+import 'package:yazboz/data/repositories/settings_repository.dart';
 import 'package:yazboz/domain/models/game_config.dart';
 import 'package:yazboz/domain/rules/free_rules.dart';
 import 'package:yazboz/domain/rules/okey101_rules.dart';
@@ -79,6 +80,39 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Henüz el yok'), findsOneWidget); // başlık altı
+  });
+
+  testApp('ilk el kaydedilince düzeltme ipucu bir kez görünür', (
+    tester,
+    db,
+  ) async {
+    final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+    await openGame(tester, db, id);
+
+    Future<void> addRound() async {
+      await tester.tap(addRoundButton());
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.bySemanticsLabel('Sayı tuşları'),
+          matching: find.text('5'),
+        ),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Eli Kaydet'));
+      await tester.pumpAndSettle();
+    }
+
+    await addRound();
+    expect(find.text('Düzeltmek için satıra dokun'), findsOneWidget);
+    expect((await SettingsRepository(db).load()).editHintShown, isTrue);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Düzeltmek için satıra dokun'), findsNothing);
+
+    await addRound();
+    expect(find.text('Düzeltmek için satıra dokun'), findsNothing);
+    expect((await snapshotOf(db, id)).rounds, hasLength(2));
   });
 
   testApp('rehberin orta adımı şablona göre değişir', (tester, db) async {

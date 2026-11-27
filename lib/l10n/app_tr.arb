@@ -1029,6 +1029,10 @@
   "@editRoundHint": {
     "description": "Ele dokununca ne olacağı (ekran okuyucu)."
   },
+  "editRoundTip": "Düzeltmek için satıra dokun",
+  "@editRoundTip": {
+    "description": "İlk el kaydedilince bir kez görünen ipucu (snackbar)."
+  },
   "errorTricksTotal": "Toplam el sayısı {expected} olmalı, şu an {actual}.",
   "@errorTricksTotal": {
     "description": "Batak: el sayıları toplamı tutmuyor.",
