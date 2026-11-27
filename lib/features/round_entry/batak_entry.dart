@@ -102,35 +102,31 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
   @override
   Widget buildKeypad(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final focus = _fields.focus;
     final entry = _fields.entries[focus];
-    final title = l10n.tricksPickerTitle(unitNames[focus]);
-    return Semantics(
-      container: true,
-      label: title,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-            child: ExcludeSemantics(
-              child: Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
+    // Kimin için seçildiğini odaktaki satır gösterir (çerçeve ve imleç);
+    // küçük ekranda yer kalsın diye başlık sadece ekran okuyucuya söylenir.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+          child: _TricksCounter(
+            left: _perDeal - _tricks.fold(0, (sum, t) => sum + t),
+            total: _perDeal,
           ),
-          _TrickChips(
+        ),
+        Semantics(
+          container: true,
+          label: l10n.tricksPickerTitle(unitNames[focus]),
+          child: _TrickChips(
             max: _perDeal,
             selected: entry.isEmpty ? null : entry.value,
             onPick: _pick,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -315,6 +311,53 @@ class _TricksRow extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Canlı sayaç: "Dağıtılacak: 3 el kaldı". Toplam aşılınca hata renginde
+/// ikonla "2 el fazla" der; renge dayanmaz.
+class _TricksCounter extends StatelessWidget {
+  const _TricksCounter({required this.left, required this.total});
+
+  /// Dağıtımdan henüz yazılmayan el; eksiyse fazla yazılan.
+  final int left;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final over = left < 0;
+    final color = over ? scheme.error : scheme.onSurfaceVariant;
+    final text = over
+        ? l10n.tricksOver(-left, total)
+        : left == 0
+        ? l10n.tricksAllDealt
+        : l10n.tricksRemaining(left);
+    return Semantics(
+      liveRegion: true,
+      label: text,
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (over) ...[
+            Icon(Icons.error_outline, color: color, size: AppSizes.iconSmall),
+            const SizedBox(width: AppSpacing.xxs),
+          ],
+          Flexible(
+            child: Text(
+              text,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: color,
+                fontFeatures: AppTypography.tabularFigures,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

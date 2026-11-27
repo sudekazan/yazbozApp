@@ -314,15 +314,19 @@ void main() {
         await tapOn(tester, find.byTooltip('İhaleyi artır'));
       }
       // Odak Ayşe'de başlar; her seçimde sıradakine geçer.
-      expect(find.text('Ayşe kaç el aldı?'), findsOneWidget);
+      expect(find.bySemanticsLabel('Ayşe kaç el aldı?'), findsOneWidget);
+      expect(find.text('Dağıtılacak: 13 el kaldı'), findsOneWidget);
       await pick(tester, 2);
-      expect(find.text('Mehmet kaç el aldı?'), findsOneWidget);
+      expect(find.bySemanticsLabel('Mehmet kaç el aldı?'), findsOneWidget);
+      expect(find.text('Dağıtılacak: 11 el kaldı'), findsOneWidget);
       await pick(tester, 3);
+      expect(find.text('Dağıtılacak: 8 el kaldı'), findsOneWidget);
       expect(row('Can', 'boş'), findsOneWidget);
       await pick(tester, 7);
       expect(find.text('İhale 8 · battı'), findsOneWidget);
       // Can'a kalan 1 el kendiliğinden yazılır.
       expect(row('Can', '1, kalan eller yazıldı'), findsOneWidget);
+      expect(find.text('Dağıtılacak el kalmadı'), findsOneWidget);
       await save(tester);
       expect((await onlyRound(db, id)).round.result.points, [2, 3, -8, 1]);
     });
@@ -361,6 +365,8 @@ void main() {
       // Son oyuncu elle seçilince artık kendiliğinden dolmaz: 1 + 0 + 17.
       await focusRow(tester, 'Can');
       await pick(tester, 17);
+      // Kaydetmeden önce sayaç fazlayı söyler.
+      expect(find.text('1 el fazla, toplam 17 olmalı'), findsOneWidget);
       await save(tester);
       expect(
         find.text('Toplam el sayısı 17 olmalı, şu an 18.'),

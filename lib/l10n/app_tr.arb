@@ -1552,6 +1552,31 @@
       }
     }
   },
+  "tricksRemaining": "Dağıtılacak: {count} el kaldı",
+  "@tricksRemaining": {
+    "description": "Batak: canlı sayaç; dağıtımdaki elden henüz yazılmayan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksAllDealt": "Dağıtılacak el kalmadı",
+  "@tricksAllDealt": {
+    "description": "Batak: canlı sayaç; yazılan eller toplamı tam tutuyor."
+  },
+  "tricksOver": "{count} el fazla, toplam {total} olmalı",
+  "@tricksOver": {
+    "description": "Batak: canlı sayaç; yazılan eller toplamı dağıtımı aşıyor.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tricksAutoFilled": "kalan eller yazıldı",
   "@tricksAutoFilled": {
     "description": "Batak: son oyuncuya kalan el sayısı kendiliğinden yazıldı; değiştirilebilir."
