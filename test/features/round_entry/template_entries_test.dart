@@ -254,11 +254,13 @@ void main() {
       expect(find.textContaining('Kart çoğunluğunu alanı seç'), findsOneWidget);
 
       // Kart çoğunluğu: Ayşe, Sinek 2: Mehmet, Karo 10: Ayşe.
-      await tapOn(tester, inSheet('Ayşe', 4));
+      Finder tile(String name, int index) =>
+          find.widgetWithText(ChoiceTile, name).at(index);
+      await tapOn(tester, tile('Ayşe', 0));
       await save(tester);
       expect(find.text('Sinek 2\'yi alanı seç.'), findsOneWidget);
-      await tapOn(tester, inSheet('Mehmet', 5));
-      await tapOn(tester, inSheet('Ayşe', 6));
+      await tapOn(tester, tile('Mehmet', 1));
+      await tapOn(tester, tile('Ayşe', 2));
       await save(tester);
 
       final input = (await onlyRound(db, id)).round.input as PistiCountInput;
@@ -279,8 +281,8 @@ void main() {
       );
       await openEntry(tester, db, id);
       for (final label in [
-        '1. adım: Kaç pişti yaptı?, varsa, her biri +10',
-        '2. adım: Kaç vale piştisi yaptı?, varsa, her biri +20',
+        '1. adım: Kaç pişti yaptı?, her biri +10',
+        '2. adım: Kaç vale piştisi yaptı?, her biri +20',
         '3. adım: Kaç as aldı?, her biri +2 · kalan: 4 as',
         '4. adım: Kaç vale aldı?, her biri +1 · kalan: 4 vale',
         '5. adım: En çok kart kimde?, +3',
@@ -358,6 +360,36 @@ void main() {
       // As 4'ü geçince puan gösterilmez.
       await tapOn(tester, find.byTooltip('Mehmet: As artır'));
       expect(preview('–'), findsNWidgets(2));
+    });
+
+    testApp('SE boyutunda ve büyük yazıda eşli oyunda taşmaz', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        four,
+        mode: PlayMode.pairs,
+      );
+      await pumpApp(
+        tester,
+        db: db,
+        location: AppRoutes.game(id),
+        size: const Size(375, 667),
+        textScale: 2,
+      );
+      await tester.tap(find.text('El Ekle'));
+      await tester.pumpAndSettle();
+      // Fazla as uyarısı da sığar.
+      for (var i = 0; i < 4; i++) {
+        await tapOn(tester, find.byTooltip('Ayşe & Zeynep: As artır'));
+      }
+      await tapOn(tester, find.byTooltip('Mehmet & Can: As artır'));
+      expect(tester.takeException(), isNull);
+      await tapOn(tester, find.text('Puanı yaz'));
+      expect(tester.takeException(), isNull);
     });
 
     testApp('doğrudan puan girilebilir', (tester, db) async {

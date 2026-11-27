@@ -286,8 +286,6 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
           step: counter.index + 1,
           label: _counterQuestion(l10n, counter),
           hint: _counterHint(l10n, counter),
-          // Pişti olmayan el de olur; as ve valeler her elde dağılır.
-          optional: counter == _Counter.pisti || counter == _Counter.jackPisti,
           child: _counterRow(l10n, counter),
         ),
       EntrySection(
@@ -334,9 +332,13 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   }
 
   /// Sütun başına bir sayaç; as ve vale 4'ü geçerse altında uyarı.
+  ///
+  /// Sütun adları yalnız ilk sayaçta yazar (küçük ekranda kaydırma azalsın);
+  /// alttaki "Bu elin puanları" aynı sırayla adları hep gösterir.
   Widget _counterRow(AppLocalizations l10n, _Counter counter) {
     final theme = Theme.of(context);
     final over = _overLimit(l10n, counter);
+    final showNames = counter == _Counter.values.first;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -347,14 +349,15 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
               Expanded(
                 child: Column(
                   children: [
-                    Text(
-                      unitNames[unit],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                    if (showNames)
+                      Text(
+                        unitNames[unit],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: NumberStepper(
