@@ -456,13 +456,21 @@
   "@rulesTitle": {
     "description": "Kural ayarları bölümü."
   },
-  "rulesDefaultSubtitle": "Varsayılan değerler",
+  "rulesDefaultSubtitle": "Standart kurallar",
   "@rulesDefaultSubtitle": {
     "description": "Kurallar değiştirilmediyse."
   },
-  "rulesChangedSubtitle": "Değiştirildi",
+  "rulesChangedSubtitle": "Bazı kurallar değiştirildi",
   "@rulesChangedSubtitle": {
     "description": "Kurallar değiştirildiyse."
+  },
+  "editRulesButton": "Kuralları Değiştir",
+  "@editRulesButton": {
+    "description": "Kurulumda kapalı Kurallar bölümünü açan buton."
+  },
+  "hideRulesButton": "Kuralları Gizle",
+  "@hideRulesButton": {
+    "description": "Kurulumda açık Kurallar bölümünü kapatan buton."
   },
   "ruleNumberError": "Geçerli bir sayı gir.",
   "@ruleNumberError": {

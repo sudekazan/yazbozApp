@@ -296,7 +296,9 @@ void main() {
       db,
     ) async {
       await openSetup(tester, db, GameTemplate.okey);
-      await tester.tap(find.text('Kurallar'));
+      expect(find.text('Standart kurallar'), findsOneWidget);
+      await tester.ensureVisible(find.text('Kuralları Değiştir'));
+      await tester.tap(find.text('Kuralları Değiştir'));
       await tester.pumpAndSettle();
       final field = find.byKey(const ValueKey('rule-startingPoints'));
       await tester.ensureVisible(field);
@@ -310,6 +312,45 @@ void main() {
       await start(tester);
       expect((await createdGame(db)).rules.toJson()['startingPoints'], 15);
     });
+
+    testApp('kurallar kapalı başlar, açılıp kapanır', (tester, db) async {
+      await openSetup(tester, db, GameTemplate.okey);
+      final field = find.byKey(const ValueKey('rule-startingPoints'));
+      expect(field.hitTestable(), findsNothing);
+      await tester.ensureVisible(find.text('Kuralları Değiştir'));
+      await tester.tap(find.text('Kuralları Değiştir'));
+      await tester.pumpAndSettle();
+      expect(field.hitTestable(), findsOneWidget);
+      await tester.ensureVisible(find.text('Kuralları Gizle'));
+      await tester.tap(find.text('Kuralları Gizle'));
+      await tester.pumpAndSettle();
+      expect(field.hitTestable(), findsNothing);
+    });
+
+    testApp('kapalı kurallarda hata varsa başlatınca bölüm açılıp alana '
+        'odaklanılır', (tester, db) async {
+      await openSetup(tester, db, GameTemplate.okey);
+      await tester.ensureVisible(find.text('Kuralları Değiştir'));
+      await tester.tap(find.text('Kuralları Değiştir'));
+      await tester.pumpAndSettle();
+      final field = find.byKey(const ValueKey('rule-indicator'));
+      await tester.ensureVisible(field);
+      await tester.enterText(field, '');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Kuralları Gizle'));
+      await tester.tap(find.text('Kuralları Gizle'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bazı kurallar değiştirildi'), findsOneWidget);
+
+      await start(tester);
+      expect(await db.select(db.games).get(), isEmpty);
+      expect(field.hitTestable(), findsOneWidget);
+      final editable = tester.widget<EditableText>(
+        find.descendant(of: field, matching: find.byType(EditableText)),
+      );
+      expect(editable.focusNode.hasFocus, isTrue);
+      expect(find.text('Geçerli bir sayı gir.'), findsOneWidget);
+    });
   });
 
   testApp('küçük ekranda büyük yazıyla taşma olmaz', (tester, db) async {
@@ -321,6 +362,9 @@ void main() {
       textScale: 2,
     );
     await tester.tap(find.text('Eşli'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Kuralları Değiştir'));
+    await tester.tap(find.text('Kuralları Değiştir'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
