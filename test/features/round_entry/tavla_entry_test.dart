@@ -6,6 +6,7 @@ import 'package:yazboz/data/repositories/game_models.dart';
 import 'package:yazboz/data/repositories/game_repository.dart';
 import 'package:yazboz/domain/models/game_config.dart';
 import 'package:yazboz/domain/rules/tavla_rules.dart';
+import 'package:yazboz/features/round_entry/entry_widgets.dart';
 
 import '../../helpers.dart';
 
@@ -48,6 +49,17 @@ Finder inSheet(String text) => find
     .descendant(of: find.byType(BottomSheet), matching: find.text(text))
     .first;
 
+/// [label] yazan seçim düğmesindeki puan metni.
+String tileValue(WidgetTester tester, String label) {
+  final texts = tester.widgetList<Text>(
+    find.descendant(
+      of: find.widgetWithText(ChoiceTile, label),
+      matching: find.byType(Text),
+    ),
+  );
+  return texts.map((t) => t.data).firstWhere((d) => d != label)!;
+}
+
 void main() {
   testApp('bölümler adım numarasıyla başlar', (tester, db) async {
     final id = await tavlaGame(db, const TavlaRuleSet());
@@ -89,5 +101,64 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 · Nasıl kazandı?'), findsOneWidget);
     expect(find.textContaining('değiştirmezsen'), findsNothing);
+  });
+
+  testApp('Normal ve Mars kazananın alacağı puanı kurallardan yazar', (
+    tester,
+    db,
+  ) async {
+    final id = await tavlaGame(
+      db,
+      const TavlaRuleSet(normalPoints: 3, marsPoints: 5),
+    );
+    await openEntry(tester, db, id);
+    expect(tileValue(tester, 'Normal'), '3 puan');
+    expect(tileValue(tester, 'Mars'), '5 puan');
+  });
+
+  testApp('küp düğmeleri seçilen galibiyetle çarpılmış puanı yazar', (
+    tester,
+    db,
+  ) async {
+    final id = await tavlaGame(db, const TavlaRuleSet(doublingCube: true));
+    await openEntry(tester, db, id);
+    expect(tileValue(tester, 'x4'), '4 puan');
+    await tapOn(tester, inSheet('Mars'));
+    expect(tileValue(tester, 'x4'), '8 puan');
+    expect(tileValue(tester, 'x64'), '128 puan');
+
+    await tapOn(tester, inSheet('x4'));
+    expect(tileValue(tester, 'Mars'), '8 puan');
+    expect(tileValue(tester, 'Normal'), '4 puan');
+  });
+
+  testApp('sığdığında Normal ve Mars yan yana durur', (tester, db) async {
+    final id = await tavlaGame(db, const TavlaRuleSet(doublingCube: true));
+    // Test fontunda her harf kare çizilir; gerçek fontta 320 dp yeter.
+    await openEntry(tester, db, id, size: const Size(600, 900));
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getTopLeft(find.widgetWithText(ChoiceTile, 'Mars')).dy,
+      tester.getTopLeft(find.widgetWithText(ChoiceTile, 'Normal')).dy,
+    );
+  });
+
+  testApp('SE boyutu ve büyük yazıda düğmeler alt alta dizilir, taşmaz', (
+    tester,
+    db,
+  ) async {
+    final id = await tavlaGame(db, const TavlaRuleSet(doublingCube: true));
+    await openEntry(tester, db, id, size: const Size(320, 568), textScale: 2);
+    await tapOn(tester, inSheet('Mehmet'));
+    await tapOn(tester, find.textContaining('Mars\n'));
+    await tapOn(tester, find.textContaining('x64'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    // Puan adın altına iner, ad kısalmaz.
+    expect(find.text('x64\n128 puan'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.textContaining('Mars\n')).dy,
+      greaterThan(tester.getTopLeft(find.textContaining('Normal\n')).dy),
+    );
   });
 }
