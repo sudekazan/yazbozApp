@@ -1410,13 +1410,13 @@
   "@majorityTie": {
     "description": "Pişti: kart sayıları eşit."
   },
-  "bidderLabel": "İhaleyi alan",
+  "bidderLabel": "İhaleyi kim aldı?",
   "@bidderLabel": {
-    "description": "Batak: ihaleyi alan seçimi."
+    "description": "Batak: ihaleyi alan seçimi (bölüm başlığı, soru)."
   },
-  "bidLabel": "İhale",
+  "bidLabel": "İhale kaç?",
   "@bidLabel": {
-    "description": "Batak: ihale miktarı."
+    "description": "Batak: ihale miktarı (bölüm başlığı, soru)."
   },
   "bidRange": "{min}–{max}",
   "@bidRange": {
@@ -1438,13 +1438,9 @@
   "@increaseBid": {
     "description": "Batak: ihale artırma etiketi."
   },
-  "trumpLabel": "Koz",
+  "trumpLabel": "Koz hangisi?",
   "@trumpLabel": {
-    "description": "Batak: koz seçimi."
-  },
-  "optionalHint": "isteğe bağlı",
-  "@optionalHint": {
-    "description": "İsteğe bağlı alan açıklaması."
+    "description": "Batak: koz seçimi (bölüm başlığı, soru; puanı etkilemez)."
   },
   "entrySectionStep": "{step} · ",
   "@entrySectionStep": {
@@ -1492,9 +1488,9 @@
   "@suitSpades": {
     "description": "Kart rengi."
   },
-  "tricksLabel": "Alınan eller",
+  "tricksLabel": "Kaç el aldı?",
   "@tricksLabel": {
-    "description": "Batak: el sayıları bölümü."
+    "description": "Batak: el sayıları bölümü (bölüm başlığı, soru)."
   },
   "tricksTotalHint": "toplam {total}",
   "@tricksTotalHint": {

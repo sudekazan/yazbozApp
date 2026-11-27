@@ -325,7 +325,12 @@ void main() {
         ['Ayşe', 'Mehmet', 'Can'],
       );
       await openEntry(tester, db, id);
-      expect(find.text('İhaleyi alan'), findsNothing);
+      expect(
+        find.textContaining('İhaleyi kim aldı?', findRichText: true),
+        findsNothing,
+      );
+      // Tek bölüm olduğundan adım numarası yok.
+      expect(find.bySemanticsLabel(RegExp(r'^Kaç el aldı\?')), findsOneWidget);
       await tapOn(tester, find.byTooltip('Ayşe el sayısını artır'));
       // Son oyuncu elle değiştirilince artık kendiliğinden dolmaz:
       // 1 + 0 + 17 = 18.
@@ -340,6 +345,33 @@ void main() {
       expect(
         find.text('Toplam el sayısı 17 olmalı, şu an 19.'),
         findsOneWidget,
+      );
+    });
+
+    testApp('ihalelide bölümler numaralı soru, koz en altta ve varsa', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.batak,
+        const BatakRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      final steps = [
+        find.bySemanticsLabel('1. adım: İhaleyi kim aldı?'),
+        find.bySemanticsLabel(RegExp(r'^2\. adım: İhale kaç\?')),
+        find.bySemanticsLabel(RegExp(r'^3\. adım: Kaç el aldı\?')),
+        find.bySemanticsLabel('4. adım: Koz hangisi?, varsa'),
+      ];
+      for (final step in steps) {
+        expect(step, findsOneWidget);
+      }
+      // Koz puanı etkilemediği için el sayılarının altında.
+      expect(
+        tester.getTopLeft(steps[3]).dy,
+        greaterThan(tester.getTopLeft(steps[2]).dy),
       );
     });
 

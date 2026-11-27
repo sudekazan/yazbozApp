@@ -88,6 +88,7 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
       children: [
         if (_bidding) ...[
           EntrySection(
+            step: 1,
             label: l10n.bidderLabel,
             child: ChoiceGrid(
               columns: 2,
@@ -102,6 +103,7 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
             ),
           ),
           EntrySection(
+            step: 2,
             label: l10n.bidLabel,
             hint: l10n.bidRange(_rules.minBid, _perDeal),
             child: Align(
@@ -116,24 +118,10 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
               ),
             ),
           ),
-          EntrySection(
-            label: l10n.trumpLabel,
-            hint: l10n.optionalHint,
-            child: ChoiceGrid(
-              columns: 4,
-              children: [
-                for (final suit in BatakSuit.values)
-                  ChoiceTile(
-                    label: _suitLabel(l10n, suit),
-                    selected: _trump == suit,
-                    onTap: () =>
-                        change(() => _trump = _trump == suit ? null : suit),
-                  ),
-              ],
-            ),
-          ),
         ],
         EntrySection(
+          // Düz Batak'ta tek bölüm var; numara verilmez.
+          step: _bidding ? 3 : null,
           label: l10n.tricksLabel,
           hint: l10n.tricksTotalHint(_perDeal),
           child: Column(
@@ -205,6 +193,25 @@ class _BatakEntryState extends RoundFormState<BatakEntry> {
             ],
           ),
         ),
+        // Koz puanı etkilemez; bilgi için en altta.
+        if (_bidding)
+          EntrySection(
+            step: 4,
+            label: l10n.trumpLabel,
+            optional: true,
+            child: ChoiceGrid(
+              columns: 4,
+              children: [
+                for (final suit in BatakSuit.values)
+                  ChoiceTile(
+                    label: _suitLabel(l10n, suit),
+                    selected: _trump == suit,
+                    onTap: () =>
+                        change(() => _trump = _trump == suit ? null : suit),
+                  ),
+              ],
+            ),
+          ),
       ],
     );
   }
