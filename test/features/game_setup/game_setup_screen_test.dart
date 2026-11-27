@@ -274,6 +274,16 @@ void main() {
       expect((await createdGame(db)).rules.toJson()['target'], 7);
     });
 
+    testApp('Batak modunun ne demek olduğu altında yazar', (tester, db) async {
+      await openSetup(tester, db, GameTemplate.batak);
+      expect(find.textContaining('İhaleyi alan, tutturursa'), findsOneWidget);
+      await tester.ensureVisible(find.text('Düz Batak'));
+      await tester.tap(find.text('Düz Batak'));
+      await tester.pumpAndSettle();
+      expect(find.text('Herkes aldığı el kadar puan yazar.'), findsOneWidget);
+      expect(find.textContaining('İhaleyi alan, tutturursa'), findsNothing);
+    });
+
     testApp('Batakta hedef puanla oynanırken hedef zorunlu', (
       tester,
       db,

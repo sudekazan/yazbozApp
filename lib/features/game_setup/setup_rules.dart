@@ -72,6 +72,17 @@ class SetupTemplateOptions extends StatelessWidget {
             selected: {rules['mode']! as String},
             onSelectionChanged: (s) => onRule('mode', s.single),
           ),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xxs),
+            child: Text(
+              rules['mode'] == 'plain'
+                  ? l10n.batakPlainHint
+                  : l10n.batakBiddingHint,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
           const SizedBox(height: AppSpacing.lg),
           FieldLabel(l10n.gameLengthLabel),
           SegmentedButton<String>(
