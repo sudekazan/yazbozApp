@@ -44,7 +44,13 @@ Future<void> openEntry(WidgetTester tester) async {
 }
 
 Future<void> save(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+  // Yeni elde "Eli Kaydet", düzenlenen elde "Değişikliği Kaydet".
+  final add = find.widgetWithText(FilledButton, 'Eli Kaydet');
+  await tester.tap(
+    add.evaluate().isNotEmpty
+        ? add
+        : find.widgetWithText(FilledButton, 'Değişikliği Kaydet'),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -55,6 +61,7 @@ void main() {
     await openEntry(tester);
 
     expect(find.text('1. el'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Eli Kaydet'), findsOneWidget);
     await press(tester, '12v-5');
     expect(find.text('Yeni toplam 12'), findsOneWidget);
     expect(find.text('Yeni toplam −5'), findsOneWidget);
@@ -140,6 +147,10 @@ void main() {
     await tester.tap(find.byKey(ValueKey('round-$second')));
     await tester.pumpAndSettle();
     expect(find.text('2. el'), findsOneWidget);
+    expect(
+      find.widgetWithText(FilledButton, 'Değişikliği Kaydet'),
+      findsOneWidget,
+    );
     // Önizleme bu eli saymadan toplar: 1 + 10.
     expect(find.text('Yeni toplam 11'), findsOneWidget);
 

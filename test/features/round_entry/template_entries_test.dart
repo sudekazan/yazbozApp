@@ -72,7 +72,13 @@ Future<void> press(WidgetTester tester, String keys) async {
 }
 
 Future<void> save(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+  // Yeni elde "Eli Kaydet", düzenlenen elde "Değişikliği Kaydet".
+  final add = find.widgetWithText(FilledButton, 'Eli Kaydet');
+  await tester.tap(
+    add.evaluate().isNotEmpty
+        ? add
+        : find.widgetWithText(FilledButton, 'Değişikliği Kaydet'),
+  );
   await tester.pumpAndSettle();
 }
 

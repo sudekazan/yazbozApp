@@ -195,7 +195,11 @@ abstract class RoundFormState<W extends RoundForm> extends ConsumerState<W> {
                 ],
                 FilledButton(
                   onPressed: _saving ? null : _save,
-                  child: Text(l10n.saveButton),
+                  child: Text(
+                    widget.editing == null
+                        ? l10n.saveRoundButton
+                        : l10n.saveRoundChangesButton,
+                  ),
                 ),
               ],
             ),

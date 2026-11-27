@@ -960,9 +960,17 @@
       }
     }
   },
-  "roundSaveError": "El kaydedilemedi. Puanları kontrol edip yeniden Kaydet'e dokun.",
+  "roundSaveError": "El kaydedilemedi. Puanları kontrol edip kaydetmeyi yeniden dene.",
   "@roundSaveError": {
     "description": "El kaydı başarısız olursa; çözüm söyler."
+  },
+  "saveRoundButton": "Eli Kaydet",
+  "@saveRoundButton": {
+    "description": "El girişinde yeni eli kaydeden ana buton."
+  },
+  "saveRoundChangesButton": "Değişikliği Kaydet",
+  "@saveRoundChangesButton": {
+    "description": "Düzenlenen elde değişikliği kaydeden ana buton."
   },
   "editRoundHint": "eli düzenle",
   "@editRoundHint": {
