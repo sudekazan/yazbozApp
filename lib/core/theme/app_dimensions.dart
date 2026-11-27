@@ -77,6 +77,10 @@ abstract final class AppSizes {
   /// Odaktaki giriş alanının çerçevesi.
   static const double focusOutline = 2;
 
+  /// Odaktaki sayı alanında rakamların sağındaki imleç çizgisi.
+  static const double cursorWidth = 2;
+  static const double cursorHeight = 24;
+
   /// El girişi sayfası ekran yüksekliğinin bu kadarını kaplar.
   static const double entrySheetHeightFactor = 1;
 }
@@ -87,11 +91,15 @@ abstract final class AppOpacity {
   static const double disabled = 0.38;
 }
 
-/// Animasyon süreleri. Hepsi 150-250 ms aralığında, sadece geçiş için.
+/// Animasyon süreleri. Geçişler 150-250 ms aralığında.
 abstract final class AppDurations {
   static const Duration short = Duration(milliseconds: 150);
   static const Duration medium = Duration(milliseconds: 200);
   static const Duration long = Duration(milliseconds: 250);
+
+  /// İmlecin yanıp sönme yarım döngüsü (1 sn'de bir görünür, bir kaybolur).
+  /// Geçiş animasyonu değil; azaltılmış harekette imleç sabit durur.
+  static const Duration cursorBlink = Duration(milliseconds: 500);
 
   /// Sistem "azaltılmış hareket" ayarı açıksa animasyonu kapatır.
   static Duration resolve(BuildContext context, Duration duration) =>

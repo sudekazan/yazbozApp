@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_dimensions.dart';
@@ -112,19 +114,76 @@ class NumberFieldBox extends StatelessWidget {
       ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(
-          !enabled
-              ? disabledText
-              : empty
-              ? '0'
-              : entry.display,
-          maxLines: 1,
-          style: score.entry.copyWith(
-            color: !enabled || empty ? scheme.onSurfaceVariant : null,
-            fontFeatures: AppTypography.tabularFigures,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              !enabled
+                  ? disabledText
+                  : empty
+                  ? '0'
+                  : entry.display,
+              maxLines: 1,
+              style: score.entry.copyWith(
+                color: !enabled || empty ? scheme.onSurfaceVariant : null,
+                fontFeatures: AppTypography.tabularFigures,
+              ),
+            ),
+            if (focused && enabled) ...[
+              const SizedBox(width: AppSpacing.xxs),
+              const BlinkingCursor(),
+            ],
+          ],
         ),
       ),
     );
   }
+}
+
+/// Odaktaki sayı alanının imleci: vurgu renginde ince çizgi, yaklaşık 1 sn
+/// döngüyle yanıp söner. Azaltılmış hareket açıksa sabit görünür.
+class BlinkingCursor extends StatefulWidget {
+  const BlinkingCursor({super.key});
+
+  @override
+  State<BlinkingCursor> createState() => _BlinkingCursorState();
+}
+
+class _BlinkingCursorState extends State<BlinkingCursor> {
+  Timer? _timer;
+  bool _visible = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final still = AppDurations.resolve(context, AppDurations.cursorBlink);
+    if (still == Duration.zero) {
+      _timer?.cancel();
+      _timer = null;
+      _visible = true;
+    } else {
+      _timer ??= Timer.periodic(
+        AppDurations.cursorBlink,
+        (_) => setState(() => _visible = !_visible),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Opacity(
+      opacity: _visible ? 1 : 0,
+      child: SizedBox(
+        width: AppSizes.cursorWidth,
+        height: AppSizes.cursorHeight,
+        child: ColoredBox(color: Theme.of(context).colorScheme.primary),
+      ),
+    ),
+  );
 }
