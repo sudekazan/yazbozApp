@@ -82,13 +82,36 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
     }
   }
 
+  /// Bitiren ilk kez seçilince sayfa ilk yazılabilir alana kayar ve odak
+  /// oraya geçer; sonraki değişikliklerde odak yalnızca gerekirse taşınır.
   void _setFinisher(Finisher finisher) => change(() {
+    final first = _finisher == null;
     _finisher = finisher;
     if (finisher is NoFinisher) {
       _withOkey = _fromHand = _fromPairs = false;
     }
-    _fixFocus();
+    final target = _firstWritable();
+    if (first && target != null) {
+      _revealField(target);
+    } else {
+      _fixFocus();
+    }
   });
+
+  /// Odağı [seat] alanına verir ve satırın altı görünene kadar kaydırır
+  /// (tuş takımının üstünde kalır).
+  void _revealField(int seat) {
+    _fields.focus = seat;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final row = _fields.keys[seat].currentContext;
+      if (row == null || !mounted) return;
+      Scrollable.ensureVisible(
+        row,
+        duration: AppDurations.resolve(context, AppDurations.medium),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    });
+  }
 
   void _toggleState(int seat, Okey101PlayerState state) => change(() {
     _states[seat] = _states[seat] == state ? Okey101PlayerState.opened : state;

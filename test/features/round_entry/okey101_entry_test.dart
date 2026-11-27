@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yazboz/core/router/app_router.dart';
 import 'package:yazboz/domain/models/game_config.dart';
 import 'package:yazboz/domain/rules/okey101_rules.dart';
 
@@ -108,6 +109,46 @@ void main() {
 
       await tapOn(tester, inSheet('Mehmet'));
       expect(find.textContaining('Nasıl bitirdi? (varsa)'), findsOneWidget);
+    });
+
+    testApp('bitiren seçilince ilk alana kayar ve odak oraya geçer', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+      );
+      await pumpApp(
+        tester,
+        db: db,
+        location: AppRoutes.game(id),
+        size: const Size(320, 568),
+        textScale: 1.5,
+      );
+      await tester.tap(find.text('El Ekle'));
+      await tester.pumpAndSettle();
+      // Mehmet bitirir; ilk yazılabilir alan Ayşe'nin (odak zaten oradaydı).
+      await tapOn(tester, inSheet('Mehmet'));
+      await tester.pumpAndSettle();
+
+      final view = tester.getRect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.byType(SingleChildScrollView),
+        ),
+      );
+      final field = tester.getRect(
+        find.bySemanticsLabel(RegExp('^Ayşe kalan taş toplamı')),
+      );
+      expect(view.top <= field.top && field.bottom <= view.bottom, isTrue);
+      await press(tester, '7');
+      expect(
+        find.bySemanticsLabel(RegExp('^Ayşe kalan taş toplamı, 7')),
+        findsOneWidget,
+      );
     });
 
     testApp('çarpanlar sade adla görünür, toplam çarpan yazılır', (
