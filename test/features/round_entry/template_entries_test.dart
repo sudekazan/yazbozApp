@@ -281,8 +281,8 @@ void main() {
       for (final label in [
         '1. adım: Kaç pişti yaptı?, varsa, her biri +10',
         '2. adım: Kaç vale piştisi yaptı?, varsa, her biri +20',
-        '3. adım: Kaç as aldı?, her biri +2',
-        '4. adım: Kaç vale aldı?, her biri +1',
+        '3. adım: Kaç as aldı?, her biri +2 · kalan: 4 as',
+        '4. adım: Kaç vale aldı?, her biri +1 · kalan: 4 vale',
         '5. adım: En çok kart kimde?, +3',
         "6. adım: Sinek 2'yi kim aldı?, +5",
         "7. adım: Karo 10'u kim aldı?, +3",
@@ -299,16 +299,34 @@ void main() {
         two,
       );
       await openEntry(tester, db, id);
-      expect(find.text('kalan: 4 as'), findsOneWidget);
-      expect(find.text('kalan: 4 vale'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          '3. adım: Kaç as aldı?, her biri +1 · kalan: 4 as',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel(
+          '4. adım: Kaç vale aldı?, her biri +1 · kalan: 4 vale',
+        ),
+        findsOneWidget,
+      );
 
       await tapOn(tester, find.byTooltip('Ayşe: As artır'));
       // Mehmet'in ası 4'ten kalanla doldu.
-      expect(find.text('kalan: 0 as'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          '3. adım: Kaç as aldı?, her biri +1 · kalan: 0 as',
+        ),
+        findsOneWidget,
+      );
 
+      // Fazlası kaydetmeyi beklemeden söylenir.
       await tapOn(tester, find.byTooltip('Mehmet: As artır'));
-      expect(find.text('1 as fazla'), findsOneWidget);
-      expect(find.text('kalan: 4 vale'), findsOneWidget);
+      expect(
+        find.text('Destede 4 as var, şu an toplam 5. Birinin sayısını azalt.'),
+        findsOneWidget,
+      );
     });
 
     testApp('bu elin puanı seçimler bitmeden canlı görünür', (

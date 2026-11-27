@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/app_typography.dart';
 import '../../domain/models/round.dart';
 import '../../domain/rules/pisti_rules.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -111,39 +110,26 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   int _left(_Counter counter) =>
       PistiCounts.cardsPerRank - _counts.fold(0, (sum, c) => sum + c[counter]!);
 
-  /// As ve vale başlığının yanındaki canlı "kalan: 1 as" göstergesi.
-  Widget? _leftIndicator(AppLocalizations l10n, _Counter counter) {
-    final aces = counter == _Counter.aces;
-    if (!aces && counter != _Counter.jacks) return null;
-    final theme = Theme.of(context);
+  /// Başlığın yanındaki puan; as ve valede canlı "kalan: 1 as" da yazar.
+  String _counterHint(AppLocalizations l10n, _Counter counter) {
+    final points = _counterPoints(counter);
     final left = _left(counter);
-    if (left >= 0) {
-      return Text(
-        aces ? l10n.pistiAcesLeft(left) : l10n.pistiJacksLeft(left),
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-          fontFeatures: AppTypography.tabularFigures,
-        ),
-      );
-    }
-    final color = theme.colorScheme.error;
-    return Semantics(
-      liveRegion: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.error_outline, color: color, size: AppSizes.iconSmall),
-          const SizedBox(width: AppSpacing.xxs),
-          Text(
-            aces ? l10n.pistiAcesOver(-left) : l10n.pistiJacksOver(-left),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: color,
-              fontFeatures: AppTypography.tabularFigures,
-            ),
-          ),
-        ],
-      ),
-    );
+    return switch (counter) {
+      _Counter.aces when left >= 0 => l10n.pistiAcesHint(points, left),
+      _Counter.jacks when left >= 0 => l10n.pistiJacksHint(points, left),
+      _ => l10n.perItem(points),
+    };
+  }
+
+  /// As ya da vale 4'ü geçtiyse sayaçların altında hemen görünen uyarı.
+  String? _overLimit(AppLocalizations l10n, _Counter counter) {
+    final total = PistiCounts.cardsPerRank - _left(counter);
+    if (total <= PistiCounts.cardsPerRank) return null;
+    return switch (counter) {
+      _Counter.aces => l10n.errorAcesOverLimit(total),
+      _Counter.jacks => l10n.errorJacksOverLimit(total),
+      _ => null,
+    };
   }
 
   void _setCount(_Counter counter, int unit, int value) => change(() {
@@ -294,53 +280,15 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   ];
 
   List<Widget> _countRows(AppLocalizations l10n) {
-    final theme = Theme.of(context);
     return [
       for (final counter in _Counter.values)
         EntrySection(
           step: counter.index + 1,
           label: _counterQuestion(l10n, counter),
-          hint: l10n.perItem(_counterPoints(counter)),
+          hint: _counterHint(l10n, counter),
           // Pişti olmayan el de olur; as ve valeler her elde dağılır.
           optional: counter == _Counter.pisti || counter == _Counter.jackPisti,
-          trailing: _leftIndicator(l10n, counter),
-          child: Row(
-            children: [
-              for (var unit = 0; unit < _units; unit++) ...[
-                if (unit > 0) const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Column(
-                    children: [
-                      Text(
-                        unitNames[unit],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: NumberStepper(
-                          value: _counts[unit][counter]!,
-                          max: _max(counter),
-                          decreaseLabel: l10n.counterDecrease(
-                            unitNames[unit],
-                            _counterLabel(l10n, counter),
-                          ),
-                          increaseLabel: l10n.counterIncrease(
-                            unitNames[unit],
-                            _counterLabel(l10n, counter),
-                          ),
-                          onChanged: (v) => _setCount(counter, unit, v),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
-          ),
+          child: _counterRow(l10n, counter),
         ),
       EntrySection(
         step: _Counter.values.length + 1,
@@ -383,6 +331,58 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
         (unit) => _diamondTen = unit,
       ),
     ];
+  }
+
+  /// Sütun başına bir sayaç; as ve vale 4'ü geçerse altında uyarı.
+  Widget _counterRow(AppLocalizations l10n, _Counter counter) {
+    final theme = Theme.of(context);
+    final over = _overLimit(l10n, counter);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            for (var unit = 0; unit < _units; unit++) ...[
+              if (unit > 0) const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      unitNames[unit],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: NumberStepper(
+                        value: _counts[unit][counter]!,
+                        max: _max(counter),
+                        decreaseLabel: l10n.counterDecrease(
+                          unitNames[unit],
+                          _counterLabel(l10n, counter),
+                        ),
+                        increaseLabel: l10n.counterIncrease(
+                          unitNames[unit],
+                          _counterLabel(l10n, counter),
+                        ),
+                        onChanged: (v) => _setCount(counter, unit, v),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (over != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          EntryErrors([over]),
+        ],
+      ],
+    );
   }
 
   Widget _ownerSection(

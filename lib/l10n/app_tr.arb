@@ -1388,38 +1388,26 @@
   "@pistiJacksQuestion": {
     "description": "Pişti: vale sayacının başlığı."
   },
-  "pistiAcesLeft": "kalan: {count} as",
-  "@pistiAcesLeft": {
-    "description": "Pişti: destede 4 astan henüz yazılmayanlar.",
+  "pistiAcesHint": "her biri +{points} · kalan: {left} as",
+  "@pistiAcesHint": {
+    "description": "Pişti: as başlığının yanındaki puan ve destede henüz yazılmayan as sayısı.",
     "placeholders": {
-      "count": {
+      "points": {
+        "type": "int"
+      },
+      "left": {
         "type": "int"
       }
     }
   },
-  "pistiJacksLeft": "kalan: {count} vale",
-  "@pistiJacksLeft": {
-    "description": "Pişti: destede 4 valeden henüz yazılmayanlar.",
+  "pistiJacksHint": "her biri +{points} · kalan: {left} vale",
+  "@pistiJacksHint": {
+    "description": "Pişti: vale başlığının yanındaki puan ve destede henüz yazılmayan vale sayısı.",
     "placeholders": {
-      "count": {
+      "points": {
         "type": "int"
-      }
-    }
-  },
-  "pistiAcesOver": "{count} as fazla",
-  "@pistiAcesOver": {
-    "description": "Pişti: yazılan aslar 4'ü geçti.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pistiJacksOver": "{count} vale fazla",
-  "@pistiJacksOver": {
-    "description": "Pişti: yazılan valeler 4'ü geçti.",
-    "placeholders": {
-      "count": {
+      },
+      "left": {
         "type": "int"
       }
     }
