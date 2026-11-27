@@ -11,6 +11,7 @@ import 'package:yazboz/domain/rules/okey101_rules.dart';
 import 'package:yazboz/domain/rules/okey_rules.dart';
 import 'package:yazboz/domain/rules/pisti_rules.dart';
 import 'package:yazboz/domain/rules/tavla_rules.dart';
+import 'package:yazboz/features/round_entry/entry_widgets.dart';
 
 import '../../helpers.dart';
 
@@ -308,6 +309,37 @@ void main() {
       await tapOn(tester, find.byTooltip('Mehmet: As artır'));
       expect(find.text('1 as fazla'), findsOneWidget);
       expect(find.text('kalan: 4 vale'), findsOneWidget);
+    });
+
+    testApp('bu elin puanı seçimler bitmeden canlı görünür', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        two,
+      );
+      await openEntry(tester, db, id);
+      Finder preview(String text) => find.descendant(
+        of: find.byType(PointsPreview),
+        matching: find.text(text),
+      );
+      await tapOn(tester, find.byTooltip('Ayşe: Pişti artır'));
+      expect(preview('10'), findsOneWidget);
+      expect(preview('0'), findsOneWidget);
+
+      // Ayşe 3 as, Mehmet'e kalan 1 as yazılır.
+      for (var i = 0; i < 3; i++) {
+        await tapOn(tester, find.byTooltip('Ayşe: As artır'));
+      }
+      expect(preview('13'), findsOneWidget);
+      expect(preview('1'), findsOneWidget);
+
+      // As 4'ü geçince puan gösterilmez.
+      await tapOn(tester, find.byTooltip('Mehmet: As artır'));
+      expect(preview('–'), findsNWidgets(2));
     });
 
     testApp('doğrudan puan girilebilir', (tester, db) async {

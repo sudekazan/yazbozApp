@@ -186,6 +186,17 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
     );
   }
 
+  /// Sayaç modunda puan, seçimler bitmeden de canlı görünür: henüz
+  /// seçilmeyen kart kimseye yazılmaz. As ya da vale 4'ü geçerse "–".
+  @override
+  List<int>? get previewPoints {
+    if (_direct) return super.previewPoints;
+    if (_left(_Counter.aces) < 0 || _left(_Counter.jacks) < 0) return null;
+    return game.engine
+        .scoreValidRound(buildInput(), game.rules, game.config)
+        .points;
+  }
+
   @override
   Widget? buildKeypad(BuildContext context) => _direct
       ? _fields.keypad(context, change: change, names: unitNames)
