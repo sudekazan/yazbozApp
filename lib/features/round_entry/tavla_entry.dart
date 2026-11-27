@@ -39,6 +39,7 @@ class _TavlaEntryState extends RoundFormState<TavlaEntry> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EntrySection(
+          step: 1,
           label: l10n.whoWonLabel,
           child: ChoiceGrid(
             columns: 2,
@@ -53,6 +54,7 @@ class _TavlaEntryState extends RoundFormState<TavlaEntry> {
           ),
         ),
         EntrySection(
+          step: 2,
           label: l10n.howWonLabel,
           child: ChoiceGrid(
             columns: 2,
@@ -74,6 +76,7 @@ class _TavlaEntryState extends RoundFormState<TavlaEntry> {
         ),
         if (_rules.doublingCube)
           EntrySection(
+            step: 3,
             label: l10n.ruleDoublingCube,
             child: ChoiceGrid(
               columns: 4,
