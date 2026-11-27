@@ -115,6 +115,12 @@ void main() {
 
     testApp('ilk dağıtıcı dokunarak seçilir', (tester, db) async {
       await openSetup(tester, db, GameTemplate.free);
+      expect(
+        find.text(
+          'İlk eli kim dağıtıyor? Onun yanındaki kart simgesine dokun.',
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.byTooltip('Oyuncu 3 ilk dağıtsın'));
       await tester.pumpAndSettle();
       expect(find.byTooltip('İlk dağıtan: Oyuncu 3'), findsOneWidget);
@@ -262,6 +268,7 @@ void main() {
     ) async {
       await openSetup(tester, db, GameTemplate.tavla);
       expect(find.byTooltip('Oyuncu 2 ilk dağıtsın'), findsNothing);
+      expect(find.textContaining('İlk eli kim dağıtıyor?'), findsNothing);
       await tester.tap(find.widgetWithText(ChoiceChip, '7'));
       await start(tester);
       expect((await createdGame(db)).rules.toJson()['target'], 7);

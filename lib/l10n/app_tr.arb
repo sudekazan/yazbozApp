@@ -261,6 +261,10 @@
   "@setupPairsHint": {
     "description": "Eşli oyunda takımların nasıl belirlendiği."
   },
+  "setupDealerHint": "İlk eli kim dağıtıyor? Onun yanındaki kart simgesine dokun.",
+  "@setupDealerHint": {
+    "description": "Kurulumda ilk dağıtıcı seçiminin açıklaması."
+  },
   "defaultPlayerName": "Oyuncu {number}",
   "@defaultPlayerName": {
     "description": "Kurulumda dolu gelen varsayılan isim.",
