@@ -452,6 +452,14 @@
   "@batakBidding": {
     "description": "Batak modu."
   },
+  "batakPlainHint": "Herkes aldığı el kadar puan yazar.",
+  "@batakPlainHint": {
+    "description": "Düz Batak seçiliyken modun açıklaması."
+  },
+  "batakBiddingHint": "İhaleyi alan, tutturursa aldığı el kadar yazar, batarsa ihale kadar düşer. Diğerleri aldığı el kadar yazar.",
+  "@batakBiddingHint": {
+    "description": "İhaleli Batak seçiliyken modun açıklaması."
+  },
   "gameLengthLabel": "Oyun süresi",
   "@gameLengthLabel": {
     "description": "El sayısı ya da hedef puan seçimi."
