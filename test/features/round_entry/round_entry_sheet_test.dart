@@ -69,6 +69,25 @@ void main() {
     );
   });
 
+  testApp('sonraki tuşu sıradaki oyuncuyu ve boş alanı gösterir', (
+    tester,
+    db,
+  ) async {
+    final id = await freeGame(db, ['Ayşe', 'Mehmet', 'Can']);
+    await pumpApp(tester, db: db, location: AppRoutes.game(id));
+    await openEntry(tester);
+
+    expect(find.text('Sıradaki: Mehmet'), findsOneWidget);
+    expect(find.text('yaz'), findsNWidgets(3));
+    expect(
+      find.bySemanticsLabel('Ayşe, bu el boş, yeni toplam 0'),
+      findsOneWidget,
+    );
+    await press(tester, '7v');
+    expect(find.text('Sıradaki: Can'), findsOneWidget);
+    expect(find.text('yaz'), findsNWidgets(2));
+  });
+
   testApp('önceki oyuncuya dönülüp düzeltilebilir', (tester, db) async {
     final id = await freeGame(db, ['Ayşe', 'Mehmet']);
     await pumpApp(tester, db: db, location: AppRoutes.game(id));

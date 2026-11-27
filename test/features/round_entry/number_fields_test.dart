@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yazboz/app/providers.dart';
 import 'package:yazboz/core/theme/app_dimensions.dart';
 import 'package:yazboz/core/theme/app_theme.dart';
+import 'package:yazboz/data/repositories/settings_repository.dart';
 import 'package:yazboz/features/round_entry/number_entry.dart';
 import 'package:yazboz/features/round_entry/number_fields.dart';
+import 'package:yazboz/features/round_entry/number_keypad.dart';
 import 'package:yazboz/l10n/generated/app_localizations.dart';
 
 Future<void> pumpBox(
@@ -114,4 +118,91 @@ void main() {
       expect(numberFieldSemantics(l10n, NumberEntry.fromValue(-12)), '−12');
     });
   });
+
+  group('tuş takımı', () {
+    testWidgets('sonraki tuşunda sıradaki oyuncunun adı yazar', (tester) async {
+      await pumpKeypad(tester, names: ['Ayşe', 'Mehmet', 'Can']);
+      expect(find.text('Sıradaki: Mehmet'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Sonraki oyuncuya geç, Sıradaki: Mehmet'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byTooltip('Sonraki oyuncuya geç'));
+      await tester.pump();
+      expect(find.text('Sıradaki: Can'), findsOneWidget);
+
+      // Son alanda tuş pasif ve isim yazmaz.
+      await tester.tap(find.byTooltip('Sonraki oyuncuya geç'));
+      await tester.pump();
+      expect(find.textContaining('Sıradaki'), findsNothing);
+      expect(find.bySemanticsLabel('Sonraki oyuncuya geç'), findsOneWidget);
+    });
+
+    testWidgets('isim verilmezse sadece ok görünür', (tester) async {
+      await pumpKeypad(tester);
+      expect(find.textContaining('Sıradaki'), findsNothing);
+      expect(find.byTooltip('Sonraki oyuncuya geç'), findsOneWidget);
+    });
+
+    testWidgets('SE boyutunda tuşlar 48 dp altına inmez', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpKeypad(tester, names: ['Ayşe', 'Mehmet Ali Yılmaz']);
+      final keys = find.descendant(
+        of: find.byType(NumberKeypad),
+        matching: find.byType(InkWell),
+      );
+      expect(keys, findsNWidgets(14));
+      for (final key in keys.evaluate()) {
+        final size = (key.renderObject! as RenderBox).size;
+        expect(size.height, greaterThanOrEqualTo(AppSizes.minTouchTarget));
+        expect(size.width, greaterThanOrEqualTo(AppSizes.minTouchTarget));
+      }
+      expect(tester.takeException(), isNull);
+    });
+  });
+}
+
+/// Üç alanlı tuş takımı; odak değişimini kendi tutar.
+Future<void> pumpKeypad(WidgetTester tester, {List<String>? names}) =>
+    tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appSettingsProvider.overrideWithValue(
+            const AsyncData(AppSettingsData()),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: _KeypadHarness(names: names),
+            ),
+          ),
+        ),
+      ),
+    );
+
+class _KeypadHarness extends StatefulWidget {
+  const _KeypadHarness({this.names});
+
+  final List<String>? names;
+
+  @override
+  State<_KeypadHarness> createState() => _KeypadHarnessState();
+}
+
+class _KeypadHarnessState extends State<_KeypadHarness> {
+  late final fields = NumberFields([
+    for (var i = 0; i < (widget.names?.length ?? 3); i++) const NumberEntry(),
+  ]);
+
+  @override
+  Widget build(BuildContext context) =>
+      fields.keypad(context, change: setState, names: widget.names);
 }

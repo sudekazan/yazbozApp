@@ -144,8 +144,9 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   }
 
   @override
-  Widget? buildKeypad(BuildContext context) =>
-      _direct ? _fields.keypad(context, change: change) : null;
+  Widget? buildKeypad(BuildContext context) => _direct
+      ? _fields.keypad(context, change: change, names: unitNames)
+      : null;
 
   String _counterLabel(AppLocalizations l10n, _Counter counter) =>
       switch (counter) {

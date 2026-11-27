@@ -14,6 +14,10 @@ import '../common/haptics.dart';
 /// 7 8 9 ↑
 /// 0     ↓
 /// ```
+///
+/// [nextLabel] verilirse son satır "0 | ↓ Sıradaki: Can" diye ikiye bölünür.
+/// Tuşlar 48 dp'nin altına inmez; satır arası boşluk dar tutulur ki küçük
+/// ekranda alanları az kapatsın.
 class NumberKeypad extends StatelessWidget {
   const NumberKeypad({
     required this.onDigit,
@@ -22,6 +26,7 @@ class NumberKeypad extends StatelessWidget {
     required this.onClear,
     this.onPrevious,
     this.onNext,
+    this.nextLabel,
     super.key,
   });
 
@@ -40,17 +45,21 @@ class NumberKeypad extends StatelessWidget {
   /// Son alandayken `null` (tuş pasif).
   final VoidCallback? onNext;
 
+  /// Sonraki tuşunda ikonun yanında yazan metin ("Sıradaki: Can"). Boş
+  /// metin tuşu geniş tutar ama yazı göstermez (son alandayken).
+  final String? nextLabel;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     Widget digit(int d) => _Key.text('$d', onTap: () => onDigit(d));
 
     Widget row(List<Widget> keys) => Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
       child: Row(
         children: [
           for (var i = 0; i < keys.length; i++) ...[
-            if (i > 0) const SizedBox(width: AppSpacing.xs),
+            if (i > 0) const SizedBox(width: AppSpacing.xxs),
             keys[i],
           ],
         ],
@@ -91,10 +100,16 @@ class NumberKeypad extends StatelessWidget {
             ),
           ]),
           row([
-            _Key.text('0', flex: 3, onTap: () => onDigit(0)),
+            _Key.text(
+              '0',
+              flex: nextLabel == null ? 3 : 2,
+              onTap: () => onDigit(0),
+            ),
             _Key.icon(
               Icons.keyboard_arrow_down,
               label: l10n.keypadNext,
+              caption: nextLabel,
+              flex: nextLabel == null ? 1 : 2,
               onTap: onNext,
             ),
           ]),
@@ -111,6 +126,7 @@ class _Key extends ConsumerWidget {
     this.label,
     this.flex = 1,
   }) : icon = null,
+       caption = null,
        onLongPress = null;
 
   const _Key.icon(
@@ -118,11 +134,15 @@ class _Key extends ConsumerWidget {
     required String this.label,
     required this.onTap,
     this.onLongPress,
-  }) : text = null,
-       flex = 1;
+    this.caption,
+    this.flex = 1,
+  }) : text = null;
 
   final String? text;
   final IconData? icon;
+
+  /// İkonun yanında görünen kısa metin.
+  final String? caption;
   final String? label;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -133,6 +153,7 @@ class _Key extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final enabled = onTap != null;
+    final shown = caption?.isNotEmpty ?? false ? caption : null;
     final tap = onTap == null
         ? null
         : () {
@@ -149,7 +170,28 @@ class _Key extends ConsumerWidget {
     Widget child = SizedBox(
       height: AppSizes.keypadKeyHeight,
       child: Center(
-        child: icon != null
+        child: icon != null && shown != null
+            ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: color),
+                    const SizedBox(width: AppSpacing.xxs),
+                    Flexible(
+                      child: Text(
+                        shown,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: color,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : icon != null
             ? Icon(icon, color: color)
             : FittedBox(
                 fit: BoxFit.scaleDown,
@@ -175,7 +217,7 @@ class _Key extends ConsumerWidget {
       child: Semantics(
         button: true,
         enabled: enabled,
-        label: label ?? text,
+        label: shown == null ? label ?? text : '$label, $shown',
         excludeSemantics: true,
         onTap: tap,
         child: child,

@@ -37,13 +37,20 @@ class NumberFields {
   }
 
   /// Tuş takımı; [enabled] yazılabilen alanları söyler, oklar onları atlar.
-  /// [change] durum değişikliğini sarar (setState).
+  /// [change] durum değişikliğini sarar (setState). [names] her alanın
+  /// sahibidir (alan sırasıyla); verilirse sonraki tuşunda "Sıradaki: Can"
+  /// yazar.
   Widget keypad(
     BuildContext context, {
     required void Function(VoidCallback) change,
     bool allowNegative = true,
     bool Function(int index)? enabled,
+    List<String>? names,
   }) {
+    assert(
+      names == null || names.length == entries.length,
+      'Her alanın bir adı olmalı',
+    );
     bool canWrite(int i) => enabled?.call(i) ?? true;
     int? step(int direction) {
       for (
@@ -72,6 +79,11 @@ class NumberFields {
           ? null
           : () => change(() => focusOn(context, previous)),
       onNext: next == null ? null : () => change(() => focusOn(context, next)),
+      nextLabel: names == null
+          ? null
+          : next == null
+          ? ''
+          : AppLocalizations.of(context).keypadNextNamed(names[next]),
     );
   }
 }

@@ -914,6 +914,16 @@
   "@keypadNext": {
     "description": "Aşağı ok tuşunun etiketi."
   },
+  "keypadNextNamed": "Sıradaki: {name}",
+  "@keypadNextNamed": {
+    "description": "Aşağı ok tuşunda sıradaki oyuncunun adı.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Can"
+      }
+    }
+  },
   "fieldEmptyHint": "yaz",
   "@fieldEmptyHint": {
     "description": "Boş sayı alanında soluk görünen ipucu; boş alan 0 sayılır."

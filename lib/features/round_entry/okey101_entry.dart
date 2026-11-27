@@ -125,6 +125,7 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
     change: change,
     allowNegative: false,
     enabled: _hasField,
+    names: seatNames,
   );
 
   int _penaltyAmount(Okey101Penalty penalty) => switch (penalty.kind) {

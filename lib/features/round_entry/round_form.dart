@@ -187,7 +187,7 @@ abstract class RoundFormState<W extends RoundForm> extends ConsumerState<W> {
                 ],
                 if (showsPreview) ...[
                   PointsPreview(names: unitNames, points: previewPoints),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.xs),
                 ],
                 if (keypad != null) ...[
                   keypad,

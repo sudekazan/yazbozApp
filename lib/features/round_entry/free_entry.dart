@@ -50,7 +50,7 @@ class _FreeEntryState extends RoundFormState<FreeEntry> {
 
   @override
   Widget? buildKeypad(BuildContext context) =>
-      _fields.keypad(context, change: change);
+      _fields.keypad(context, change: change, names: seatNames);
 
   @override
   Widget buildBody(BuildContext context) => Column(
