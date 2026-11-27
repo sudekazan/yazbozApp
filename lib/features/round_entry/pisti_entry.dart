@@ -159,13 +159,21 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
         _Counter.jacks => l10n.pistiJacks,
       };
 
-  String _counterHint(AppLocalizations l10n, _Counter counter) =>
+  /// Bölüm başlığı: ne sayıldığını soran cümle.
+  String _counterQuestion(AppLocalizations l10n, _Counter counter) =>
       switch (counter) {
-        _Counter.pisti => l10n.perItem(_rules.pisti),
-        _Counter.jackPisti => l10n.perItem(_rules.jackPisti),
-        _Counter.aces => l10n.perItemOfFour(_rules.ace),
-        _Counter.jacks => l10n.perItemOfFour(_rules.jack),
+        _Counter.pisti => l10n.pistiPistiQuestion,
+        _Counter.jackPisti => l10n.pistiJackPistiQuestion,
+        _Counter.aces => l10n.pistiAcesQuestion,
+        _Counter.jacks => l10n.pistiJacksQuestion,
       };
+
+  int _counterPoints(_Counter counter) => switch (counter) {
+    _Counter.pisti => _rules.pisti,
+    _Counter.jackPisti => _rules.jackPisti,
+    _Counter.aces => _rules.ace,
+    _Counter.jacks => _rules.jack,
+  };
 
   @override
   Widget buildBody(BuildContext context) {
@@ -239,8 +247,11 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
     return [
       for (final counter in _Counter.values)
         EntrySection(
-          label: _counterLabel(l10n, counter),
-          hint: _counterHint(l10n, counter),
+          step: counter.index + 1,
+          label: _counterQuestion(l10n, counter),
+          hint: l10n.perItem(_counterPoints(counter)),
+          // Pişti olmayan el de olur; as ve valeler her elde dağılır.
+          optional: counter == _Counter.pisti || counter == _Counter.jackPisti,
           child: Row(
             children: [
               for (var unit = 0; unit < _units; unit++) ...[
@@ -280,8 +291,9 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
           ),
         ),
       EntrySection(
-        label: l10n.ruleMajority,
-        hint: '+${_rules.majority}',
+        step: _Counter.values.length + 1,
+        label: l10n.pistiMajorityQuestion,
+        hint: l10n.pistiPoints(_rules.majority),
         child: ChoiceGrid(
           columns: 3,
           children: [
@@ -305,13 +317,15 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
         ),
       ),
       _ownerSection(
-        l10n.ruleClubTwo,
+        _Counter.values.length + 2,
+        l10n.pistiClubTwoQuestion,
         _rules.clubTwo,
         _clubTwo,
         (unit) => _clubTwo = unit,
       ),
       _ownerSection(
-        l10n.ruleDiamondTen,
+        _Counter.values.length + 3,
+        l10n.pistiDiamondTenQuestion,
         _rules.diamondTen,
         _diamondTen,
         (unit) => _diamondTen = unit,
@@ -320,13 +334,15 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   }
 
   Widget _ownerSection(
+    int step,
     String label,
     int points,
     int? selected,
     void Function(int unit) select,
   ) => EntrySection(
+    step: step,
     label: label,
-    hint: '+$points',
+    hint: AppLocalizations.of(context).pistiPoints(points),
     child: ChoiceGrid(
       columns: _units,
       children: [

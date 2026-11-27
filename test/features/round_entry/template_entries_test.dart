@@ -266,6 +266,30 @@ void main() {
       expect((await onlyRound(db, id)).round.result.points, [19, 3]);
     });
 
+    testApp('bölümler adım numaralı soru ve kural puanıyla görünür', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(ace: 2, clubTwo: 5),
+        two,
+      );
+      await openEntry(tester, db, id);
+      for (final label in [
+        '1. adım: Kaç pişti yaptı?, varsa, her biri +10',
+        '2. adım: Kaç vale piştisi yaptı?, varsa, her biri +20',
+        '3. adım: Kaç as aldı?, her biri +2',
+        '4. adım: Kaç vale aldı?, her biri +1',
+        '5. adım: En çok kart kimde?, +3',
+        "6. adım: Sinek 2'yi kim aldı?, +5",
+        "7. adım: Karo 10'u kim aldı?, +3",
+      ]) {
+        expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);
+      }
+    });
+
     testApp('doğrudan puan girilebilir', (tester, db) async {
       final id = await createGame(
         db,

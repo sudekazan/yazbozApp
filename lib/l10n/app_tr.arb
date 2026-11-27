@@ -1354,23 +1354,51 @@
   "@pistiJacks": {
     "description": "Pişti: vale sayacı."
   },
-  "perItem": "her biri {points}",
+  "perItem": "her biri +{points}",
   "@perItem": {
-    "description": "Pişti: sayacın puanı.",
+    "description": "Pişti: sayacın tanesinin puanı.",
     "placeholders": {
       "points": {
         "type": "int"
       }
     }
   },
-  "perItemOfFour": "her biri {points}, toplam 4",
-  "@perItemOfFour": {
-    "description": "Pişti: as/vale sayacının puanı.",
+  "pistiPoints": "+{points}",
+  "@pistiPoints": {
+    "description": "Pişti: tek sahipli kartın ya da kart çoğunluğunun puanı.",
     "placeholders": {
       "points": {
         "type": "int"
       }
     }
+  },
+  "pistiPistiQuestion": "Kaç pişti yaptı?",
+  "@pistiPistiQuestion": {
+    "description": "Pişti: pişti sayacının başlığı."
+  },
+  "pistiJackPistiQuestion": "Kaç vale piştisi yaptı?",
+  "@pistiJackPistiQuestion": {
+    "description": "Pişti: vale piştisi sayacının başlığı."
+  },
+  "pistiAcesQuestion": "Kaç as aldı?",
+  "@pistiAcesQuestion": {
+    "description": "Pişti: as sayacının başlığı."
+  },
+  "pistiJacksQuestion": "Kaç vale aldı?",
+  "@pistiJacksQuestion": {
+    "description": "Pişti: vale sayacının başlığı."
+  },
+  "pistiMajorityQuestion": "En çok kart kimde?",
+  "@pistiMajorityQuestion": {
+    "description": "Pişti: kart çoğunluğu seçiminin başlığı."
+  },
+  "pistiClubTwoQuestion": "Sinek 2'yi kim aldı?",
+  "@pistiClubTwoQuestion": {
+    "description": "Pişti: sinek 2 seçiminin başlığı."
+  },
+  "pistiDiamondTenQuestion": "Karo 10'u kim aldı?",
+  "@pistiDiamondTenQuestion": {
+    "description": "Pişti: karo 10 seçiminin başlığı."
   },
   "directPointsSemantics": "{name} puanı, {value}",
   "@directPointsSemantics": {
