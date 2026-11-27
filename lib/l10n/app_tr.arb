@@ -1171,13 +1171,23 @@
   "@okeyFinishNormal": {
     "description": "Okey: normal bitiş."
   },
-  "indicatorShownLabel": "Gösterge gösteren",
+  "indicatorShownLabel": "Elin başında gösterge gösteren",
   "@indicatorShownLabel": {
-    "description": "Okey: göstergeyi gösterenler."
+    "description": "Okey: elin başında göstergeyi gösterenler."
   },
-  "indicatorShownHint": "diğerlerinden {points}",
+  "indicatorShownHint": "birden çok kişi seçilebilir, her biri için diğerlerinden {points}",
   "@indicatorShownHint": {
-    "description": "Okey: göstergenin diğerlerine etkisi.",
+    "description": "Okey: birden çok gösteren seçilebilir; her gösteren için diğerlerinden puan düşer.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "−1"
+      }
+    }
+  },
+  "indicatorShownHintPairs": "birden çok kişi seçilebilir, her biri için rakip takımdan {points}",
+  "@indicatorShownHintPairs": {
+    "description": "Eşli Okey: birden çok gösteren seçilebilir; her gösteren için rakip takımdan puan düşer.",
     "placeholders": {
       "points": {
         "type": "String",

@@ -207,6 +207,36 @@ void main() {
         find.textContaining('Nasıl bitirdi? · rakip takımdan düşer'),
         findsOneWidget,
       );
+      expect(
+        find.textContaining('her biri için rakip takımdan −1'),
+        findsOneWidget,
+      );
+    });
+
+    testApp('göstergede birden çok kişi seçilebildiği yazar ve işler', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.textContaining(
+          'Elin başında gösterge gösteren (varsa) · birden çok kişi '
+          'seçilebilir, her biri için diğerlerinden −1',
+        ),
+        findsOneWidget,
+      );
+      await tapOn(tester, inSheet('Kimse bitiremedi'));
+      await tester.pumpAndSettle();
+      await tapOn(tester, inSheet('Ayşe', 1));
+      await tapOn(tester, inSheet('Can', 1));
+      await save(tester);
+      expect((await onlyRound(db, id)).round.result.points, [-1, -2, -2, -1]);
     });
 
     testApp('bitiren, bitiş türü ve gösterge birlikte hesaplanır', (

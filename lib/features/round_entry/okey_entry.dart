@@ -127,7 +127,9 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
         EntrySection(
           optional: true,
           label: l10n.indicatorShownLabel,
-          hint: l10n.indicatorShownHint(formatPoints(-_rules.indicator)),
+          hint: game.config.isPairs
+              ? l10n.indicatorShownHintPairs(formatPoints(-_rules.indicator))
+              : l10n.indicatorShownHint(formatPoints(-_rules.indicator)),
           child: ChoiceGrid(
             columns: 2,
             children: [
