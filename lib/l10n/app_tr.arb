@@ -64,27 +64,27 @@
   "@templateBatak": {
     "description": "Şablon adı (İhaleli Batak dahil)."
   },
-  "templateFreeDescription": "Her oyun için",
+  "templateFreeDescription": "Kim kazanır, sen seçersin: en yüksek ya da en düşük toplam.",
   "@templateFreeDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateOkeyDescription": "20'den geriye",
+  "templateOkeyDescription": "20 puanla başlanır; biri 0'a inince en çok puanı kalan kazanır.",
   "@templateOkeyDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateOkey101Description": "Düşük puan kazanır",
+  "templateOkey101Description": "9 el sonunda toplamı en düşük olan kazanır.",
   "@templateOkey101Description": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateTavlaDescription": "Mars ve küp",
+  "templateTavlaDescription": "5 sayıya ilk ulaşan kazanır; mars 2 sayı.",
   "@templateTavlaDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templatePistiDescription": "Sayaçla puan",
+  "templatePistiDescription": "Biri 151 puana ulaşınca en çok puanı olan kazanır.",
   "@templatePistiDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateBatakDescription": "Düz ya da ihaleli",
+  "templateBatakDescription": "11 el sonunda en çok puanı olan kazanır.",
   "@templateBatakDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
