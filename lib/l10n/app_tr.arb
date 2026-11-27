@@ -1381,6 +1381,36 @@
   "@optionalHint": {
     "description": "İsteğe bağlı alan açıklaması."
   },
+  "entrySectionStep": "{step} · ",
+  "@entrySectionStep": {
+    "description": "El girişinde bölüm başlığının önündeki adım numarası ('1 · Kim bitirdi?').",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "entrySectionStepSemantics": "{step}. adım: {label}",
+  "@entrySectionStepSemantics": {
+    "description": "Adım numaralı bölüm başlığının ekran okuyucu etiketi.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String",
+        "example": "Kim bitirdi?"
+      }
+    }
+  },
+  "entrySectionOptional": "(varsa)",
+  "@entrySectionOptional": {
+    "description": "Doldurulması gerekmeyen bölümün başlığındaki işaret."
+  },
+  "entrySectionOptionalSemantics": "varsa",
+  "@entrySectionOptionalSemantics": {
+    "description": "'(varsa)' işaretinin ekran okuyucu karşılığı."
+  },
   "suitClubs": "Sinek",
   "@suitClubs": {
     "description": "Kart rengi."

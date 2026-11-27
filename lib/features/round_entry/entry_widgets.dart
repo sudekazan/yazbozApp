@@ -143,14 +143,20 @@ class ChoiceGrid extends StatelessWidget {
 }
 
 /// Başlık ve altında içerik; bölümler arası boşluk tek yerden gelir.
+///
+/// ```
+/// 1 · Kim bitirdi? (varsa) · isteğe bağlı açıklama
+/// ```
 class EntrySection extends StatelessWidget {
   const EntrySection({
     required this.label,
     required this.child,
     this.hint,
     this.trailing,
+    this.step,
+    this.optional = false,
     super.key,
-  });
+  }) : assert(step == null || step > 0, 'Adım numarası 1\'den başlar');
 
   final String label;
 
@@ -159,9 +165,27 @@ class EntrySection extends StatelessWidget {
   final Widget? trailing;
   final Widget child;
 
+  /// Başlığın önündeki adım numarası ("1 · Kim bitirdi?"); `null` ise yok.
+  final int? step;
+
+  /// Doldurulması gerekmeyen bölümse başlıkta "(varsa)" yazar.
+  final bool optional;
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final soft = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final semantics = [
+      if (step case final step?)
+        l10n.entrySectionStepSemantics(step, label)
+      else
+        label,
+      if (optional) l10n.entrySectionOptionalSemantics,
+      ?hint,
+    ].join(', ');
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
       child: Column(
@@ -174,17 +198,24 @@ class EntrySection extends StatelessWidget {
                 Expanded(
                   child: Semantics(
                     header: true,
+                    label: semantics,
+                    excludeSemantics: true,
                     child: Text.rich(
                       TextSpan(
-                        text: label,
                         children: [
-                          if (hint != null)
+                          if (step case final step?)
                             TextSpan(
-                              text: ' · $hint',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
+                              text: l10n.entrySectionStep(step),
+                              style: soft,
                             ),
+                          TextSpan(text: label),
+                          if (optional)
+                            TextSpan(
+                              text: ' ${l10n.entrySectionOptional}',
+                              style: soft,
+                            ),
+                          if (hint != null)
+                            TextSpan(text: ' · $hint', style: soft),
                         ],
                       ),
                       style: theme.textTheme.titleSmall,
