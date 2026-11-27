@@ -151,6 +151,7 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EntrySection(
+          step: 1,
           label: l10n.whoFinishedLabel,
           child: ChoiceGrid(
             columns: 2,
@@ -171,7 +172,8 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
         ),
         if (_finisher is FinisherSeat)
           EntrySection(
-            label: l10n.howFinishedLabel,
+            label: l10n.okey101HowFinishedLabel,
+            optional: true,
             hint: l10n.multipliersHint,
             child: ChoiceGrid(
               columns: 3,
@@ -198,6 +200,7 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
             ),
           ),
         EntrySection(
+          step: 2,
           label: l10n.remainingTilesLabel,
           child: Column(
             children: [
@@ -221,8 +224,11 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
             ],
           ),
         ),
+        // Cezalar en altta ve kapalı başlar: ceza yokken yalnızca başlık ve
+        // "Ceza Ekle" düğmesi görünür.
         EntrySection(
           label: l10n.penaltiesLabel,
+          optional: true,
           hint: l10n.penaltiesHint,
           child: Wrap(
             spacing: AppSpacing.xs,

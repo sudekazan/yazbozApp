@@ -1173,6 +1173,10 @@
       }
     }
   },
+  "okey101HowFinishedLabel": "Nasıl bitirdi?",
+  "@okey101HowFinishedLabel": {
+    "description": "101: bitiş çarpanları bölümünün başlığı."
+  },
   "multipliersHint": "çarpanlar birbiriyle çarpılır",
   "@multipliersHint": {
     "description": "101: bitiş çarpanları açıklaması."

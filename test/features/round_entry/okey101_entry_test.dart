@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yazboz/domain/models/game_config.dart';
+import 'package:yazboz/domain/rules/okey101_rules.dart';
+
+import '../../helpers.dart';
+import 'template_entries_test.dart'
+    show createGame, four, inSheet, onlyRound, openEntry, press, save, tapOn;
+
+void main() {
+  group('101', () {
+    testApp('kalan taşlar, açamayan, çift ve ceza kaydedilir', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      await tapOn(tester, inSheet('Mehmet'));
+      await tapOn(tester, inSheet('Okeyle ×2'));
+      expect(find.text('Bitirdi'), findsOneWidget);
+
+      // Odak ilk yazılabilir alanda (Ayşe); Zeynep açamadı, Can çiftten açtı.
+      await press(tester, '38');
+      await tapOn(tester, find.widgetWithText(FilterChip, 'Açamadı').at(1));
+      await tapOn(tester, find.widgetWithText(FilterChip, 'Çift').at(2));
+      await press(tester, 'v10');
+
+      await tapOn(tester, find.text('Ceza Ekle'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Zeynep'),
+        ),
+      );
+      await tester.tap(find.text('İşler taş atma'));
+      await tester.pump();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.widgetWithText(TextButton, 'Ceza Ekle'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Zeynep · İşler taş atma +101'), findsOneWidget);
+
+      await save(tester);
+      final round = await onlyRound(db, id);
+      final input = round.round.input as Okey101RoundInput;
+      expect(input.finisherSeat, 1);
+      expect(input.withOkey, isTrue);
+      expect(input.players.map((p) => (p.state, p.remaining)), [
+        (Okey101PlayerState.opened, 38),
+        (Okey101PlayerState.opened, 0),
+        (Okey101PlayerState.notOpened, 0),
+        (Okey101PlayerState.openedPairs, 10),
+      ]);
+      expect(input.penalties.single.seat, 2);
+      expect(round.round.result.multiplier, 2);
+    });
+
+    testApp('eşlide bitirenin eşi alan yazmaz', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+        mode: PlayMode.pairs,
+      );
+      await openEntry(tester, db, id);
+      await tapOn(tester, inSheet('Ayşe'));
+      expect(find.text('Eşi bitirdi, 0 yazar'), findsOneWidget);
+      // Odak Mehmet'te; Zeynep atlanır, ↓ Can'a geçer.
+      await press(tester, '5v7');
+      await save(tester);
+      final input = (await onlyRound(db, id)).round.input as Okey101RoundInput;
+      expect(input.players.map((p) => p.remaining), [0, 5, 0, 7]);
+    });
+
+    testApp('bölümler adım numarasıyla, isteğe bağlılar (varsa) ile görünür', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      expect(find.text('1 · Kim bitirdi?'), findsOneWidget);
+      expect(find.textContaining('2 · Kalan taşlar'), findsOneWidget);
+      expect(find.textContaining('Cezalar (varsa)'), findsOneWidget);
+      // Cezalar kapalı başlar: ceza yok, düğme görünür.
+      expect(find.byType(InputChip), findsNothing);
+      expect(find.text('Ceza Ekle'), findsOneWidget);
+
+      await tapOn(tester, inSheet('Mehmet'));
+      expect(find.textContaining('Nasıl bitirdi? (varsa)'), findsOneWidget);
+    });
+  });
+}
