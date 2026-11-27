@@ -1519,9 +1519,9 @@
       }
     }
   },
-  "decreaseTricks": "{name} el sayısını azalt",
-  "@decreaseTricks": {
-    "description": "Batak: el sayısı azaltma etiketi.",
+  "tricksPickerTitle": "{name} kaç el aldı?",
+  "@tricksPickerTitle": {
+    "description": "Batak: sayı çiplerinin üstünde, seçilen sayının kime yazılacağı.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -1529,15 +1529,32 @@
       }
     }
   },
-  "increaseTricks": "{name} el sayısını artır",
-  "@increaseTricks": {
-    "description": "Batak: el sayısı artırma etiketi.",
+  "tricksChoice": "{count} el",
+  "@tricksChoice": {
+    "description": "Batak: el sayısı çipinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksRowSemantics": "{name}, aldığı el: {value}",
+  "@tricksRowSemantics": {
+    "description": "Batak: oyuncu satırının ekran okuyucu etiketi; value sayı ya da 'boş'.",
     "placeholders": {
       "name": {
         "type": "String",
         "example": "Ayşe"
+      },
+      "value": {
+        "type": "String",
+        "example": "3"
       }
     }
+  },
+  "tricksAutoFilled": "kalan eller yazıldı",
+  "@tricksAutoFilled": {
+    "description": "Batak: son oyuncuya kalan el sayısı kendiliğinden yazıldı; değiştirilebilir."
   },
   "okeyFinishOkey": "Okey atarak",
   "@okeyFinishOkey": {

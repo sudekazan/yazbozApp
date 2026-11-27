@@ -282,6 +282,19 @@ void main() {
   });
 
   group('Batak', () {
+    /// [name] satırına dokunur (odak oraya geçer).
+    Future<void> focusRow(WidgetTester tester, String name) =>
+        tapOn(tester, find.bySemanticsLabel(RegExp('^$name, aldığı el')));
+
+    /// Alttaki çiplerden [count] seçilir; odak sıradakine geçer.
+    Future<void> pick(WidgetTester tester, int count) async {
+      await tester.tap(find.bySemanticsLabel('$count el'));
+      await tester.pumpAndSettle();
+    }
+
+    Finder row(String name, String value) =>
+        find.bySemanticsLabel(RegExp('^$name, aldığı el: $value'));
+
     testApp('son oyuncu kalanla dolar, batan ihale eksi yazar', (
       tester,
       db,
@@ -300,18 +313,31 @@ void main() {
       for (var i = 0; i < 3; i++) {
         await tapOn(tester, find.byTooltip('İhaleyi artır'));
       }
-      Future<void> add(String name, int times) async {
-        for (var i = 0; i < times; i++) {
-          await tapOn(tester, find.byTooltip('$name el sayısını artır'));
-        }
-      }
-
-      await add('Ayşe', 2);
-      await add('Mehmet', 3);
-      await add('Zeynep', 7);
+      // Odak Ayşe'de başlar; her seçimde sıradakine geçer.
+      expect(find.text('Ayşe kaç el aldı?'), findsOneWidget);
+      await pick(tester, 2);
+      expect(find.text('Mehmet kaç el aldı?'), findsOneWidget);
+      await pick(tester, 3);
+      expect(row('Can', 'boş'), findsOneWidget);
+      await pick(tester, 7);
       expect(find.text('İhale 8 · battı'), findsOneWidget);
+      // Can'a kalan 1 el kendiliğinden yazılır.
+      expect(row('Can', '1, kalan eller yazıldı'), findsOneWidget);
       await save(tester);
       expect((await onlyRound(db, id)).round.result.points, [2, 3, -8, 1]);
+    });
+
+    testApp('çipler 0\'dan dağıtımdaki el sayısına kadar', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.batak,
+        const BatakRuleSet(mode: BatakMode.plain),
+        ['Ayşe', 'Mehmet', 'Can'],
+      );
+      await openEntry(tester, db, id);
+      expect(find.bySemanticsLabel('0 el'), findsOneWidget);
+      expect(find.bySemanticsLabel('17 el'), findsOneWidget);
+      expect(find.bySemanticsLabel('18 el'), findsNothing);
     });
 
     testApp('toplam tutmazsa kaç olması gerektiğini söyler', (
@@ -331,17 +357,19 @@ void main() {
       );
       // Tek bölüm olduğundan adım numarası yok.
       expect(find.bySemanticsLabel(RegExp(r'^Kaç el aldı\?')), findsOneWidget);
-      await tapOn(tester, find.byTooltip('Ayşe el sayısını artır'));
-      // Son oyuncu elle değiştirilince artık kendiliğinden dolmaz:
-      // 1 + 0 + 17 = 18.
-      await tapOn(tester, find.byTooltip('Can el sayısını artır'));
+      await pick(tester, 1);
+      // Son oyuncu elle seçilince artık kendiliğinden dolmaz: 1 + 0 + 17.
+      await focusRow(tester, 'Can');
+      await pick(tester, 17);
       await save(tester);
       expect(
         find.text('Toplam el sayısı 17 olmalı, şu an 18.'),
         findsOneWidget,
       );
       // Hata kaydet denendikten sonra canlı güncellenir.
-      await tapOn(tester, find.byTooltip('Mehmet el sayısını artır'));
+      await focusRow(tester, 'Mehmet');
+      await pick(tester, 1);
+      expect(row('Can', '17'), findsOneWidget);
       expect(
         find.text('Toplam el sayısı 17 olmalı, şu an 19.'),
         findsOneWidget,
@@ -385,12 +413,61 @@ void main() {
       );
       await openEntry(tester, db, id);
       await tapOn(tester, inSheet('Mehmet'));
-      for (var i = 0; i < 5; i++) {
-        await tapOn(tester, find.byTooltip('Ayşe & Zeynep el sayısını artır'));
-      }
+      await pick(tester, 5);
+      // Mehmet & Can'a kalan 8 yazılır; ihale 5 tuttu.
+      expect(find.text('İhale 5 · tuttu'), findsOneWidget);
       await save(tester);
-      // Mehmet & Can 8 aldı, ihale 5 tuttu.
       expect((await onlyRound(db, id)).round.result.points, [5, 8]);
+    });
+
+    testApp('düzenlenen elde son sütun kendiliğinden değişmez', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.batak,
+        const BatakRuleSet(mode: BatakMode.plain),
+        ['Ayşe', 'Mehmet', 'Can'],
+      );
+      final round = await GameRepository(db)
+          .addRound(id, const BatakRoundInput(tricks: [5, 6, 6]));
+      await pumpApp(tester, db: db, location: AppRoutes.game(id));
+      await tester.tap(find.byKey(ValueKey('round-$round')));
+      await tester.pumpAndSettle();
+      expect(row('Ayşe', '5'), findsOneWidget);
+      await pick(tester, 4);
+      expect(row('Can', '6'), findsOneWidget);
+    });
+
+    testApp('3 kişide 18 çip küçük ekran ve büyük yazıda taşmaz', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.batak,
+        const BatakRuleSet(),
+        const ['Uzun İsimli Oyuncu 1', 'Uzun İsimli Oyuncu 2', 'Oyuncu 3'],
+      );
+      await pumpApp(
+        tester,
+        db: db,
+        location: AppRoutes.game(id),
+        size: const Size(320, 568),
+        textScale: 2,
+      );
+      await tester.tap(find.text('El Ekle'));
+      await tester.pumpAndSettle();
+      await pick(tester, 17);
+      await pick(tester, 0);
+      expect(row('Oyuncu 3', '0'), findsOneWidget);
+      for (final chip in [0, 17]) {
+        final size = tester.getSize(find.bySemanticsLabel('$chip el'));
+        expect(size.width, greaterThanOrEqualTo(48));
+        expect(size.height, greaterThanOrEqualTo(48));
+      }
+      expect(tester.takeException(), isNull);
     });
   });
 
