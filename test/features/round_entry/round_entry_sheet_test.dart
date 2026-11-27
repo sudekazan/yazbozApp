@@ -95,6 +95,25 @@ void main() {
     expect(find.text('yaz'), findsNWidgets(2));
   });
 
+  testApp('eksi puan ipucu yalnızca oyunun ilk elinde görünür', (
+    tester,
+    db,
+  ) async {
+    final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+    await pumpApp(tester, db: db, location: AppRoutes.game(id));
+    await openEntry(tester);
+
+    expect(find.text('Eksi puan için − tuşuna bas.'), findsOneWidget);
+    await press(tester, '5');
+    await save(tester);
+
+    // İlk kayıttan sonraki "düzeltmek için dokun" ipucu kapansın.
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+    await openEntry(tester);
+    expect(find.text('2. el'), findsOneWidget);
+    expect(find.text('Eksi puan için − tuşuna bas.'), findsNothing);
+  });
+
   testApp('önceki oyuncuya dönülüp düzeltilebilir', (tester, db) async {
     final id = await freeGame(db, ['Ayşe', 'Mehmet']);
     await pumpApp(tester, db: db, location: AppRoutes.game(id));

@@ -56,6 +56,8 @@ class _FreeEntryState extends RoundFormState<FreeEntry> {
   Widget buildBody(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      // Oyunun ilk elinde bir kez; sonraki ellerde liste sade kalır.
+      if (roundNumber == 1) const _MinusHint(),
       for (var seat = 0; seat < _fields.entries.length; seat++)
         _EntryRow(
           key: _fields.keys[seat],
@@ -67,6 +69,25 @@ class _FreeEntryState extends RoundFormState<FreeEntry> {
         ),
     ],
   );
+}
+
+/// "Eksi puan için − tuşuna bas.": listenin üstünde küçük, soluk satır.
+class _MinusHint extends StatelessWidget {
+  const _MinusHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      child: Text(
+        AppLocalizations.of(context).freeMinusHint,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
 }
 
 /// Oyuncu satırı: isim, yeni toplam önizlemesi ve puan alanı.
