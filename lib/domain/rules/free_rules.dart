@@ -139,6 +139,7 @@ class FreeGameRules extends GameRules {
       isFinished: finished,
       standings: standings,
       unitTotals: totals,
+      higherIsBetter: highestWins,
       target: target,
     );
   }

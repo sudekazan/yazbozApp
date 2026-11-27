@@ -387,6 +387,7 @@ class Okey101GameRules extends GameRules {
     return GameStatus(
       isFinished: played >= rules.rounds,
       unitTotals: totals,
+      higherIsBetter: false,
       standings: rankStandings(
         contenders: contenders(game.config),
         unitTotals: totals,

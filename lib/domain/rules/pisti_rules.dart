@@ -335,6 +335,7 @@ class PistiGameRules extends GameRules {
           hasSingleLeader(standings),
       standings: standings,
       unitTotals: totals,
+      higherIsBetter: true,
       target: rules.target,
     );
   }

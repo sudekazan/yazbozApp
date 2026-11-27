@@ -54,6 +54,7 @@ class GameStatus {
     required this.isFinished,
     required this.standings,
     required this.unitTotals,
+    required this.higherIsBetter,
     this.target,
     this.roundsLeft,
   });
@@ -65,6 +66,10 @@ class GameStatus {
 
   /// Sıraya göre dizili.
   final List<Standing> standings;
+
+  /// En çok puan mı kazanır (`true`), en az puan mı (`false`). Sıralamada
+  /// kullanılan yönle aynıdır; tablo "En çok puan kazanır" diye gösterir.
+  final bool higherIsBetter;
 
   /// Hedef puanla oynanıyorsa hedef; yoksa `null`.
   final int? target;

@@ -361,4 +361,8 @@ void main() {
       expect(() => engine.roundInputFromJson(json), throwsFormatException);
     });
   });
+
+  test('kazanma yönü: en az puan kazanır', () {
+    expect(engine.evaluate(gameOf(const [])).higherIsBetter, isFalse);
+  });
 }
