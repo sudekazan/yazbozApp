@@ -81,6 +81,10 @@ abstract final class AppSizes {
   static const double cursorWidth = 2;
   static const double cursorHeight = 24;
 
+  /// Skor tablosunun sabit başlığı gövdenin en fazla bu kadarını kaplar;
+  /// küçük ekranda ve büyük yazıda aşarsa kendi içinde kayar.
+  static const double scoreHeaderMaxHeightFactor = 0.6;
+
   /// El girişi sayfası ekran yüksekliğinin bu kadarını kaplar.
   static const double entrySheetHeightFactor = 1;
 }

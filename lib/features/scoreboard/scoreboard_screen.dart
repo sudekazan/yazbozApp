@@ -93,17 +93,27 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
           const SizedBox(width: AppSpacing.xxs),
         ],
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ScoreHeader(
-            view: view,
-            onColumnTap: view.isReadOnly
-                ? null
-                : (column) => _openPlayer(view, column),
-          ),
-          Expanded(child: _rows(view)),
-        ],
+      body: LayoutBuilder(
+        builder: (context, constraints) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight:
+                    constraints.maxHeight * AppSizes.scoreHeaderMaxHeightFactor,
+              ),
+              child: SingleChildScrollView(
+                child: ScoreHeader(
+                  view: view,
+                  onColumnTap: view.isReadOnly
+                      ? null
+                      : (column) => _openPlayer(view, column),
+                ),
+              ),
+            ),
+            Expanded(child: _rows(view)),
+          ],
+        ),
       ),
       bottomNavigationBar: BottomActionBar(
         child: view.isOver
