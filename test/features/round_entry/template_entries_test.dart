@@ -355,6 +355,7 @@ void main() {
         findsOneWidget,
       );
       await tapOn(tester, find.text('Puanı yaz'));
+      expect(find.text('Sıradaki: Mehmet'), findsOneWidget);
       expect(
         find.text('Masada hesaplanan puanı doğrudan yaz.'),
         findsOneWidget,
