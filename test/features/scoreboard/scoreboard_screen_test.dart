@@ -60,11 +60,43 @@ void main() {
     expect(tester.widget<FilledButton>(addRoundButton()).onPressed, isNotNull);
   });
 
-  testApp('hiç el yokken açıklama görünür', (tester, db) async {
+  testApp('hiç el yokken "Nasıl yazılır?" kartı görünür', (tester, db) async {
     final id = await freeGame(db, ['Ayşe', 'Mehmet']);
     await openGame(tester, db, id);
-    expect(find.textContaining('Henüz el yok.'), findsOneWidget);
+    expect(find.text('Nasıl yazılır?'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel("1. El bitince alttaki El Ekle'ye dokun."),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        'Her oyuncunun bu elde aldığı puanı yaz; boş bırakılan 0 sayılır.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text("Eli Kaydet'e dokun; puanlar tabloya yazılır."),
+      findsOneWidget,
+    );
     expect(find.text('Henüz el yok'), findsOneWidget); // başlık altı
+  });
+
+  testApp('rehberin orta adımı şablona göre değişir', (tester, db) async {
+    final id = await GameRepository(db).createGame(
+      config: const GameConfig(template: GameTemplate.okey101, seatCount: 4),
+      rules: const Okey101RuleSet(),
+      playerNames: const ['Ayşe', 'Mehmet', 'Zeynep', 'Can'],
+    );
+    await openGame(tester, db, id, size: const Size(320, 568), textScale: 2);
+    expect(
+      find.text(
+        'Kimin bitirdiğini seç, diğerlerinin elinde kalan taşların '
+        'toplamını yaz; ceza varsa ekle.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('boş bırakılan'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testApp('uzun basılan el onaydan sonra silinir, "Geri Al" ile döner', (
@@ -253,7 +285,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect((await snapshotOf(db, id)).rounds, isEmpty);
-    expect(find.textContaining('Henüz el yok.'), findsOneWidget);
+    expect(find.text('Nasıl yazılır?'), findsOneWidget);
   });
 
   testApp('kurallar salt okunur görünür', (tester, db) async {

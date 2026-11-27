@@ -13,6 +13,7 @@ import '../common/keep_awake.dart';
 import '../common/template_labels.dart';
 import '../round_entry/round_entry_sheet.dart';
 import 'scoreboard_dialogs.dart';
+import 'scoreboard_guide.dart';
 import 'scoreboard_logic.dart';
 import 'scoreboard_table.dart';
 
@@ -120,18 +121,11 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
   }
 
   Widget _rows(ScoreboardView view) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     if (view.rows.isEmpty) {
       return ListView(
         padding: const EdgeInsets.all(AppSpacing.screen),
         children: [
-          Text(
-            l10n.emptyRoundsMessage,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+          if (!view.isReadOnly) HowToCard(template: _game.config.template),
         ],
       );
     }

@@ -666,9 +666,54 @@
   "@showResultButton": {
     "description": "Oyun bitince El Ekle yerine çıkan buton."
   },
-  "emptyRoundsMessage": "Henüz el yok. İlk elin puanlarını El Ekle ile gir.",
-  "@emptyRoundsMessage": {
-    "description": "Hiç el yokken tablonun yerinde görünür."
+  "howToTitle": "Nasıl yazılır?",
+  "@howToTitle": {
+    "description": "Hiç el yokken tablonun yerindeki rehber kartının başlığı."
+  },
+  "howToStepAdd": "El bitince alttaki El Ekle'ye dokun.",
+  "@howToStepAdd": {
+    "description": "Rehber kartının ilk adımı (tüm oyunlar)."
+  },
+  "howToStepFree": "Her oyuncunun bu elde aldığı puanı yaz; boş bırakılan 0 sayılır.",
+  "@howToStepFree": {
+    "description": "Rehber kartının ikinci adımı: Serbest."
+  },
+  "howToStepOkey": "Kimin bitirdiğini ve nasıl bittiğini seç; gösterge gösteren varsa işaretle.",
+  "@howToStepOkey": {
+    "description": "Rehber kartının ikinci adımı: Okey."
+  },
+  "howToStepOkey101": "Kimin bitirdiğini seç, diğerlerinin elinde kalan taşların toplamını yaz; ceza varsa ekle.",
+  "@howToStepOkey101": {
+    "description": "Rehber kartının ikinci adımı: 101."
+  },
+  "howToStepTavla": "Kimin kazandığını ve nasıl kazandığını seç.",
+  "@howToStepTavla": {
+    "description": "Rehber kartının ikinci adımı: Tavla."
+  },
+  "howToStepPisti": "Pişti, as ve vale sayılarını gir ya da puanları doğrudan yaz.",
+  "@howToStepPisti": {
+    "description": "Rehber kartının ikinci adımı: Pişti."
+  },
+  "howToStepBatak": "İhaleyi alanı, ihaleyi ve her oyuncunun aldığı el sayısını yaz.",
+  "@howToStepBatak": {
+    "description": "Rehber kartının ikinci adımı: Batak."
+  },
+  "howToStepSave": "Eli Kaydet'e dokun; puanlar tabloya yazılır.",
+  "@howToStepSave": {
+    "description": "Rehber kartının son adımı (tüm oyunlar)."
+  },
+  "howToStepSemantics": "{step}. {text}",
+  "@howToStepSemantics": {
+    "description": "Rehber adımının ekran okuyucu etiketi.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String",
+        "example": "El bitince alttaki El Ekle'ye dokun."
+      }
+    }
   },
   "seatChangeNote": "{round}. elden itibaren: {from} → {to}",
   "@seatChangeNote": {
