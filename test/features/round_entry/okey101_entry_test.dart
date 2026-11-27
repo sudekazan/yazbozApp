@@ -181,6 +181,20 @@ void main() {
       expect(find.bySemanticsLabel('bu el −202'), findsOneWidget);
     });
 
+    testApp('tuş takımı sıradaki oyuncuyu adıyla söyler', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      expect(find.text('Sıradaki: Mehmet'), findsOneWidget);
+      // Bitiren yazmaz; sıra onu atlar.
+      await tapOn(tester, inSheet('Mehmet'));
+      expect(find.text('Sıradaki: Zeynep'), findsOneWidget);
+    });
+
     testApp('çarpanlar sade adla görünür, toplam çarpan yazılır', (
       tester,
       db,
