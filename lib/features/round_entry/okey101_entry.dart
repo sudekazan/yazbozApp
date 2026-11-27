@@ -350,7 +350,7 @@ class _PlayerRow extends StatelessWidget {
               selected: focused && hasField,
               label: l10n.remainingFieldSemantics(
                 name,
-                hasField ? (entry.isEmpty ? '0' : entry.display) : '–',
+                hasField ? numberFieldSemantics(l10n, entry) : '–',
               ),
               excludeSemantics: true,
               onTap: hasField ? onFocus : null,

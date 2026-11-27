@@ -98,7 +98,7 @@ class _EntryRow extends StatelessWidget {
       selected: focused,
       label: l10n.pointsFieldSemantics(
         name,
-        entry.isEmpty ? '0' : entry.display,
+        numberFieldSemantics(l10n, entry),
         total,
       ),
       excludeSemantics: true,

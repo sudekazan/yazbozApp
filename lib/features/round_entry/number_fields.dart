@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_typography.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'number_entry.dart';
 import 'number_keypad.dart';
 
@@ -75,6 +76,10 @@ class NumberFields {
   }
 }
 
+/// Alanın ekran okuyucu değeri: boşsa "boş", değilse yazılan sayı.
+String numberFieldSemantics(AppLocalizations l10n, NumberEntry entry) =>
+    entry.isEmpty && !entry.negative ? l10n.fieldEmptySemantics : entry.display;
+
 /// Tuş takımıyla yazılan alanın görünümü (sistem klavyesi açılmaz).
 class NumberFieldBox extends StatelessWidget {
   const NumberFieldBox({
@@ -117,18 +122,23 @@ class NumberFieldBox extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              !enabled
-                  ? disabledText
-                  : empty
-                  ? '0'
-                  : entry.display,
-              maxLines: 1,
-              style: score.entry.copyWith(
-                color: !enabled || empty ? scheme.onSurfaceVariant : null,
-                fontFeatures: AppTypography.tabularFigures,
+            if (enabled && empty)
+              Text(
+                AppLocalizations.of(context).fieldEmptyHint,
+                maxLines: 1,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              )
+            else
+              Text(
+                enabled ? entry.display : disabledText,
+                maxLines: 1,
+                style: score.entry.copyWith(
+                  color: enabled ? null : scheme.onSurfaceVariant,
+                  fontFeatures: AppTypography.tabularFigures,
+                ),
               ),
-            ),
             if (focused && enabled) ...[
               const SizedBox(width: AppSpacing.xxs),
               const BlinkingCursor(),

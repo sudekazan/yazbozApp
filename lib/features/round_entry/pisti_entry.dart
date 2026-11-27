@@ -192,7 +192,7 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
         selected: _fields.focus == unit,
         label: l10n.directPointsSemantics(
           unitNames[unit],
-          _fields.entries[unit].isEmpty ? '0' : _fields.entries[unit].display,
+          numberFieldSemantics(l10n, _fields.entries[unit]),
         ),
         excludeSemantics: true,
         onTap: () => change(() => _fields.focusOn(context, unit)),

@@ -914,6 +914,14 @@
   "@keypadNext": {
     "description": "Aşağı ok tuşunun etiketi."
   },
+  "fieldEmptyHint": "yaz",
+  "@fieldEmptyHint": {
+    "description": "Boş sayı alanında soluk görünen ipucu; boş alan 0 sayılır."
+  },
+  "fieldEmptySemantics": "boş",
+  "@fieldEmptySemantics": {
+    "description": "Boş sayı alanının ekran okuyucu değeri (örn. 'Ayşe, bu el boş')."
+  },
   "pointsFieldSemantics": "{name}, bu el {points}, yeni toplam {total}",
   "@pointsFieldSemantics": {
     "description": "El girişindeki oyuncu satırının ekran okuyucu etiketi.",

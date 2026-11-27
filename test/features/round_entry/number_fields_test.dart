@@ -81,4 +81,37 @@ void main() {
       expect(find.byType(BlinkingCursor), findsNothing);
     });
   });
+
+  group('boş alan', () {
+    testWidgets('gri 0 yerine soluk ipucu gösterir', (tester) async {
+      await pumpBox(tester, focused: false);
+      expect(find.text('yaz'), findsOneWidget);
+      expect(find.text('0'), findsNothing);
+    });
+
+    testWidgets('değeri olan alanda ipucu yok', (tester) async {
+      await pumpBox(tester, entry: NumberEntry.fromValue(0));
+      expect(find.text('0'), findsOneWidget);
+      expect(find.text('yaz'), findsNothing);
+    });
+
+    testWidgets('pasif alanda ipucu yerine çizgi görünür', (tester) async {
+      await pumpBox(tester, enabled: false);
+      expect(find.text('–'), findsOneWidget);
+      expect(find.text('yaz'), findsNothing);
+    });
+
+    testWidgets('ekran okuyucu boş alana "boş" der', (tester) async {
+      await pumpBox(tester);
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(NumberFieldBox)),
+      );
+      expect(numberFieldSemantics(l10n, const NumberEntry()), 'boş');
+      expect(
+        numberFieldSemantics(l10n, const NumberEntry(negative: true)),
+        '−',
+      );
+      expect(numberFieldSemantics(l10n, NumberEntry.fromValue(-12)), '−12');
+    });
+  });
 }
