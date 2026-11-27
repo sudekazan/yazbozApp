@@ -43,6 +43,7 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
   final _targetFocus = FocusNode();
   String? _targetError;
   final Map<String, String?> _ruleErrors = {};
+  final _rulesKey = GlobalKey<SetupRulesState>();
   bool _submitted = false;
   int? _usedGroupId;
 
@@ -201,6 +202,9 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
         invalidName.focus.requestFocus();
       } else if (_targetError != null) {
         _targetFocus.requestFocus();
+      } else {
+        // Kurallar kapalıysa hatalı alan görünmez: bölüm açılıp oraya gidilir.
+        _rulesKey.currentState?.revealFirstError();
       }
       setState(() {});
       return;
@@ -384,6 +388,7 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
                       _template == GameTemplate.tavla) ...[
                     const SizedBox(height: AppSpacing.lg),
                     SetupRules(
+                      key: _rulesKey,
                       template: _template,
                       rules: _rules,
                       defaults: rulesFor(_template).defaultRules(_config),
