@@ -274,10 +274,34 @@ void main() {
         two,
       );
       await openEntry(tester, db, id);
-      await tapOn(tester, find.text('Doğrudan puan'));
+      expect(
+        find.text('Pişti ve kartları say, puanı uygulama hesaplar.'),
+        findsOneWidget,
+      );
+      await tapOn(tester, find.text('Puanı yaz'));
+      expect(
+        find.text('Masada hesaplanan puanı doğrudan yaz.'),
+        findsOneWidget,
+      );
       await press(tester, '25v7');
       await save(tester);
       expect((await onlyRound(db, id)).round.result.points, [25, 7]);
+    });
+
+    testApp('son elin modu yeni elde seçili gelir', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        two,
+      );
+      await GameRepository(db).addRound(id, const PistiDirectInput([12, 4]));
+      await openEntry(tester, db, id);
+      expect(find.bySemanticsLabel('Sayı tuşları'), findsOneWidget);
+      expect(
+        find.text('Masada hesaplanan puanı doğrudan yaz.'),
+        findsOneWidget,
+      );
     });
   });
 

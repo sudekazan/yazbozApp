@@ -1330,13 +1330,21 @@
   "@penaltyAmountLabel": {
     "description": "Ceza diyaloğunda tutar alanı."
   },
-  "pistiCountMode": "Sayaçla",
+  "pistiCountMode": "Kartları say",
   "@pistiCountMode": {
     "description": "Pişti: sayaçla giriş."
   },
-  "pistiDirectMode": "Doğrudan puan",
+  "pistiDirectMode": "Puanı yaz",
   "@pistiDirectMode": {
     "description": "Pişti: doğrudan puan girişi."
+  },
+  "pistiCountModeHint": "Pişti ve kartları say, puanı uygulama hesaplar.",
+  "@pistiCountModeHint": {
+    "description": "Pişti: Kartları say modunun altındaki açıklama."
+  },
+  "pistiDirectModeHint": "Masada hesaplanan puanı doğrudan yaz.",
+  "@pistiDirectModeHint": {
+    "description": "Pişti: Puanı yaz modunun altındaki açıklama."
   },
   "pistiAces": "As",
   "@pistiAces": {

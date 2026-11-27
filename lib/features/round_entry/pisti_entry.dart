@@ -54,7 +54,10 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   late final PistiCountInput? _oldCounts = editingInput<PistiCountInput>();
   late final PistiDirectInput? _oldDirect = editingInput<PistiDirectInput>();
 
-  late bool _direct = _oldDirect != null;
+  /// Düzenlenen elin modu; yeni elde oyunun son elindeki mod (hatırlanır).
+  late bool _direct = widget.editing == null
+      ? game.rounds.lastOrNull?.round.input is PistiDirectInput
+      : _oldDirect != null;
 
   late final List<Map<_Counter, int>> _counts = [
     for (var unit = 0; unit < _units; unit++)
@@ -167,6 +170,7 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   @override
   Widget buildBody(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -178,6 +182,13 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
           ],
           selected: {_direct},
           onSelectionChanged: (s) => change(() => _direct = s.single),
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        Text(
+          _direct ? l10n.pistiDirectModeHint : l10n.pistiCountModeHint,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         if (_direct) ..._directRows(l10n) else ..._countRows(l10n),
       ],
