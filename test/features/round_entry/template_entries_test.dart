@@ -144,6 +144,38 @@ void main() {
       expect(y, orderedEquals([...y]..sort()));
     });
 
+    testApp('bitiş puanının diğerlerinden düştüğü başlıkta yazar', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.textContaining('Nasıl bitirdi? · diğerlerinden düşer'),
+        findsOneWidget,
+      );
+    });
+
+    testApp('eşlide bitiş puanı rakip takımdan düşer', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+        mode: PlayMode.pairs,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.textContaining('Nasıl bitirdi? · rakip takımdan düşer'),
+        findsOneWidget,
+      );
+    });
+
     testApp('bitiren, bitiş türü ve gösterge birlikte hesaplanır', (
       tester,
       db,

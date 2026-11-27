@@ -107,6 +107,10 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
           EntrySection(
             step: 2,
             label: l10n.okeyHowFinishedLabel,
+            // Değer bitirenden değil diğerlerinden (eşlide rakiplerden) düşer.
+            hint: game.config.isPairs
+                ? l10n.okeyFinishHintPairs
+                : l10n.okeyFinishHint,
             child: ChoiceGrid(
               columns: 2,
               children: [

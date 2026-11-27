@@ -1159,6 +1159,14 @@
   "@okeyHowFinishedLabel": {
     "description": "Okey: bitiş türü seçiminin etiketi."
   },
+  "okeyFinishHint": "diğerlerinden düşer",
+  "@okeyFinishHint": {
+    "description": "Okey: bitiş puanı bitirenden değil diğer oyunculardan düşer."
+  },
+  "okeyFinishHintPairs": "rakip takımdan düşer",
+  "@okeyFinishHintPairs": {
+    "description": "Eşli Okey: bitiş puanı bitirenin takımından değil rakip takımdan düşer."
+  },
   "okeyFinishNormal": "Normal",
   "@okeyFinishNormal": {
     "description": "Okey: normal bitiş."
