@@ -1155,6 +1155,10 @@
   "@howFinishedLabel": {
     "description": "Bitiş türü seçiminin etiketi."
   },
+  "okeyHowFinishedLabel": "Nasıl bitirdi?",
+  "@okeyHowFinishedLabel": {
+    "description": "Okey: bitiş türü seçiminin etiketi."
+  },
   "okeyFinishNormal": "Normal",
   "@okeyFinishNormal": {
     "description": "Okey: normal bitiş."

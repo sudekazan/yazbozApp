@@ -119,6 +119,31 @@ void main() {
   });
 
   group('Okey', () {
+    testApp('bölümler adım sırasıyla, gösterge en altta ve isteğe bağlı', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      final who = find.bySemanticsLabel(RegExp(r'^1\. adım: Kim bitirdi\?'));
+      final how = find.bySemanticsLabel(RegExp(r'^2\. adım: Nasıl bitirdi\?'));
+      final indicator = find.bySemanticsLabel(
+        RegExp(r'österge gösteren, varsa'),
+      );
+      expect(who, findsOneWidget);
+      expect(how, findsOneWidget);
+      expect(indicator, findsOneWidget);
+      final y = [
+        for (final f in [who, how, indicator]) tester.getTopLeft(f).dy,
+      ];
+      expect(y, orderedEquals([...y]..sort()));
+    });
+
     testApp('bitiren, bitiş türü ve gösterge birlikte hesaplanır', (
       tester,
       db,
@@ -153,8 +178,10 @@ void main() {
       await save(tester);
       expect(find.textContaining('Eli bitireni seç'), findsOneWidget);
 
+      expect(find.textContaining('Nasıl bitirdi?'), findsOneWidget);
       await tapOn(tester, inSheet('Kimse bitiremedi'));
-      expect(find.text('Nasıl bitti?'), findsNothing);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Nasıl bitirdi?'), findsNothing);
       await tapOn(tester, inSheet('Ayşe', 1));
       await save(tester);
       expect((await onlyRound(db, id)).round.result.points, [0, -1, -1, -1]);

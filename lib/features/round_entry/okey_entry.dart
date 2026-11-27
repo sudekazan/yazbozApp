@@ -84,6 +84,7 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EntrySection(
+          step: 1,
           label: l10n.whoFinishedLabel,
           child: ChoiceGrid(
             columns: 2,
@@ -104,7 +105,8 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
         ),
         if (_finisher is! NoFinisher)
           EntrySection(
-            label: l10n.howFinishedLabel,
+            step: 2,
+            label: l10n.okeyHowFinishedLabel,
             child: ChoiceGrid(
               columns: 2,
               children: [
@@ -119,6 +121,7 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
             ),
           ),
         EntrySection(
+          optional: true,
           label: l10n.indicatorShownLabel,
           hint: l10n.indicatorShownHint(formatPoints(-_rules.indicator)),
           child: ChoiceGrid(
