@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yazboz/core/router/app_router.dart';
 import 'package:yazboz/data/db/app_database.dart';
@@ -112,6 +113,28 @@ void main() {
     await openEntry(tester);
     expect(find.text('2. el'), findsOneWidget);
     expect(find.text('Eksi puan için − tuşuna bas.'), findsNothing);
+  });
+
+  testApp('küçük ekranda büyük yazıda yeni toplam kesilmez', (
+    tester,
+    db,
+  ) async {
+    final id = await freeGame(db, ['Abdurrahmangazi Ayşe', 'Mehmet']);
+    await pumpApp(
+      tester,
+      db: db,
+      location: AppRoutes.game(id),
+      size: const Size(320, 568),
+      textScale: 2,
+    );
+    await openEntry(tester);
+    await press(tester, '-99999');
+
+    expect(tester.takeException(), isNull);
+    final total = tester.renderObject<RenderParagraph>(
+      find.text('Yeni toplam −99999'),
+    );
+    expect(total.didExceedMaxLines, isFalse);
   });
 
   testApp('önceki oyuncuya dönülüp düzeltilebilir', (tester, db) async {

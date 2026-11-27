@@ -138,16 +138,16 @@ class _EntryRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Büyük yazıda isim iki satıra iner; "Yeni toplam"
+                      // hiç kesilmez, gerekirse satır uzar.
                       Text(
                         name,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleSmall,
                       ),
                       Text(
                         l10n.newTotalPreview(total),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,
                           fontFeatures: AppTypography.tabularFigures,
