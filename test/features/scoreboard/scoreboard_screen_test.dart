@@ -47,6 +47,7 @@ void main() {
 
     expect(find.text('Serbest'), findsOneWidget);
     expect(find.text('2 el · Hedef 100'), findsOneWidget);
+    expect(find.text('En çok puan kazanır'), findsOneWidget);
     expect(find.text('Ayşe'), findsOneWidget);
     expect(find.text('15'), findsOneWidget);
     expect(find.text('35'), findsOneWidget);
@@ -349,6 +350,7 @@ void main() {
 
     expect(find.text('101 Okey · Eşli'), findsOneWidget);
     expect(find.text('1/9 el · 8 el kaldı'), findsOneWidget);
+    expect(find.text('En az puan kazanır'), findsOneWidget);
     expect(find.text('x2'), findsOneWidget);
     expect(find.text('Ayşe & Zeynep'), findsOneWidget);
     expect(

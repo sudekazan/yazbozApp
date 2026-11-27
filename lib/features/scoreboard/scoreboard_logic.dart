@@ -90,6 +90,7 @@ class ScoreboardView {
     required this.showsDealer,
     required this.target,
     required this.roundsLeft,
+    required this.highestWins,
   });
 
   final List<ScoreColumn> columns;
@@ -114,6 +115,9 @@ class ScoreboardView {
 
   final int? target;
   final int? roundsLeft;
+
+  /// En çok puan mı kazanır; puan motorunun sıralama yönünden gelir.
+  final bool highestWins;
 }
 
 ScoreboardView buildScoreboard(GameSnapshot game) {
@@ -174,6 +178,7 @@ ScoreboardView buildScoreboard(GameSnapshot game) {
     showsDealer: showsDealer,
     target: status.target,
     roundsLeft: status.roundsLeft,
+    highestWins: status.higherIsBetter,
   );
 }
 

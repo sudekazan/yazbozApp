@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -78,8 +76,11 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: _toolbarHeight(context),
-        title: _Title(game: _game, view: view),
+        title: Text(
+          gameTitle(l10n, _game.config.template, _game.config.playMode),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           if (!view.isReadOnly)
             IconButton(
@@ -115,19 +116,6 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
                 label: Text(l10n.addRoundButton),
               ),
       ),
-    );
-  }
-
-  /// Başlık iki satır; büyük yazı boyutunda taşmasın diye yükseklik
-  /// yazı ölçeğiyle büyür.
-  double _toolbarHeight(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final scaler = MediaQuery.textScalerOf(context);
-    double line(TextStyle? style) =>
-        scaler.scale((style?.fontSize ?? 0) * (style?.height ?? 1));
-    return math.max(
-      kToolbarHeight,
-      line(text.titleLarge) + line(text.bodySmall) + AppSpacing.xs,
     );
   }
 
@@ -350,58 +338,5 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
     if (!confirmed) return;
     await repo.finishGame(_game.id);
     if (mounted) context.go(AppRoutes.gameOver(_game.id));
-  }
-}
-
-/// Başlık ve altında el/hedef bilgisi ("4/9 el · 5 el kaldı").
-class _Title extends StatelessWidget {
-  const _Title({required this.game, required this.view});
-
-  final GameSnapshot game;
-  final ScoreboardView view;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final played = view.roundsPlayed;
-    final roundsLeft = view.roundsLeft;
-    final target = view.target;
-    final info = view.isReadOnly
-        ? l10n.scoreboardInfo(
-            l10n.scoreboardFinished,
-            l10n.homeRoundCount(played),
-          )
-        : roundsLeft != null
-        ? l10n.scoreboardInfo(
-            l10n.homeRoundsOfTotal(played, played + roundsLeft),
-            l10n.scoreboardRoundsLeft(roundsLeft),
-          )
-        : target != null
-        ? l10n.scoreboardInfo(
-            l10n.homeRoundCount(played),
-            l10n.scoreboardTarget(target),
-          )
-        : l10n.homeRoundCount(played);
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          gameTitle(l10n, game.config.template, game.config.playMode),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        Text(
-          info,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
-    );
   }
 }

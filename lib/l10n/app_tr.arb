@@ -626,6 +626,14 @@
       }
     }
   },
+  "scoreboardHighestWins": "En çok puan kazanır",
+  "@scoreboardHighestWins": {
+    "description": "Skor tablosunda isimlerin altında; puan motorundan türetilir."
+  },
+  "scoreboardLowestWins": "En az puan kazanır",
+  "@scoreboardLowestWins": {
+    "description": "Skor tablosunda isimlerin altında; puan motorundan türetilir."
+  },
   "undoTooltip": "Son işlemi geri al",
   "@undoTooltip": {
     "description": "Skor tablosundaki geri al ikon butonunun etiketi."

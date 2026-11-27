@@ -238,4 +238,23 @@ void main() {
       expect(v.target, isNull);
     });
   });
+
+  test('kazanma yönü puan motorundan gelir', () async {
+    final highest = await free(['Ayşe', 'Mehmet']);
+    expect((await view(highest)).highestWins, isTrue);
+
+    final lowest = await create(
+      const GameConfig(template: GameTemplate.free, seatCount: 2),
+      const FreeRuleSet(winDirection: WinDirection.lowest),
+      ['Ayşe', 'Mehmet'],
+    );
+    expect((await view(lowest)).highestWins, isFalse);
+
+    final okey101 = await create(
+      const GameConfig(template: GameTemplate.okey101, seatCount: 4),
+      const Okey101RuleSet(),
+      ['Ayşe', 'Mehmet', 'Zeynep', 'Can'],
+    );
+    expect((await view(okey101)).highestWins, isFalse);
+  });
 }

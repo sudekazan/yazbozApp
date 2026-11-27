@@ -8,7 +8,34 @@ import '../common/score_format.dart';
 import '../common/template_labels.dart';
 import 'scoreboard_logic.dart';
 
-/// Üstte sabit duran başlık: isimler, büyük toplamlar, lider ve dağıtıcı.
+/// Tablonun altındaki bilgi: "4/9 el · 5 el kaldı", "2 el · Hedef 100".
+String scoreboardProgress(AppLocalizations l10n, ScoreboardView view) {
+  final played = view.roundsPlayed;
+  final roundsLeft = view.roundsLeft;
+  final target = view.target;
+  if (view.isReadOnly) {
+    return l10n.scoreboardInfo(
+      l10n.scoreboardFinished,
+      l10n.homeRoundCount(played),
+    );
+  }
+  if (roundsLeft != null) {
+    return l10n.scoreboardInfo(
+      l10n.homeRoundsOfTotal(played, played + roundsLeft),
+      l10n.scoreboardRoundsLeft(roundsLeft),
+    );
+  }
+  if (target != null) {
+    return l10n.scoreboardInfo(
+      l10n.homeRoundCount(played),
+      l10n.scoreboardTarget(target),
+    );
+  }
+  return l10n.homeRoundCount(played);
+}
+
+/// Üstte sabit duran başlık: isimler, büyük toplamlar, lider ve dağıtıcı;
+/// altında kazanma yönü ve el/hedef bilgisi.
 class ScoreHeader extends StatelessWidget {
   const ScoreHeader({required this.view, this.onColumnTap, super.key});
 
@@ -60,9 +87,64 @@ class ScoreHeader extends StatelessWidget {
                 ],
               ),
             ],
+            const SizedBox(height: AppSpacing.xs),
+            _GameInfo(view),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "↓ En az puan kazanır          4/9 el · 5 el kaldı". Dar ekranda ve büyük
+/// yazıda iki satıra iner.
+class _GameInfo extends StatelessWidget {
+  const _GameInfo(this.view);
+
+  final ScoreboardView view;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final direction = view.highestWins
+        ? l10n.scoreboardHighestWins
+        : l10n.scoreboardLowestWins;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xxs,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                view.highestWins ? Icons.arrow_upward : Icons.arrow_downward,
+                size: AppSizes.iconSmall,
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xxs),
+            Flexible(
+              child: Text(
+                direction,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
+        Text(
+          scoreboardProgress(l10n, view),
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontFeatures: AppTypography.tabularFigures,
+          ),
+        ),
+      ],
     );
   }
 }
