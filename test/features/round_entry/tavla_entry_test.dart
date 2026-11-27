@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yazboz/core/router/app_router.dart';
 import 'package:yazboz/data/db/app_database.dart';
+import 'package:yazboz/data/repositories/game_models.dart';
 import 'package:yazboz/data/repositories/game_repository.dart';
 import 'package:yazboz/domain/models/game_config.dart';
 import 'package:yazboz/domain/rules/tavla_rules.dart';
@@ -60,5 +61,33 @@ void main() {
     final id = await tavlaGame(db, const TavlaRuleSet(doublingCube: true));
     await openEntry(tester, db, id);
     expect(find.textContaining('3 · '), findsOneWidget);
+  });
+
+  testApp('Normal önceden seçili; dokunmadan kaydedince Normal sayılır', (
+    tester,
+    db,
+  ) async {
+    final id = await tavlaGame(db, const TavlaRuleSet());
+    await openEntry(tester, db, id);
+    expect(
+      find.textContaining('değiştirmezsen Normal sayılır'),
+      findsOneWidget,
+    );
+    await tapOn(tester, inSheet('Mehmet'));
+    await tapOn(tester, find.widgetWithText(FilledButton, 'Eli Kaydet'));
+    await tester.pumpAndSettle();
+    final game = (await GameRepository(db).loadGame(id)) as GameLoaded;
+    expect(game.snapshot.rounds.single.round.result.points, [0, 1]);
+  });
+
+  testApp('düzenlenen elde varsayılan notu görünmez', (tester, db) async {
+    final id = await tavlaGame(db, const TavlaRuleSet());
+    final round = await GameRepository(db)
+        .addRound(id, const TavlaRoundInput(winnerSeat: 0, win: TavlaWin.mars));
+    await pumpApp(tester, db: db, location: AppRoutes.game(id));
+    await tester.tap(find.byKey(ValueKey('round-$round')));
+    await tester.pumpAndSettle();
+    expect(find.text('2 · Nasıl kazandı?'), findsOneWidget);
+    expect(find.textContaining('değiştirmezsen'), findsNothing);
   });
 }

@@ -1143,6 +1143,16 @@
   "@tavlaMars": {
     "description": "Tavla: mars galibiyet."
   },
+  "tavlaDefaultChoiceHint": "değiştirmezsen {choice} sayılır",
+  "@tavlaDefaultChoiceHint": {
+    "description": "Tavla: önceden seçili gelen seçeneğin bölüm başlığındaki notu.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Normal"
+      }
+    }
+  },
   "whoFinishedLabel": "Kim bitirdi?",
   "@whoFinishedLabel": {
     "description": "Okey/101: bitiren seçiminin etiketi."

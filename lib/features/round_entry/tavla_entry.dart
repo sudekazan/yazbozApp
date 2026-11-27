@@ -56,6 +56,10 @@ class _TavlaEntryState extends RoundFormState<TavlaEntry> {
         EntrySection(
           step: 2,
           label: l10n.howWonLabel,
+          // Normal önceden seçili gelir; dokunmadan kaydedilebileceği yazar.
+          hint: widget.editing != null
+              ? null
+              : l10n.tavlaDefaultChoiceHint(l10n.tavlaNormal),
           child: ChoiceGrid(
             columns: 2,
             children: [
