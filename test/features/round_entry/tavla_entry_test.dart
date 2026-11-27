@@ -72,7 +72,25 @@ void main() {
   testApp('küp açıksa üçüncü adım küp olur', (tester, db) async {
     final id = await tavlaGame(db, const TavlaRuleSet(doublingCube: true));
     await openEntry(tester, db, id);
-    expect(find.textContaining('3 · '), findsOneWidget);
+    expect(
+      find.text(
+        '3 · Katlama küpü kaç oldu? · değiştirmezsen Katlanmadı sayılır',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testApp('küp hiç çevrilmediyse Katlanmadı seçili gelir', (tester, db) async {
+    final id = await tavlaGame(db, const TavlaRuleSet(doublingCube: true));
+    await openEntry(tester, db, id);
+    expect(find.text('x1'), findsNothing);
+    expect(tileValue(tester, 'Katlanmadı'), '1 puan');
+    expect(
+      tester
+          .widget<ChoiceTile>(find.widgetWithText(ChoiceTile, 'Katlanmadı'))
+          .selected,
+      isTrue,
+    );
   });
 
   testApp('Normal önceden seçili; dokunmadan kaydedince Normal sayılır', (

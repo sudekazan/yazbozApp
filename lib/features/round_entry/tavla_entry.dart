@@ -95,12 +95,17 @@ class _TavlaEntryState extends RoundFormState<TavlaEntry> {
         if (_rules.doublingCube)
           EntrySection(
             step: 3,
-            label: l10n.ruleDoublingCube,
+            label: l10n.tavlaCubeLabel,
+            hint: widget.editing != null
+                ? null
+                : l10n.tavlaDefaultChoiceHint(l10n.tavlaCubeNotDoubled),
             child: _PointsChoiceGrid(
               choices: [
                 for (final value in TavlaRuleSet.cubeValues)
                   _PointsChoice(
-                    label: l10n.multiplierBadge(value),
+                    label: value == 1
+                        ? l10n.tavlaCubeNotDoubled
+                        : l10n.multiplierBadge(value),
                     points: _points(l10n, _win, value),
                     selected: _cube == value,
                     onTap: () => change(() => _cube = value),
