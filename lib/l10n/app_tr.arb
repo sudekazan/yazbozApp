@@ -1177,38 +1177,41 @@
   "@okey101HowFinishedLabel": {
     "description": "101: bitiş çarpanları bölümünün başlığı."
   },
-  "multipliersHint": "çarpanlar birbiriyle çarpılır",
+  "multipliersHint": "birden çok seçilebilir",
   "@multipliersHint": {
-    "description": "101: bitiş çarpanları açıklaması."
+    "description": "101: bitiş çarpanları açıklaması (hiçbiri seçili değilken)."
   },
-  "okey101WithOkey": "Okeyle ×{multiplier}",
+  "okey101MultiplierTotal": "birden çok seçilebilir · toplam ×{multiplier}",
+  "@okey101MultiplierTotal": {
+    "description": "101: seçilen bitiş çarpanlarının birbiriyle çarpılmış toplamı.",
+    "placeholders": {
+      "multiplier": {
+        "type": "int"
+      }
+    }
+  },
+  "okey101WithOkey": "Okeyle",
   "@okey101WithOkey": {
-    "description": "101: okeyle bitiş seçeneği.",
-    "placeholders": {
-      "multiplier": {
-        "type": "int"
-      }
-    }
+    "description": "101: okeyle bitiş seçeneği."
   },
-  "okey101FromHand": "Elden ×{multiplier}",
+  "okey101FromHand": "Elden",
   "@okey101FromHand": {
-    "description": "101: elden bitiş seçeneği.",
-    "placeholders": {
-      "multiplier": {
-        "type": "int"
-      }
-    }
+    "description": "101: elden bitiş seçeneği."
   },
-  "okey101FromPairs": "Çiftten ×{multiplier}",
+  "okey101FromPairs": "Çiftten",
   "@okey101FromPairs": {
-    "description": "101: çiftten bitiş seçeneği.",
+    "description": "101: çiftten bitiş seçeneği."
+  },
+  "okey101MultiplierValue": "×{multiplier}",
+  "@okey101MultiplierValue": {
+    "description": "101: bitiş seçeneğinin yanında küçük yazılan çarpan.",
     "placeholders": {
       "multiplier": {
         "type": "int"
       }
     }
   },
-  "remainingTilesLabel": "Kalan taşlar",
+  "remainingTilesLabel": "Elinde kalan taşların toplamı",
   "@remainingTilesLabel": {
     "description": "101: oyuncu satırlarının başlığı."
   },
@@ -1220,13 +1223,13 @@
   "@partnerFinished": {
     "description": "101 eşli: bitirenin eşi."
   },
-  "openedPairsChip": "Çift",
+  "openedPairsChip": "Çiftten açtı",
   "@openedPairsChip": {
     "description": "101: çiftten açan oyuncu seçimi."
   },
   "openedPairsTooltip": "{name} çiftten açtı",
   "@openedPairsTooltip": {
-    "description": "101: Çift seçiminin açıklaması.",
+    "description": "101: Çiftten açtı seçiminin açıklaması.",
     "placeholders": {
       "name": {
         "type": "String",

@@ -27,7 +27,10 @@ void main() {
       // Odak ilk yazılabilir alanda (Ayşe); Zeynep açamadı, Can çiftten açtı.
       await press(tester, '38');
       await tapOn(tester, find.widgetWithText(FilterChip, 'Açamadı').at(1));
-      await tapOn(tester, find.widgetWithText(FilterChip, 'Çift').at(2));
+      await tapOn(
+        tester,
+        find.widgetWithText(FilterChip, 'Çiftten açtı').at(2),
+      );
       await press(tester, 'v10');
 
       await tapOn(tester, find.text('Ceza Ekle'));
@@ -94,7 +97,10 @@ void main() {
       );
       await openEntry(tester, db, id);
       expect(find.text('1 · Kim bitirdi?'), findsOneWidget);
-      expect(find.textContaining('2 · Kalan taşlar'), findsOneWidget);
+      expect(
+        find.textContaining('2 · Elinde kalan taşların toplamı'),
+        findsOneWidget,
+      );
       expect(find.textContaining('Cezalar (varsa)'), findsOneWidget);
       // Cezalar kapalı başlar: ceza yok, düğme görünür.
       expect(find.byType(InputChip), findsNothing);
@@ -102,6 +108,29 @@ void main() {
 
       await tapOn(tester, inSheet('Mehmet'));
       expect(find.textContaining('Nasıl bitirdi? (varsa)'), findsOneWidget);
+    });
+
+    testApp('çarpanlar sade adla görünür, toplam çarpan yazılır', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      await tapOn(tester, inSheet('Mehmet'));
+      expect(find.textContaining('· birden çok seçilebilir'), findsOneWidget);
+      expect(find.text('Elden ×2'), findsOneWidget);
+      expect(find.text('Çiftten ×2'), findsOneWidget);
+
+      await tapOn(tester, inSheet('Okeyle ×2'));
+      expect(find.textContaining('toplam ×2'), findsOneWidget);
+      await tapOn(tester, inSheet('Elden ×2'));
+      // Çarpanlar birbiriyle çarpılır.
+      expect(find.textContaining('toplam ×4'), findsOneWidget);
     });
   });
 }

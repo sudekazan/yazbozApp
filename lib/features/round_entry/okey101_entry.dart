@@ -95,6 +95,12 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
     _fixFocus();
   });
 
+  /// Seçilen bitiş çarpanlarının çarpımı (kural: birbiriyle çarpılır).
+  int get _multiplier =>
+      (_withOkey ? _rules.okeyMultiplier : 1) *
+      (_fromHand ? _rules.handFinishMultiplier : 1) *
+      (_fromPairs ? _rules.pairsFinishMultiplier : 1);
+
   @override
   List<String> formErrors(AppLocalizations l10n) => [
     if (_finisher == null) l10n.errorFinisherOrNobody,
@@ -174,25 +180,28 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
           EntrySection(
             label: l10n.okey101HowFinishedLabel,
             optional: true,
-            hint: l10n.multipliersHint,
-            child: ChoiceGrid(
-              columns: 3,
+            hint: _multiplier > 1
+                ? l10n.okey101MultiplierTotal(_multiplier)
+                : l10n.multipliersHint,
+            child: Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
               children: [
-                ChoiceTile(
-                  label: l10n.okey101WithOkey(_rules.okeyMultiplier),
-                  exclusive: false,
+                _FinishChip(
+                  label: l10n.okey101WithOkey,
+                  multiplier: _rules.okeyMultiplier,
                   selected: _withOkey,
                   onTap: () => change(() => _withOkey = !_withOkey),
                 ),
-                ChoiceTile(
-                  label: l10n.okey101FromHand(_rules.handFinishMultiplier),
-                  exclusive: false,
+                _FinishChip(
+                  label: l10n.okey101FromHand,
+                  multiplier: _rules.handFinishMultiplier,
                   selected: _fromHand,
                   onTap: () => change(() => _fromHand = !_fromHand),
                 ),
-                ChoiceTile(
-                  label: l10n.okey101FromPairs(_rules.pairsFinishMultiplier),
-                  exclusive: false,
+                _FinishChip(
+                  label: l10n.okey101FromPairs,
+                  multiplier: _rules.pairsFinishMultiplier,
                   selected: _fromPairs,
                   onTap: () => change(() => _fromPairs = !_fromPairs),
                 ),
@@ -268,7 +277,50 @@ String _penaltyKindLabel(AppLocalizations l10n, Okey101PenaltyKind kind) =>
       Okey101PenaltyKind.custom => l10n.penaltyCustom,
     };
 
-/// Oyuncu satırı: isim, Çift/Açamadı seçimi, kalan taş alanı, el puanı.
+/// Bitiş biçimi seçeneği: sade ad, yanında küçük yazıyla çarpanı
+/// ("Okeyle ×2"). Birden çok seçilebilir.
+class _FinishChip extends StatelessWidget {
+  const _FinishChip({
+    required this.label,
+    required this.multiplier,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final int multiplier;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return FilterChip(
+      label: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: label),
+            const TextSpan(text: ' '),
+            TextSpan(
+              text: l10n.okey101MultiplierValue(multiplier),
+              // Seçiliyken çipin yazı rengi kalır (kontrast için).
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: selected ? null : theme.colorScheme.onSurfaceVariant,
+                fontFeatures: AppTypography.tabularFigures,
+              ),
+            ),
+          ],
+        ),
+      ),
+      selected: selected,
+      onSelected: (_) => onTap(),
+    );
+  }
+}
+
+/// Oyuncu satırı: isim, Çiftten açtı/Açamadı seçimi, kalan taş alanı ve
+/// el puanı.
 class _PlayerRow extends StatelessWidget {
   const _PlayerRow({
     required this.name,
