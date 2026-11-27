@@ -1215,6 +1215,10 @@
   "@remainingTilesLabel": {
     "description": "101: oyuncu satırlarının başlığı."
   },
+  "okey101PointsAfterFinisher": "puan, bitiren seçilince görünür",
+  "@okey101PointsAfterFinisher": {
+    "description": "101: bitiren seçilmeden satırlarda el puanı hesaplanamaz."
+  },
   "playerFinished": "Bitirdi",
   "@playerFinished": {
     "description": "101: eli bitiren oyuncunun satırı."

@@ -234,6 +234,8 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
         EntrySection(
           step: 2,
           label: l10n.remainingTilesLabel,
+          // Çarpan bitirene bağlı; bitiren seçilmeden puan hesaplanamaz.
+          hint: _finisher == null ? l10n.okey101PointsAfterFinisher : null,
           child: Column(
             children: [
               for (var seat = 0; seat < seatNames.length; seat++)
@@ -250,6 +252,7 @@ class _Okey101EntryState extends RoundFormState<Okey101Entry> {
                   focused: _fields.focus == seat,
                   hasField: _hasField(seat),
                   points: points?[seat],
+                  waiting: _finisher == null,
                   onFocus: () => change(() => _fields.focusOn(context, seat)),
                   onToggle: (state) => _toggleState(seat, state),
                 ),
@@ -353,6 +356,7 @@ class _PlayerRow extends StatelessWidget {
     required this.focused,
     required this.hasField,
     required this.points,
+    required this.waiting,
     required this.onFocus,
     required this.onToggle,
     super.key,
@@ -367,6 +371,9 @@ class _PlayerRow extends StatelessWidget {
   final bool focused;
   final bool hasField;
   final int? points;
+
+  /// Bitiren seçilmedi: puan sütunu boş kalır (ipucu bölüm başlığında).
+  final bool waiting;
   final VoidCallback onFocus;
   final ValueChanged<Okey101PlayerState> onToggle;
 
@@ -447,20 +454,22 @@ class _PlayerRow extends StatelessWidget {
             ),
             SizedBox(
               width: AppSizes.entryPointsWidth,
-              child: Semantics(
-                label: l10n.roundPointsSemantics(pointsText),
-                excludeSemantics: true,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Text(
-                    pointsText,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontFeatures: AppTypography.tabularFigures,
+              child: waiting
+                  ? null
+                  : Semantics(
+                      label: l10n.roundPointsSemantics(pointsText),
+                      excludeSemantics: true,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(
+                          pointsText,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontFeatures: AppTypography.tabularFigures,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
             ),
           ],
         ),

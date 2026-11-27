@@ -151,6 +151,36 @@ void main() {
       );
     });
 
+    testApp('el puanı yazdıkça satırda görünür', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey101,
+        const Okey101RuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      // Bitiren seçilmeden puan hesaplanamaz; ipucu başlıkta.
+      expect(
+        find.textContaining('puan, bitiren seçilince görünür'),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel(RegExp('^bu el')), findsNothing);
+
+      await tapOn(tester, inSheet('Mehmet'));
+      expect(
+        find.textContaining('puan, bitiren seçilince görünür'),
+        findsNothing,
+      );
+      expect(find.bySemanticsLabel('bu el −101'), findsOneWidget);
+      await press(tester, '3');
+      expect(find.bySemanticsLabel('bu el 3'), findsOneWidget);
+      await press(tester, '8');
+      expect(find.bySemanticsLabel('bu el 38'), findsOneWidget);
+      await tapOn(tester, inSheet('Okeyle ×2'));
+      expect(find.bySemanticsLabel('bu el 76'), findsOneWidget);
+      expect(find.bySemanticsLabel('bu el −202'), findsOneWidget);
+    });
+
     testApp('çarpanlar sade adla görünür, toplam çarpan yazılır', (
       tester,
       db,
