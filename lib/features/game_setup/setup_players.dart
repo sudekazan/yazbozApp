@@ -73,6 +73,7 @@ class SetupPlayers extends StatelessWidget {
         Text(l10n.setupPlayersTitle, style: theme.textTheme.titleSmall),
         Text(l10n.setupPlayersHint, style: muted),
         if (isPairs) Text(l10n.setupPairsHint, style: muted),
+        if (showDealer) Text(l10n.setupDealerHint, style: muted),
         const SizedBox(height: AppSpacing.xs),
         Card(
           child: ReorderableListView.builder(

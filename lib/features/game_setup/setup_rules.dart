@@ -72,6 +72,17 @@ class SetupTemplateOptions extends StatelessWidget {
             selected: {rules['mode']! as String},
             onSelectionChanged: (s) => onRule('mode', s.single),
           ),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xxs),
+            child: Text(
+              rules['mode'] == 'plain'
+                  ? l10n.batakPlainHint
+                  : l10n.batakBiddingHint,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
           const SizedBox(height: AppSpacing.lg),
           FieldLabel(l10n.gameLengthLabel),
           SegmentedButton<String>(
@@ -147,8 +158,9 @@ class SetupTemplateOptions extends StatelessWidget {
   );
 }
 
-/// Kapalı gelen "Kurallar" bölümü: şablonun puan değerleri.
-class SetupRules extends StatelessWidget {
+/// Kapalı gelen "Kurallar" bölümü: özet ve "Kuralları Değiştir" butonu;
+/// açılınca şablonun puan değerleri düzenlenir.
+class SetupRules extends StatefulWidget {
   const SetupRules({
     required this.template,
     required this.rules,
@@ -165,70 +177,167 @@ class SetupRules extends StatelessWidget {
   final void Function(String key, Object? value, String? error) onRule;
 
   @override
+  State<SetupRules> createState() => SetupRulesState();
+}
+
+class SetupRulesState extends State<SetupRules> {
+  bool _expanded = false;
+  final Map<String, FocusNode> _focus = {};
+
+  FocusNode _focusOf(String key) => _focus.putIfAbsent(key, FocusNode.new);
+
+  @override
+  void dispose() {
+    for (final node in _focus.values) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  /// Hatalı bir alan varsa bölümü açar ve ilk hatalı alana odaklanır;
+  /// odaklanan alan ekranda görünüre kayar.
+  void revealFirstError() {
+    final field = ruleFields(widget.template)
+        .where((f) => widget.errors[f.key] != null)
+        .firstOrNull;
+    if (field == null) return;
+    final focus = _focusOf(field.key);
+    setState(() {
+      // Bölüm açılırken liste henüz kısa; açılış bitince alana tekrar kayılır.
+      if (!_expanded) _scrollAfterOpen = focus;
+      _expanded = true;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) focus.requestFocus();
+    });
+  }
+
+  FocusNode? _scrollAfterOpen;
+
+  void _onSizeEnd() {
+    final context = _scrollAfterOpen?.context;
+    _scrollAfterOpen = null;
+    if (context == null || !context.mounted) return;
+    Scrollable.ensureVisible(
+      context,
+      alignment: 0.5,
+      duration: AppDurations.resolve(context, AppDurations.medium),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final changed =
-        rulesChanged(rules, defaults) || errors.values.any((e) => e != null);
+        rulesChanged(widget.rules, widget.defaults) ||
+        widget.errors.values.any((e) => e != null);
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: ExpansionTile(
-        // Kapatılıp açılınca yazılan değer kaybolmasın.
-        maintainState: true,
-        expansionAnimationStyle: AnimationStyle(
-          duration: AppDurations.resolve(context, AppDurations.medium),
-          reverseDuration: AppDurations.resolve(context, AppDurations.medium),
-        ),
-        shape: const Border(),
-        collapsedShape: const Border(),
-        title: Text(l10n.rulesTitle),
-        subtitle: Text(
-          changed ? l10n.rulesChangedSubtitle : l10n.rulesDefaultSubtitle,
-        ),
-        childrenPadding: const EdgeInsets.fromLTRB(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
           AppSpacing.md,
-          0,
-          AppSpacing.md,
-          AppSpacing.md,
+          AppSpacing.xs,
+          AppSpacing.xs,
+          AppSpacing.xs,
         ),
-        children: [
-          for (final field in ruleFields(template))
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: TextFormField(
-                key: ValueKey('rule-${field.key}'),
-                initialValue: '${rules[field.key]}',
-                keyboardType: TextInputType.numberWithOptions(
-                  signed: field.allowsNegative,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: AppSpacing.xs),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.rulesTitle, style: theme.textTheme.titleSmall),
+                      Text(
+                        changed
+                            ? l10n.rulesChangedSubtitle
+                            : l10n.rulesDefaultSubtitle,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                inputFormatters: numberFormatters(
-                  allowNegative: field.allowsNegative,
+                TextButton.icon(
+                  onPressed: () => setState(() => _expanded = !_expanded),
+                  icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
+                  label: Text(
+                    _expanded ? l10n.hideRulesButton : l10n.editRulesButton,
+                  ),
                 ),
-                decoration: InputDecoration(
-                  labelText: ruleLabel(l10n, field.key),
-                  errorText: errors[field.key],
+              ],
+            ),
+            AnimatedSize(
+              duration: AppDurations.resolve(context, AppDurations.medium),
+              alignment: Alignment.topCenter,
+              onEnd: _onSizeEnd,
+              // Kapatılıp açılınca yazılan değer kaybolmasın.
+              child: Visibility(
+                visible: _expanded,
+                maintainState: true,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    right: AppSpacing.xs,
+                    bottom: AppSpacing.xs,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: _fields(l10n),
+                  ),
                 ),
-                onChanged: (text) {
-                  final value = int.tryParse(text);
-                  final error = value == null
-                      ? l10n.ruleNumberError
-                      : field.accepts(value)
-                      ? null
-                      : l10n.ruleRangeError(field.min, field.max);
-                  onRule(field.key, value, error);
-                },
               ),
             ),
-          if (template == GameTemplate.tavla)
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.ruleDoublingCube),
-              value: rules['doublingCube'] == true,
-              onChanged: (v) => onRule('doublingCube', v, null),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
+
+  List<Widget> _fields(AppLocalizations l10n) => [
+    for (final field in ruleFields(widget.template))
+      Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.sm),
+        child: TextFormField(
+          key: ValueKey('rule-${field.key}'),
+          focusNode: _focusOf(field.key),
+          initialValue: '${widget.rules[field.key]}',
+          keyboardType: TextInputType.numberWithOptions(
+            signed: field.allowsNegative,
+          ),
+          inputFormatters: numberFormatters(
+            allowNegative: field.allowsNegative,
+          ),
+          decoration: InputDecoration(
+            labelText: ruleLabel(l10n, field.key),
+            errorText: widget.errors[field.key],
+          ),
+          onChanged: (text) {
+            final value = int.tryParse(text);
+            final error = value == null
+                ? l10n.ruleNumberError
+                : field.accepts(value)
+                ? null
+                : l10n.ruleRangeError(field.min, field.max);
+            widget.onRule(field.key, value, error);
+          },
+        ),
+      ),
+    if (widget.template == GameTemplate.tavla)
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(l10n.ruleDoublingCube),
+        value: widget.rules['doublingCube'] == true,
+        onChanged: (v) => widget.onRule('doublingCube', v, null),
+      ),
+  ];
 }
 
 String ruleLabel(AppLocalizations l10n, String key) => switch (key) {

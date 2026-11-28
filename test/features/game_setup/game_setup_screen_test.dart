@@ -115,6 +115,12 @@ void main() {
 
     testApp('ilk dağıtıcı dokunarak seçilir', (tester, db) async {
       await openSetup(tester, db, GameTemplate.free);
+      expect(
+        find.text(
+          'İlk eli kim dağıtıyor? Onun yanındaki kart simgesine dokun.',
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.byTooltip('Oyuncu 3 ilk dağıtsın'));
       await tester.pumpAndSettle();
       expect(find.byTooltip('İlk dağıtan: Oyuncu 3'), findsOneWidget);
@@ -262,9 +268,20 @@ void main() {
     ) async {
       await openSetup(tester, db, GameTemplate.tavla);
       expect(find.byTooltip('Oyuncu 2 ilk dağıtsın'), findsNothing);
+      expect(find.textContaining('İlk eli kim dağıtıyor?'), findsNothing);
       await tester.tap(find.widgetWithText(ChoiceChip, '7'));
       await start(tester);
       expect((await createdGame(db)).rules.toJson()['target'], 7);
+    });
+
+    testApp('Batak modunun ne demek olduğu altında yazar', (tester, db) async {
+      await openSetup(tester, db, GameTemplate.batak);
+      expect(find.textContaining('İhaleyi alan, tutturursa'), findsOneWidget);
+      await tester.ensureVisible(find.text('Düz Batak'));
+      await tester.tap(find.text('Düz Batak'));
+      await tester.pumpAndSettle();
+      expect(find.text('Herkes aldığı el kadar puan yazar.'), findsOneWidget);
+      expect(find.textContaining('İhaleyi alan, tutturursa'), findsNothing);
     });
 
     testApp('Batakta hedef puanla oynanırken hedef zorunlu', (
@@ -296,7 +313,9 @@ void main() {
       db,
     ) async {
       await openSetup(tester, db, GameTemplate.okey);
-      await tester.tap(find.text('Kurallar'));
+      expect(find.text('Standart kurallar'), findsOneWidget);
+      await tester.ensureVisible(find.text('Kuralları Değiştir'));
+      await tester.tap(find.text('Kuralları Değiştir'));
       await tester.pumpAndSettle();
       final field = find.byKey(const ValueKey('rule-startingPoints'));
       await tester.ensureVisible(field);
@@ -310,6 +329,45 @@ void main() {
       await start(tester);
       expect((await createdGame(db)).rules.toJson()['startingPoints'], 15);
     });
+
+    testApp('kurallar kapalı başlar, açılıp kapanır', (tester, db) async {
+      await openSetup(tester, db, GameTemplate.okey);
+      final field = find.byKey(const ValueKey('rule-startingPoints'));
+      expect(field.hitTestable(), findsNothing);
+      await tester.ensureVisible(find.text('Kuralları Değiştir'));
+      await tester.tap(find.text('Kuralları Değiştir'));
+      await tester.pumpAndSettle();
+      expect(field.hitTestable(), findsOneWidget);
+      await tester.ensureVisible(find.text('Kuralları Gizle'));
+      await tester.tap(find.text('Kuralları Gizle'));
+      await tester.pumpAndSettle();
+      expect(field.hitTestable(), findsNothing);
+    });
+
+    testApp('kapalı kurallarda hata varsa başlatınca bölüm açılıp alana '
+        'odaklanılır', (tester, db) async {
+      await openSetup(tester, db, GameTemplate.okey);
+      await tester.ensureVisible(find.text('Kuralları Değiştir'));
+      await tester.tap(find.text('Kuralları Değiştir'));
+      await tester.pumpAndSettle();
+      final field = find.byKey(const ValueKey('rule-indicator'));
+      await tester.ensureVisible(field);
+      await tester.enterText(field, '');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Kuralları Gizle'));
+      await tester.tap(find.text('Kuralları Gizle'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bazı kurallar değiştirildi'), findsOneWidget);
+
+      await start(tester);
+      expect(await db.select(db.games).get(), isEmpty);
+      expect(field.hitTestable(), findsOneWidget);
+      final editable = tester.widget<EditableText>(
+        find.descendant(of: field, matching: find.byType(EditableText)),
+      );
+      expect(editable.focusNode.hasFocus, isTrue);
+      expect(find.text('Geçerli bir sayı gir.'), findsOneWidget);
+    });
   });
 
   testApp('küçük ekranda büyük yazıyla taşma olmaz', (tester, db) async {
@@ -321,6 +379,9 @@ void main() {
       textScale: 2,
     );
     await tester.tap(find.text('Eşli'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Kuralları Değiştir'));
+    await tester.tap(find.text('Kuralları Değiştir'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
