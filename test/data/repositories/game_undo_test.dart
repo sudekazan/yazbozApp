@@ -1,4 +1,4 @@
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yazboz/data/db/app_database.dart';
@@ -120,5 +120,25 @@ void main() {
     expect(await repo.undo(gameId), isFalse);
     final otherGame = ((await repo.loadGame(other)) as GameLoaded).snapshot;
     expect(otherGame.rounds, hasLength(1));
+  });
+
+  test('undoLast neyin geri alındığını ve elin kimliğini söyler', () async {
+    expect(await repo.undoLast(gameId), isNull);
+    final id = await repo.addRound(gameId, const FreeRoundInput([1, 2, 3]));
+    await repo.updateRound(id, const FreeRoundInput([4, 5, 6]));
+    await repo.renamePlayer(gameId, 0, 'Ayla');
+
+    expect(await repo.undoLast(gameId), (
+      kind: UndoKind.seatingChanged,
+      roundId: null,
+    ));
+    expect(await repo.undoLast(gameId), (
+      kind: UndoKind.roundEdited,
+      roundId: id,
+    ));
+    expect(await repo.undoLast(gameId), (
+      kind: UndoKind.roundAdded,
+      roundId: id,
+    ));
   });
 }

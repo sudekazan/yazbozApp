@@ -247,4 +247,103 @@ void main() {
       expect(points.points.last, 12345);
     });
   }
+
+  group('kazara kapanma', () {
+    testApp('boşken X ile hemen kapanır', (tester, db) async {
+      final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+      await pumpApp(tester, db: db, location: AppRoutes.game(id));
+      await openEntry(tester);
+      await tester.tap(find.byTooltip('Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text('1. el'), findsNothing);
+      expect(find.text('Kaydetmeden kapatılsın mı?'), findsNothing);
+    });
+
+    testApp('puan yazılmışken X onay sorar; vazgeçince girdi kalır', (
+      tester,
+      db,
+    ) async {
+      final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+      await pumpApp(tester, db: db, location: AppRoutes.game(id));
+      await openEntry(tester);
+      await press(tester, '12');
+      await tester.tap(find.byTooltip('Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Kaydetmeden kapatılsın mı?'), findsOneWidget);
+      expect(find.text('Bu ele girdiğin puanlar silinir.'), findsOneWidget);
+
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Yeni toplam 12'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Kapat'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaydetmeden Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text('1. el'), findsNothing);
+      expect((await snapshotOf(db, id)).rounds, isEmpty);
+    });
+
+    testApp('aşağı kaydırınca kapanmaz', (tester, db) async {
+      final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+      await pumpApp(tester, db: db, location: AppRoutes.game(id));
+      await openEntry(tester);
+      await press(tester, '7');
+      await tester.drag(find.text('1. el'), const Offset(0, 600));
+      await tester.pumpAndSettle();
+      expect(find.text('1. el'), findsOneWidget);
+      expect(find.text('Yeni toplam 7'), findsOneWidget);
+    });
+  });
+
+  testApp('serbestte hepsi boşken kaydetmez, bilerek yazılan 0 kaydedilir', (
+    tester,
+    db,
+  ) async {
+    final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+    await pumpApp(tester, db: db, location: AppRoutes.game(id));
+    await openEntry(tester);
+    await save(tester);
+    expect(
+      find.text(
+        'En az bir oyuncuya puan yaz. Kimse puan almadıysa birine 0 yaz.',
+      ),
+      findsOneWidget,
+    );
+    expect((await snapshotOf(db, id)).rounds, isEmpty);
+
+    await press(tester, '0');
+    await save(tester);
+    expect((await snapshotOf(db, id)).rounds.single.round.result.points, [
+      0,
+      0,
+    ]);
+  });
+
+  testApp('düzenlenen elde Eli Sil onay sorar ve eli siler', (
+    tester,
+    db,
+  ) async {
+    final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+    await GameRepository(db).addRound(id, const FreeRoundInput([5, 3]));
+    await pumpApp(tester, db: db, location: AppRoutes.game(id));
+    await tester.tap(find.bySemanticsLabel(RegExp('^1. el:')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Eli Sil'));
+    await tester.pumpAndSettle();
+    expect(find.text('1. el silinsin mi?'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Eli Sil'));
+    await tester.pumpAndSettle();
+
+    expect((await snapshotOf(db, id)).rounds, isEmpty);
+    expect(find.text('1. el silindi'), findsOneWidget);
+  });
+
+  testApp('yeni elde Eli Sil görünmez', (tester, db) async {
+    final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+    await pumpApp(tester, db: db, location: AppRoutes.game(id));
+    await openEntry(tester);
+    expect(find.byTooltip('Eli Sil'), findsNothing);
+  });
 }

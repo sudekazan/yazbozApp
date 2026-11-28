@@ -46,6 +46,7 @@ class PlayerNameDialog extends StatefulWidget {
     required this.label,
     required this.helper,
     this.initialName = '',
+    this.otherNames = const [],
     super.key,
   });
 
@@ -53,6 +54,9 @@ class PlayerNameDialog extends StatefulWidget {
   final String label;
   final String helper;
   final String initialName;
+
+  /// Masadaki diğer oyuncuların isimleri; aynısı yazılamaz.
+  final List<String> otherNames;
 
   @override
   State<PlayerNameDialog> createState() => _PlayerNameDialogState();
@@ -73,7 +77,7 @@ class _PlayerNameDialogState extends State<PlayerNameDialog> {
   }
 
   void _save() {
-    final error = validatePlayerName(_controller.text);
+    final error = validatePlayerNameAmong(_controller.text, widget.otherNames);
     if (error != null) {
       setState(() => _error = error);
       return;
@@ -106,6 +110,7 @@ class _PlayerNameDialogState extends State<PlayerNameDialog> {
             NameError.tooLong => l10n.nameErrorTooLong(
               Limits.maxPlayerNameLength,
             ),
+            NameError.duplicate => l10n.nameErrorDuplicate,
             null => null,
           },
         ),

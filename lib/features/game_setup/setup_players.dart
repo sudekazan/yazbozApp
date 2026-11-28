@@ -209,11 +209,13 @@ class _PlayerRow extends StatelessWidget {
               },
               decoration: InputDecoration(
                 labelText: l10n.playerFieldLabel(index + 1),
+                errorMaxLines: 3,
                 errorText: switch (error) {
                   NameError.empty => l10n.nameErrorEmpty,
                   NameError.tooLong => l10n.nameErrorTooLong(
                     Limits.maxPlayerNameLength,
                   ),
+                  NameError.duplicate => l10n.nameErrorDuplicate,
                   null => null,
                 },
               ),

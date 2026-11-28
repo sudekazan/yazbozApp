@@ -66,4 +66,24 @@ void main() {
       expect(isPointsInRange(-100000), isFalse);
     });
   });
+
+  group('Aynı isim', () {
+    test('başka oyuncuda olan isim reddedilir', () {
+      expect(
+        validatePlayerNameAmong('Ali', ['Ayşe', 'Ali']),
+        NameError.duplicate,
+      );
+    });
+
+    test('büyük/küçük harf ve boşluk fark etmez, Türkçe I/İ doğru', () {
+      expect(validatePlayerNameAmong(' ali ', ['ALİ']), NameError.duplicate);
+      expect(validatePlayerNameAmong('Işıl', ['ışıl']), NameError.duplicate);
+      expect(validatePlayerNameAmong('Ilgın', ['İlgin']), isNull);
+    });
+
+    test('farklı isim kabul edilir, temel hata önce gelir', () {
+      expect(validatePlayerNameAmong('Ali K.', ['Ali']), isNull);
+      expect(validatePlayerNameAmong('', ['']), NameError.empty);
+    });
+  });
 }

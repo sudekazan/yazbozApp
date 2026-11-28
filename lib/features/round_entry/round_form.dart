@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +11,20 @@ import '../../domain/validation.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../common/haptics.dart';
 import '../common/template_labels.dart';
+import '../scoreboard/scoreboard_dialogs.dart' show confirmAction;
 import 'entry_widgets.dart';
+
+/// El girişi sayfası nasıl kapandı.
+enum RoundEntryResult {
+  /// El kaydedildi.
+  saved,
+
+  /// Düzenlenen el için "Eli Sil"e dokunuldu; silme onayı tabloda sorulur.
+  deleteRequested,
+
+  /// Kaydetmeden kapatıldı.
+  closed,
+}
 
 /// Bir şablonun el girişi formu. Ortak iskeleti (başlık, kaydırılan içerik,
 /// hata, önizleme, tuş takımı, Kaydet) [RoundFormState] kurar.
@@ -85,6 +100,35 @@ abstract class RoundFormState<W extends RoundForm> extends ConsumerState<W> {
     return {for (final e in errors) roundErrorText(l10n, e)}.toList();
   }
 
+  /// Sayfa açıldığındaki girdi; kapatırken değişiklik var mı diye bakılır.
+  String? _initialInput;
+
+  /// Girdinin karşılaştırılabilir hali. Eksik formda girdi kurulamazsa boş.
+  String _inputKey() {
+    try {
+      return jsonEncode(buildInput().toJson());
+    } on Object {
+      return '';
+    }
+  }
+
+  bool get _isDirty => _initialInput != null && _inputKey() != _initialInput;
+
+  /// Girilen bir şey varsa kapatmadan önce sorar.
+  Future<void> _confirmClose() async {
+    final l10n = AppLocalizations.of(context);
+    final navigator = Navigator.of(context);
+    final confirmed = await confirmAction(
+      context,
+      title: l10n.discardEntryTitle,
+      message: widget.editing == null
+          ? l10n.discardEntryMessage
+          : l10n.discardEditMessage,
+      confirmLabel: l10n.discardEntryButton,
+    );
+    if (confirmed && mounted) navigator.pop(RoundEntryResult.closed);
+  }
+
   /// Girdiyi değiştirir; eski "kaydedilemedi" uyarısı kalkar.
   void change(VoidCallback fn) => setState(() {
     fn();
@@ -118,94 +162,121 @@ abstract class RoundFormState<W extends RoundForm> extends ConsumerState<W> {
     }
     if (!mounted) return;
     ref.confirmHaptic();
-    Navigator.of(context).pop(true);
+    Navigator.of(context).pop(RoundEntryResult.saved);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    _initialInput ??= _inputKey();
     final errors = [
       if (_attempted) ..._errors(l10n),
       if (_failed) l10n.roundSaveError,
     ];
     final keypad = buildKeypad(context);
 
-    return SafeArea(
-      top: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSpacing.screen,
-              end: AppSpacing.xxs,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.roundEntryTitle(roundNumber),
-                      style: theme.textTheme.titleLarge,
-                    ),
+    return PopScope<RoundEntryResult>(
+      // Geri tuşu, X ve sayfa dışına dokunuş: girilen puanlar sessizce
+      // kaybolmasın.
+      canPop: !_isDirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmClose();
+      },
+      child: SafeArea(
+        top: false,
+        child: _buildContent(context, l10n, theme, errors, keypad),
+      ),
+    );
+  }
+
+  Widget _buildContent(
+    BuildContext context,
+    AppLocalizations l10n,
+    ThemeData theme,
+    List<String> errors,
+    Widget? keypad,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: AppSpacing.screen,
+            end: AppSpacing.xxs,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.roundEntryTitle(roundNumber),
+                    style: theme.textTheme.titleLarge,
                   ),
                 ),
-                IconButton(
-                  tooltip: l10n.closeTooltip,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(context).pop(false),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.screen,
-                0,
-                AppSpacing.screen,
-                AppSpacing.md,
               ),
-              child: buildBody(context),
-            ),
+              if (widget.editing != null)
+                IconButton(
+                  tooltip: l10n.deleteRoundButton,
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () =>
+                      Navigator.of(context)
+                          .pop(RoundEntryResult.deleteRequested),
+                ),
+              IconButton(
+                tooltip: l10n.closeTooltip,
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
+            ],
           ),
-          Padding(
+        ),
+        Expanded(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.screen,
-              AppSpacing.xs,
+              0,
               AppSpacing.screen,
-              AppSpacing.screen,
+              AppSpacing.md,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (errors.isNotEmpty) ...[
-                  EntryErrors(errors),
-                  const SizedBox(height: AppSpacing.xs),
-                ],
-                if (showsPreview) ...[
-                  PointsPreview(names: unitNames, points: previewPoints),
-                  const SizedBox(height: AppSpacing.xs),
-                ],
-                if (keypad != null) ...[
-                  keypad,
-                  const SizedBox(height: AppSpacing.xxs),
-                ],
-                FilledButton(
-                  onPressed: _saving ? null : _save,
-                  child: Text(
-                    widget.editing == null
-                        ? l10n.saveRoundButton
-                        : l10n.saveRoundChangesButton,
-                  ),
-                ),
-              ],
-            ),
+            child: buildBody(context),
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screen,
+            AppSpacing.xs,
+            AppSpacing.screen,
+            AppSpacing.screen,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (errors.isNotEmpty) ...[
+                EntryErrors(errors),
+                const SizedBox(height: AppSpacing.xs),
+              ],
+              if (showsPreview) ...[
+                PointsPreview(names: unitNames, points: previewPoints),
+                const SizedBox(height: AppSpacing.xs),
+              ],
+              if (keypad != null) ...[
+                keypad,
+                const SizedBox(height: AppSpacing.xxs),
+              ],
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: Text(
+                  widget.editing == null
+                      ? l10n.saveRoundButton
+                      : l10n.saveRoundChangesButton,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

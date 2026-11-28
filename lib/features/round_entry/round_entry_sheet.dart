@@ -8,19 +8,23 @@ import 'free_entry.dart';
 import 'okey101_entry.dart';
 import 'okey_entry.dart';
 import 'pisti_entry.dart';
+import 'round_form.dart';
 import 'tavla_entry.dart';
 
+export 'round_form.dart' show RoundEntryResult;
+
 /// El girişi sayfasını açar. [editing] verilirse o el düzenlenir.
-/// El kaydedilirse `true` döner.
-Future<bool> showRoundEntrySheet(
+/// Aşağı kaydırarak kapanmaz; girilen puanlar yanlışlıkla kaybolmasın.
+Future<RoundEntryResult> showRoundEntrySheet(
   BuildContext context, {
   required GameSnapshot game,
   StoredRound? editing,
 }) async {
-  final saved = await showModalBottomSheet<bool>(
+  final result = await showModalBottomSheet<RoundEntryResult>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    enableDrag: false,
     builder: (context) => FractionallySizedBox(
       heightFactor: AppSizes.entrySheetHeightFactor,
       child: switch (game.config.template) {
@@ -33,5 +37,5 @@ Future<bool> showRoundEntrySheet(
       },
     ),
   );
-  return saved ?? false;
+  return result ?? RoundEntryResult.closed;
 }

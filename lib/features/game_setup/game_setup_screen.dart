@@ -9,6 +9,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../data/repositories/group_repository.dart';
 import '../../domain/models/game_config.dart';
 import '../../domain/models/rule_set.dart';
+import '../../domain/rules/batak_rules.dart';
 import '../../domain/rules/rules_registry.dart';
 import '../../domain/validation.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -82,6 +83,8 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
       _localized ? AppLocalizations.of(context).defaultPlayerName(number) : '';
 
   void _resize(int count) {
+    // Kişi sayısı değişince el sayısına bağlı kural hatası artık geçerli değil.
+    _crossRuleErrors.clear();
     while (_players.length < count) {
       final entry = PlayerEntry(
         id: _nextEntryId++,
@@ -181,8 +184,14 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
     setState(() {});
   }
 
-  NameError? _nameError(PlayerEntry p) =>
-      _submitted ? validatePlayerName(p.controller.text) : null;
+  NameError? _nameError(PlayerEntry p) => _submitted ? _validateName(p) : null;
+
+  /// Aynı isim ikinci kez yazılmışsa hata o alanda görünür.
+  NameError? _validateName(PlayerEntry p) =>
+      validatePlayerNameAmong(p.controller.text, [
+        for (final other in _players.take(_players.indexOf(p)))
+          other.controller.text,
+      ]);
 
   // --------------------------------------------------------------- başlatma
 
@@ -191,7 +200,7 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
     setState(() => _submitted = true);
     final l10n = AppLocalizations.of(context);
     final invalidName = _players
-        .where((p) => validatePlayerName(p.controller.text) != null)
+        .where((p) => _validateName(p) != null)
         .firstOrNull;
     _targetError = _validateTarget(l10n);
     if (invalidName != null ||
@@ -211,7 +220,18 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
     }
 
     final rules = rulesFor(_template).ruleSetFromJson(_rules);
-    if (rules.validate().isNotEmpty) return;
+    _crossRuleErrors
+      ..clear()
+      ..addAll(_crossErrors(l10n, rules));
+    if (_crossRuleErrors.isNotEmpty) {
+      // Alan tek başına geçerli ama oyuncu sayısıyla uyuşmuyor: düğme sessiz
+      // kalmasın, hatalı kural açılıp gösterilsin.
+      setState(() {});
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _rulesKey.currentState?.revealFirstError(),
+      );
+      return;
+    }
     _starting = true;
     try {
       final settings = await ref.read(settingsRepositoryProvider).load();
@@ -260,6 +280,23 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
   }
 
   bool _customTarget = false;
+
+  /// Kurulumun bütününe bakınca çıkan kural hataları (ör. Batak'ta en az
+  /// ihale bir dağıtımdaki el sayısından büyük). Alan düzenlenince kalkar.
+  final Map<String, String> _crossRuleErrors = {};
+
+  Map<String, String> _crossErrors(AppLocalizations l10n, RuleSet rules) {
+    final errors = {
+      for (final e in rules.validate()) e.field: l10n.ruleNumberError,
+    };
+    if (rules is BatakRuleSet) {
+      final perDeal = BatakGameRules.tricksPerDeal(_config);
+      if (rules.minBid > perDeal) {
+        errors['minBid'] = l10n.ruleRangeError(1, perDeal);
+      }
+    }
+    return errors;
+  }
 
   // ----------------------------------------------------------------- arayüz
 
@@ -393,9 +430,10 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
                       template: _template,
                       rules: _rules,
                       defaults: rulesFor(_template).defaultRules(_config),
-                      errors: _ruleErrors,
+                      errors: {..._ruleErrors, ..._crossRuleErrors},
                       onRule: (key, value, error) => setState(() {
                         _ruleErrors[key] = error;
+                        _crossRuleErrors.remove(key);
                         if (error == null) _rules[key] = value;
                       }),
                     ),
@@ -418,6 +456,11 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
   Future<void> _saveGroup() async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    // Hatalı ya da tekrar eden isim varsa grup kaydedilmez; hatalar görünsün.
+    if (_players.any((p) => _validateName(p) != null)) {
+      setState(() => _submitted = true);
+      return;
+    }
     final name = await showDialog<String>(
       context: context,
       builder: (context) => const GroupNameDialog(),
@@ -482,7 +525,7 @@ class _GroupNameDialogState extends State<GroupNameDialog> {
             NameError.tooLong => l10n.nameErrorTooLong(
               Limits.maxGroupNameLength,
             ),
-            null => null,
+            NameError.duplicate || null => null,
           },
         ),
       ),

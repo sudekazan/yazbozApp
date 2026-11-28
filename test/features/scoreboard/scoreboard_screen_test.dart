@@ -103,15 +103,30 @@ void main() {
     }
 
     await addRound();
-    expect(find.text('Düzeltmek için satıra dokun'), findsOneWidget);
+    expect(
+      find.text(
+        'Eli düzeltmek için satıra, oyuncuyu değiştirmek için ismine dokun',
+      ),
+      findsOneWidget,
+    );
     expect((await SettingsRepository(db).load()).editHintShown, isTrue);
 
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
-    expect(find.text('Düzeltmek için satıra dokun'), findsNothing);
+    expect(
+      find.text(
+        'Eli düzeltmek için satıra, oyuncuyu değiştirmek için ismine dokun',
+      ),
+      findsNothing,
+    );
 
     await addRound();
-    expect(find.text('Düzeltmek için satıra dokun'), findsNothing);
+    expect(
+      find.text(
+        'Eli düzeltmek için satıra, oyuncuyu değiştirmek için ismine dokun',
+      ),
+      findsNothing,
+    );
     expect((await snapshotOf(db, id)).rounds, hasLength(2));
   });
 
@@ -464,4 +479,41 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  group('Geri Al bildirimi', () {
+    testApp('eklenen el geri alınınca hangi elin kalktığı söylenir', (
+      tester,
+      db,
+    ) async {
+      final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+      await GameRepository(db).addRound(id, const FreeRoundInput([5, 3]));
+      await openGame(tester, db, id);
+      await tester.tap(find.byTooltip('Son işlemi geri al'));
+      await tester.pumpAndSettle();
+      expect(find.text('1. el kaldırıldı'), findsOneWidget);
+    });
+
+    testApp('düzeltilen el geri alınınca söylenir', (tester, db) async {
+      final repo = GameRepository(db);
+      final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+      await repo.addRound(id, const FreeRoundInput([5, 3]));
+      await repo.addRound(id, const FreeRoundInput([1, 1]));
+      final first = (await snapshotOf(db, id)).rounds.first.id;
+      await repo.updateRound(first, const FreeRoundInput([9, 3]));
+      await openGame(tester, db, id);
+      await tester.tap(find.byTooltip('Son işlemi geri al'));
+      await tester.pumpAndSettle();
+      expect(find.text('1. eldeki değişiklik geri alındı'), findsOneWidget);
+    });
+
+    testApp('isim düzeltme geri alınınca söylenir', (tester, db) async {
+      final repo = GameRepository(db);
+      final id = await freeGame(db, ['Ayşe', 'Mehmet']);
+      await repo.renamePlayer(id, 0, 'Ayşegül');
+      await openGame(tester, db, id);
+      await tester.tap(find.byTooltip('Son işlemi geri al'));
+      await tester.pumpAndSettle();
+      expect(find.text('Oyuncu değişikliği geri alındı'), findsOneWidget);
+    });
+  });
 }

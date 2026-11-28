@@ -6,6 +6,7 @@ import '../../app/providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../data/repositories/game_models.dart';
+import '../../data/repositories/game_repository.dart' show UndoKind;
 import '../../l10n/generated/app_localizations.dart';
 import '../common/bottom_action_bar.dart';
 import '../common/game_problem.dart';
@@ -155,7 +156,7 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
           onTap: view.isReadOnly
               ? null
               : () => _openEntry(roundId: row.roundId),
-          onDelete: view.isReadOnly ? null : () => _deleteRound(row),
+          onDelete: view.isReadOnly ? null : () => _deleteRound(row.roundId),
         ),
         final SeatChangeRow row => SeatChangeNote(row: row),
       },
@@ -230,14 +231,24 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
     final repo = ref.read(gameRepositoryProvider);
     final wasOver = _game.status.isFinished;
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    final saved = await showRoundEntrySheet(
+    final result = await showRoundEntrySheet(
       context,
       game: _game,
       editing: roundId == null
           ? null
           : _game.rounds.firstWhere((r) => r.id == roundId),
     );
-    if (!saved || wasOver) return;
+    if (!mounted) return;
+    switch (result) {
+      case RoundEntryResult.closed:
+        return;
+      case RoundEntryResult.deleteRequested:
+        if (roundId != null) await _deleteRound(roundId);
+        return;
+      case RoundEntryResult.saved:
+        break;
+    }
+    if (wasOver) return;
     final load = await repo.loadGame(_game.id);
     if (!mounted) return;
     if (load is GameLoaded && load.snapshot.status.isFinished) {
@@ -264,28 +275,46 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
     await repo.save(settings.copyWith(editHintShown: true));
   }
 
+  /// Son işlemi geri alır ve neyin geri alındığını söyler; düzenlenen el
+  /// ekranın dışında kalsa da kullanıcı ne olduğunu bilsin.
   Future<void> _undo() async {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    await ref.read(gameRepositoryProvider).undo(_game.id);
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final rounds = _game.rounds;
+    messenger.hideCurrentSnackBar();
+    final undone = await ref.read(gameRepositoryProvider).undoLast(_game.id);
+    if (undone == null || !mounted) return;
+    final index = rounds.indexWhere((r) => r.id == undone.roundId);
+    final number = index + 1;
+    final message = switch (undone.kind) {
+      UndoKind.roundAdded when index >= 0 => l10n.undoRoundAdded(number),
+      UndoKind.roundEdited when index >= 0 => l10n.undoRoundEdited(number),
+      UndoKind.roundDeleted => l10n.undoRoundDeleted,
+      UndoKind.seatingChanged => l10n.undoSeatingChanged,
+      UndoKind.dealerChanged => l10n.undoDealerChanged,
+      _ => l10n.undoGeneric,
+    };
+    messenger.showSnackBar(SnackBar(content: Text(message), persist: false));
   }
 
-  Future<void> _deleteRound(RoundScoreRow row) async {
+  Future<void> _deleteRound(int roundId) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final repo = ref.read(gameRepositoryProvider);
+    final number = _game.rounds.indexWhere((r) => r.id == roundId) + 1;
     final confirmed = await confirmAction(
       context,
-      title: l10n.deleteRoundTitle(row.number),
+      title: l10n.deleteRoundTitle(number),
       message: l10n.deleteRoundMessage,
       confirmLabel: l10n.deleteRoundButton,
     );
     if (!confirmed) return;
-    await repo.deleteRound(row.roundId);
+    await repo.deleteRound(roundId);
     messenger
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
-          content: Text(l10n.roundDeletedMessage(row.number)),
+          content: Text(l10n.roundDeletedMessage(number)),
           persist: false,
           action: SnackBarAction(
             label: l10n.undoButton,
@@ -306,6 +335,11 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
     if (choice == null || !mounted) return;
     final (action, seat) = choice;
     final current = column.names[column.seats.indexOf(seat)];
+    final names = _game.currentNames;
+    final otherNames = [
+      for (var i = 0; i < names.length; i++)
+        if (i != seat) names[i],
+    ];
     switch (action) {
       case PlayerAction.makeDealer:
         await repo.setDealer(_game.id, seat);
@@ -316,6 +350,7 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
             title: l10n.replacePlayerButton,
             label: l10n.newPlayerNameLabel,
             helper: l10n.replacePlayerHelper(view.roundsPlayed + 1),
+            otherNames: otherNames,
           ),
         );
         if (name != null) await repo.replacePlayer(_game.id, seat, name);
@@ -326,6 +361,7 @@ class _ScoreboardState extends ConsumerState<_Scoreboard> {
             title: l10n.renamePlayerButton,
             label: l10n.playerNameLabel,
             helper: l10n.renamePlayerHelper,
+            otherNames: otherNames,
             initialName: current,
           ),
         );

@@ -137,7 +137,7 @@ class GameRepository {
               updatedAt: now,
             ),
           );
-      await _recordUndo(gameId, _UndoKind.roundAdded, {'roundId': id}, now);
+      await _recordUndo(gameId, UndoKind.roundAdded, {'roundId': id}, now);
       await _touch(gameId, now);
       return id;
     },
@@ -149,7 +149,7 @@ class GameRepository {
       final game = await _requireEditable(row.gameId);
       final result = game.engine.calculateRound(input, game.rules, game.config);
       final now = _clock();
-      await _recordUndo(row.gameId, _UndoKind.roundEdited, {
+      await _recordUndo(row.gameId, UndoKind.roundEdited, {
         'roundId': row.id,
         'inputJson': row.inputJson,
         'pointsJson': row.pointsJson,
@@ -172,7 +172,7 @@ class GameRepository {
     final row = await _requireRound(roundId);
     await _requireEditable(row.gameId);
     final now = _clock();
-    await _recordUndo(row.gameId, _UndoKind.roundDeleted, {
+    await _recordUndo(row.gameId, UndoKind.roundDeleted, {
       'roundId': row.id,
       'sequence': row.sequence,
       'inputJson': row.inputJson,
@@ -220,7 +220,7 @@ class GameRepository {
     );
     if (offset == game.dealerOffset) return;
     final now = _clock();
-    await _recordUndo(gameId, _UndoKind.dealerChanged, {
+    await _recordUndo(gameId, UndoKind.dealerChanged, {
       'offset': game.dealerOffset,
     }, now);
     await _updateGame(gameId, GamesCompanion(dealerOffset: Value(offset)));
@@ -347,7 +347,7 @@ class GameRepository {
     final oldRows = await (_db.select(
       _db.seatOccupants,
     )..where((o) => o.gameId.equals(gameId))).get();
-    await _recordUndo(gameId, _UndoKind.seatingChanged, {
+    await _recordUndo(gameId, UndoKind.seatingChanged, {
       'occupants': [
         for (final o in oldRows)
           {
@@ -412,14 +412,17 @@ class GameRepository {
 
   /// Oyundaki son işlemi geri alır. Geri alınacak işlem yoksa ya da kayıt
   /// bozuksa `false` döner (bozuk kayıt atlanır, uygulama çökmez).
-  Future<bool> undo(int gameId) => _db.transaction(() async {
+  Future<bool> undo(int gameId) async => await undoLast(gameId) != null;
+
+  /// [undo] gibi; geri alınan işlemin türünü ve varsa elin kimliğini döner.
+  Future<UndoneAction?> undoLast(int gameId) => _db.transaction(() async {
     final action =
         await (_db.select(_db.undoActions)
               ..where((a) => a.gameId.equals(gameId))
               ..orderBy([(a) => OrderingTerm.desc(a.id)])
               ..limit(1))
             .getSingleOrNull();
-    if (action == null) return false;
+    if (action == null) return null;
     await _requireEditable(gameId);
     await (_db.delete(
       _db.undoActions,
@@ -427,10 +430,14 @@ class GameRepository {
     try {
       await _applyInverse(gameId, action);
     } on FormatException {
-      return false;
+      return null;
     }
     await _touch(gameId, _clock());
-    return true;
+    final roundId = _decodeObject(action.payloadJson)['roundId'];
+    return (
+      kind: UndoKind.fromName(action.kind)!,
+      roundId: roundId is int ? roundId : null,
+    );
   });
 
   Future<void> _applyInverse(int gameId, UndoActionRow action) async {
@@ -452,12 +459,12 @@ class GameRepository {
     DateTime readTime(String key) =>
         DateTime.fromMillisecondsSinceEpoch(readInt(key));
 
-    switch (_UndoKind.fromName(action.kind)) {
-      case _UndoKind.roundAdded:
+    switch (UndoKind.fromName(action.kind)) {
+      case UndoKind.roundAdded:
         await (_db.delete(
           _db.rounds,
         )..where((r) => r.id.equals(readInt('roundId')))).go();
-      case _UndoKind.roundEdited:
+      case UndoKind.roundEdited:
         await (_db.update(
           _db.rounds,
         )..where((r) => r.id.equals(readInt('roundId')))).write(
@@ -468,7 +475,7 @@ class GameRepository {
             updatedAt: Value(readTime('updatedAt')),
           ),
         );
-      case _UndoKind.roundDeleted:
+      case UndoKind.roundDeleted:
         await _db
             .into(_db.rounds)
             .insert(
@@ -483,7 +490,7 @@ class GameRepository {
                 updatedAt: readTime('updatedAt'),
               ),
             );
-      case _UndoKind.seatingChanged:
+      case UndoKind.seatingChanged:
         final occupants = payload['occupants'];
         if (occupants is! List) {
           throw const FormatException('Oyuncu kaydı geçersiz');
@@ -503,7 +510,7 @@ class GameRepository {
           _db.seatOccupants,
         )..where((o) => o.gameId.equals(gameId))).go();
         await _insertOccupants(gameId, restored);
-      case _UndoKind.dealerChanged:
+      case UndoKind.dealerChanged:
         await _updateGame(
           gameId,
           GamesCompanion(dealerOffset: Value(readInt('offset'))),
@@ -515,7 +522,7 @@ class GameRepository {
 
   Future<void> _recordUndo(
     int gameId,
-    _UndoKind kind,
+    UndoKind kind,
     Map<String, Object?> payload,
     DateTime now,
   ) async {
@@ -801,15 +808,18 @@ Seating seatingFromRows(
   ]);
 }
 
+/// Geri alınan işlem: türü ve el işlemiyse elin kimliği.
+typedef UndoneAction = ({UndoKind kind, int? roundId});
+
 /// Geri alma kaydı türleri. `name` veritabanında saklanır; değiştirilmemeli.
-enum _UndoKind {
+enum UndoKind {
   roundAdded,
   roundEdited,
   roundDeleted,
   seatingChanged,
   dealerChanged;
 
-  static _UndoKind? fromName(String name) {
+  static UndoKind? fromName(String name) {
     for (final kind in values) {
       if (kind.name == name) return kind;
     }

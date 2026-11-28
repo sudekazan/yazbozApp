@@ -9,7 +9,7 @@ abstract final class Limits {
   static const int maxAbsPoints = 99999;
 }
 
-enum NameError { empty, tooLong }
+enum NameError { empty, tooLong, duplicate }
 
 /// Görünmez kontrol karakterleri. Birleşik emojilerin parçası olan
 /// sıfır genişlikli birleştirici (U+200D) bilerek dışarıda bırakıldı.
@@ -25,6 +25,19 @@ String normalizeName(String raw) =>
 
 NameError? validatePlayerName(String raw) =>
     _validateName(raw, Limits.maxPlayerNameLength);
+
+/// [validatePlayerName] gibi; ayrıca isim [others] içinde varsa (büyük/küçük
+/// harf ve baştaki/sondaki boşluk fark etmez) [NameError.duplicate] döner.
+NameError? validatePlayerNameAmong(String raw, Iterable<String> others) {
+  final error = validatePlayerName(raw);
+  if (error != null) return error;
+  final key = nameKey(raw);
+  return others.any((o) => nameKey(o) == key) ? NameError.duplicate : null;
+}
+
+/// İsimleri karşılaştırmak için anahtar. Türkçe I/İ doğru küçültülür.
+String nameKey(String raw) =>
+    normalizeName(raw).replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
 
 NameError? validateGroupName(String raw) =>
     _validateName(raw, Limits.maxGroupNameLength);

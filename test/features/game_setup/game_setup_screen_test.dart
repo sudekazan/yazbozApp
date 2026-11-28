@@ -385,4 +385,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  group('Aynı isim', () {
+    testApp('iki oyuncuya aynı isim yazılınca başlatılmaz, hata ikincide', (
+      tester,
+      db,
+    ) async {
+      await openSetup(tester, db, GameTemplate.free);
+      await tester.enterText(nameField(0), 'Ali');
+      await tester.enterText(nameField(2), 'ali');
+      await start(tester);
+      expect(
+        find.textContaining('Bu isim başka bir oyuncuda da var.'),
+        findsOneWidget,
+      );
+      expect(await db.select(db.games).get(), isEmpty);
+
+      await tester.enterText(nameField(2), 'Ali K.');
+      await start(tester);
+      expect((await createdGame(db)).currentNames[2], 'Ali K.');
+    });
+  });
+
+  testApp('Batakta en az ihale bir dağıtımdaki elden büyükse sessiz kalmaz', (
+    tester,
+    db,
+  ) async {
+    await openSetup(tester, db, GameTemplate.batak);
+    await tester.ensureVisible(find.text('Kuralları Değiştir'));
+    await tester.tap(find.text('Kuralları Değiştir'));
+    await tester.pumpAndSettle();
+    final field = find.byKey(const ValueKey('rule-minBid'));
+    await tester.ensureVisible(field);
+    await tester.enterText(field, '15');
+    await tester.pumpAndSettle();
+    await start(tester);
+
+    expect(find.text('1 ile 13 arasında bir sayı gir.'), findsOneWidget);
+    expect(await db.select(db.games).get(), isEmpty);
+
+    await tester.enterText(field, '8');
+    await tester.pumpAndSettle();
+    await start(tester);
+    expect((await createdGame(db)).rules.toJson()['minBid'], 8);
+  });
 }

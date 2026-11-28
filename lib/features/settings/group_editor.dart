@@ -53,10 +53,17 @@ class _GroupEditorState extends ConsumerState<_GroupEditor> {
     super.dispose();
   }
 
-  String? _nameError(AppLocalizations l10n, String text, int max) =>
-      switch (validatePlayerName(text)) {
+  /// [index]. üyenin hatası; aynı isim ikinci kez yazılmışsa o alanda.
+  NameError? _memberError(int index) => validatePlayerNameAmong(
+    _members[index].controller.text,
+    [for (final m in _members.take(index)) m.controller.text],
+  );
+
+  String? _nameError(AppLocalizations l10n, int index) =>
+      switch (_memberError(index)) {
         NameError.empty => l10n.nameErrorEmpty,
-        NameError.tooLong => l10n.nameErrorTooLong(max),
+        NameError.tooLong => l10n.nameErrorTooLong(Limits.maxPlayerNameLength),
+        NameError.duplicate => l10n.nameErrorDuplicate,
         null => null,
       };
 
@@ -64,7 +71,7 @@ class _GroupEditorState extends ConsumerState<_GroupEditor> {
       switch (validateGroupName(_name.text)) {
         NameError.empty => l10n.nameErrorEmpty,
         NameError.tooLong => l10n.nameErrorTooLong(Limits.maxGroupNameLength),
-        null => null,
+        NameError.duplicate || null => null,
       };
 
   bool get _countOk =>
@@ -74,7 +81,8 @@ class _GroupEditorState extends ConsumerState<_GroupEditor> {
   bool get _valid =>
       _groupNameError(AppLocalizations.of(context)) == null &&
       _countOk &&
-      _members.every((m) => validatePlayerName(m.controller.text) == null);
+      [for (var i = 0; i < _members.length; i++) i]
+          .every((i) => _memberError(i) == null);
 
   Future<void> _save() async {
     if (_saving) return;
@@ -207,12 +215,9 @@ class _GroupEditorState extends ConsumerState<_GroupEditor> {
                               textCapitalization: TextCapitalization.words,
                               decoration: InputDecoration(
                                 labelText: l10n.playerFieldLabel(i + 1),
+                                errorMaxLines: 3,
                                 errorText: _attempted
-                                    ? _nameError(
-                                        l10n,
-                                        _members[i].controller.text,
-                                        Limits.maxPlayerNameLength,
-                                      )
+                                    ? _nameError(l10n, i)
                                     : null,
                               ),
                             ),

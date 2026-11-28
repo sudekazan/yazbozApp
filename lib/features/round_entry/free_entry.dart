@@ -44,6 +44,13 @@ class _FreeEntryState extends RoundFormState<FreeEntry> {
   @override
   bool get showsPreview => false;
 
+  /// Hepsi boşken kaydedilirse tabloya yanlışlıkla boş el girer. Bilerek
+  /// yazılan 0 geçerli.
+  @override
+  List<String> formErrors(AppLocalizations l10n) => [
+    if (_fields.entries.every((e) => e.isEmpty)) l10n.errorFreeEmpty,
+  ];
+
   @override
   RoundInput buildInput() =>
       FreeRoundInput([for (final e in _fields.entries) e.value]);

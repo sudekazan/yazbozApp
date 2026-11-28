@@ -17,6 +17,7 @@ List<String> howToSteps(AppLocalizations l10n, GameTemplate template) => [
     GameTemplate.batak => l10n.howToStepBatak,
   },
   l10n.howToStepSave,
+  l10n.howToStepPlayer,
 ];
 
 /// Hiç el yokken tablonun yerinde duran kısa rehber.

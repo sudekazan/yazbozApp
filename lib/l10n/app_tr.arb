@@ -1053,7 +1053,7 @@
   "@editRoundHint": {
     "description": "Ele dokununca ne olacağı (ekran okuyucu)."
   },
-  "editRoundTip": "Düzeltmek için satıra dokun",
+  "editRoundTip": "Eli düzeltmek için satıra, oyuncuyu değiştirmek için ismine dokun",
   "@editRoundTip": {
     "description": "İlk el kaydedilince bir kez görünen ipucu (snackbar)."
   },
@@ -1928,5 +1928,67 @@
   "shareTableError": "Tablo görseli hazırlanamadı. Biraz sonra yeniden Tabloyu Paylaş'a dokun.",
   "@shareTableError": {
     "description": "Paylaşım başarısız olursa; çözüm söyler."
+  },
+  "discardEntryTitle": "Kaydetmeden kapatılsın mı?",
+  "@discardEntryTitle": {
+    "description": "El girişi, bir şey yazılmışken kapatılınca sorulan onay başlığı."
+  },
+  "discardEntryMessage": "Bu ele girdiğin puanlar silinir.",
+  "@discardEntryMessage": {
+    "description": "Yeni elde kapatma onayının açıklaması."
+  },
+  "discardEditMessage": "Yaptığın değişiklik silinir; el eskisi gibi kalır.",
+  "@discardEditMessage": {
+    "description": "El düzenlenirken kapatma onayının açıklaması."
+  },
+  "discardEntryButton": "Kaydetmeden Kapat",
+  "@discardEntryButton": {
+    "description": "Kapatma onayındaki buton."
+  },
+  "undoRoundAdded": "{number}. el kaldırıldı",
+  "@undoRoundAdded": {
+    "description": "Geri Al, yeni eklenen eli kaldırınca çıkan bildirim.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "undoRoundEdited": "{number}. eldeki değişiklik geri alındı",
+  "@undoRoundEdited": {
+    "description": "Geri Al, bir eldeki düzeltmeyi geri alınca çıkan bildirim.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "undoRoundDeleted": "Silinen el geri getirildi",
+  "@undoRoundDeleted": {
+    "description": "Geri Al, silinen eli geri getirince çıkan bildirim."
+  },
+  "undoSeatingChanged": "Oyuncu değişikliği geri alındı",
+  "@undoSeatingChanged": {
+    "description": "Geri Al, oyuncu değiştirme ya da isim düzeltmeyi geri alınca."
+  },
+  "undoDealerChanged": "Dağıtıcı değişikliği geri alındı",
+  "@undoDealerChanged": {
+    "description": "Geri Al, dağıtıcı değişikliğini geri alınca."
+  },
+  "undoGeneric": "Son işlem geri alındı",
+  "@undoGeneric": {
+    "description": "Geri Al için genel bildirim."
+  },
+  "howToStepPlayer": "Oyuncu değişirse ya da ismi yanlışsa tablodaki ismine dokun.",
+  "@howToStepPlayer": {
+    "description": "Boş tablodaki 'Nasıl yazılır?' kartında, kaydetme adımından sonra."
+  },
+  "nameErrorDuplicate": "Bu isim başka bir oyuncuda da var. Ayırt etmek için farklı yaz (ör. soyadının baş harfi).",
+  "@nameErrorDuplicate": {
+    "description": "Aynı oyunda ya da grupta tekrar eden isim hatası."
+  },
+  "errorFreeEmpty": "En az bir oyuncuya puan yaz. Kimse puan almadıysa birine 0 yaz.",
+  "@errorFreeEmpty": {
+    "description": "Serbest oyunda tüm alanlar boşken Eli Kaydet'e basılınca."
   }
 }
