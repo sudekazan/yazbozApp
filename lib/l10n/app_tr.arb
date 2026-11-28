@@ -420,6 +420,10 @@
   "@freeTargetHelper": {
     "description": "Serbest: hedef isteğe bağlı."
   },
+  "freeMinusHint": "Eksi puan için − tuşuna bas.",
+  "@freeMinusHint": {
+    "description": "Serbest el girişi: oyunun ilk elinde listenin üstündeki ipucu."
+  },
   "targetCustom": "Özel",
   "@targetCustom": {
     "description": "Hedef seçeneklerinde özel değer."
