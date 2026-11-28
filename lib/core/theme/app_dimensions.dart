@@ -70,6 +70,10 @@ abstract final class AppSizes {
   /// El girişinde oyuncunun bu eldeki puanının durduğu sütun.
   static const double entryPointsWidth = 56;
 
+  /// Altta sabit duran seçim alanı (Batak el çipleri) ekranın en fazla bu
+  /// kadarını kaplar; aşacaksa kayan içeriğe alınır ki satırlar görünsün.
+  static const double entryPickerMaxHeightFactor = 0.4;
+
   /// Oyun sonundaki kupa rozeti ve içindeki ikon.
   static const double winnerBadge = 64;
   static const double winnerIcon = 32;

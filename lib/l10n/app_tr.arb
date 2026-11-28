@@ -1485,13 +1485,13 @@
   "@majorityTie": {
     "description": "Pişti: kart sayıları eşit."
   },
-  "bidderLabel": "İhaleyi alan",
+  "bidderLabel": "İhaleyi kim aldı?",
   "@bidderLabel": {
-    "description": "Batak: ihaleyi alan seçimi."
+    "description": "Batak: ihaleyi alan seçimi (bölüm başlığı, soru)."
   },
-  "bidLabel": "İhale",
+  "bidLabel": "İhale kaç?",
   "@bidLabel": {
-    "description": "Batak: ihale miktarı."
+    "description": "Batak: ihale miktarı (bölüm başlığı, soru)."
   },
   "bidRange": "{min}–{max}",
   "@bidRange": {
@@ -1513,13 +1513,9 @@
   "@increaseBid": {
     "description": "Batak: ihale artırma etiketi."
   },
-  "trumpLabel": "Koz",
+  "trumpLabel": "Koz hangisi?",
   "@trumpLabel": {
-    "description": "Batak: koz seçimi."
-  },
-  "optionalHint": "isteğe bağlı",
-  "@optionalHint": {
-    "description": "İsteğe bağlı alan açıklaması."
+    "description": "Batak: koz seçimi (bölüm başlığı, soru; puanı etkilemez)."
   },
   "entrySectionStep": "{step} · ",
   "@entrySectionStep": {
@@ -1567,9 +1563,9 @@
   "@suitSpades": {
     "description": "Kart rengi."
   },
-  "tricksLabel": "Alınan eller",
+  "tricksLabel": "Kaç el aldı?",
   "@tricksLabel": {
-    "description": "Batak: el sayıları bölümü."
+    "description": "Batak: el sayıları bölümü (bölüm başlığı, soru)."
   },
   "tricksTotalHint": "toplam {total}",
   "@tricksTotalHint": {
@@ -1598,9 +1594,9 @@
       }
     }
   },
-  "decreaseTricks": "{name} el sayısını azalt",
-  "@decreaseTricks": {
-    "description": "Batak: el sayısı azaltma etiketi.",
+  "tricksPickerTitle": "{name} kaç el aldı?",
+  "@tricksPickerTitle": {
+    "description": "Batak: sayı çiplerinin üstünde, seçilen sayının kime yazılacağı.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -1608,15 +1604,57 @@
       }
     }
   },
-  "increaseTricks": "{name} el sayısını artır",
-  "@increaseTricks": {
-    "description": "Batak: el sayısı artırma etiketi.",
+  "tricksChoice": "{count} el",
+  "@tricksChoice": {
+    "description": "Batak: el sayısı çipinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksRowSemantics": "{name}, aldığı el: {value}",
+  "@tricksRowSemantics": {
+    "description": "Batak: oyuncu satırının ekran okuyucu etiketi; value sayı ya da 'boş'.",
     "placeholders": {
       "name": {
         "type": "String",
         "example": "Ayşe"
+      },
+      "value": {
+        "type": "String",
+        "example": "3"
       }
     }
+  },
+  "tricksRemaining": "Dağıtılacak: {count} el kaldı",
+  "@tricksRemaining": {
+    "description": "Batak: canlı sayaç; dağıtımdaki elden henüz yazılmayan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksAllDealt": "Dağıtılacak el kalmadı",
+  "@tricksAllDealt": {
+    "description": "Batak: canlı sayaç; yazılan eller toplamı tam tutuyor."
+  },
+  "tricksOver": "{count} el fazla, toplam {total} olmalı",
+  "@tricksOver": {
+    "description": "Batak: canlı sayaç; yazılan eller toplamı dağıtımı aşıyor.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksAutoFilled": "kalan eller yazıldı",
+  "@tricksAutoFilled": {
+    "description": "Batak: son oyuncuya kalan el sayısı kendiliğinden yazıldı; değiştirilebilir."
   },
   "okeyFinishOkey": "Okey atarak",
   "@okeyFinishOkey": {
