@@ -53,6 +53,13 @@ class _YazbozAppState extends ConsumerState<YazbozApp> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,
+      // iOS sayı klavyesinde kapatma tuşu yok: boş bir yere dokununca
+      // klavye kapanır. Buton ve alanlar dokunuşu kendileri alır.
+      builder: (context, child) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: child,
+      ),
     );
   }
 }

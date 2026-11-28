@@ -111,6 +111,8 @@ class _GroupEditorState extends ConsumerState<_GroupEditor> {
           children: [
             Expanded(
               child: ReorderableListView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.screen,
                 ),

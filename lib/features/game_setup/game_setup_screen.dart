@@ -282,6 +282,7 @@ class _GameSetupScreenState extends ConsumerState<GameSetupScreen> {
             // Tüm alanlar hep kurulu kalsın: hatalı alana odaklanınca ekran
             // oraya kayabilsin. Liste kısa (en çok 8 oyuncu + kurallar).
             child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.screen,
                 AppSpacing.xs,
