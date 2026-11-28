@@ -1167,6 +1167,24 @@
   "@tavlaMars": {
     "description": "Tavla: mars galibiyet."
   },
+  "tavlaCubeLabel": "Katlama küpü kaç oldu?",
+  "@tavlaCubeLabel": {
+    "description": "Tavla: katlama küpü değeri seçiminin etiketi."
+  },
+  "tavlaCubeNotDoubled": "Katlanmadı",
+  "@tavlaCubeNotDoubled": {
+    "description": "Tavla: küp hiç çevrilmedi (x1)."
+  },
+  "tavlaDefaultChoiceHint": "değiştirmezsen {choice} sayılır",
+  "@tavlaDefaultChoiceHint": {
+    "description": "Tavla: önceden seçili gelen seçeneğin bölüm başlığındaki notu.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Normal"
+      }
+    }
+  },
   "whoFinishedLabel": "Kim bitirdi?",
   "@whoFinishedLabel": {
     "description": "Okey/101: bitiren seçiminin etiketi."
