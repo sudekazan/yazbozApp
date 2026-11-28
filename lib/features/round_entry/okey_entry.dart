@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_dimensions.dart';
 import '../../domain/models/round.dart';
 import '../../domain/rules/okey_rules.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -84,6 +85,7 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EntrySection(
+          step: 1,
           label: l10n.whoFinishedLabel,
           child: ChoiceGrid(
             columns: 2,
@@ -102,25 +104,58 @@ class _OkeyEntryState extends RoundFormState<OkeyEntry> {
             ],
           ),
         ),
-        if (_finisher is! NoFinisher)
-          EntrySection(
-            label: l10n.howFinishedLabel,
-            child: ChoiceGrid(
-              columns: 2,
-              children: [
-                for (final finish in OkeyFinish.values)
-                  ChoiceTile(
-                    label: _finishLabel(l10n, finish),
-                    value: formatPoints(-_rules.lossFor(finish)),
-                    selected: _finish == finish,
-                    onTap: () => change(() => _finish = finish),
-                  ),
-              ],
+        // "Kimse bitiremedi" seçilince bölüm birden kaybolmaz: soluklaşarak
+        // kapanır, alttaki gösterge bölümü zıplamadan yukarı kayar.
+        AnimatedSwitcher(
+          duration: AppDurations.resolve(context, AppDurations.medium),
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [...previous, ?current],
+          ),
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SizeTransition(
+              sizeFactor: animation,
+              alignment: Alignment.topCenter,
+              child: child,
             ),
           ),
+          child: _finisher is NoFinisher
+              ? const SizedBox(
+                  key: ValueKey('no-finish'),
+                  width: double.infinity,
+                )
+              : EntrySection(
+                  key: const ValueKey('finish'),
+                  step: 2,
+                  label: l10n.okeyHowFinishedLabel,
+                  // Değer bitirenden değil diğerlerinden (eşlide
+                  // rakiplerden) düşer.
+                  hint: game.config.isPairs
+                      ? l10n.okeyFinishHintPairs
+                      : l10n.okeyFinishHint,
+                  child: ChoiceGrid(
+                    columns: 2,
+                    children: [
+                      for (final finish in OkeyFinish.values)
+                        ChoiceTile(
+                          label: _finishLabel(l10n, finish),
+                          value: formatPoints(-_rules.lossFor(finish)),
+                          selected: _finish == finish,
+                          onTap: () => change(() => _finish = finish),
+                        ),
+                    ],
+                  ),
+                ),
+        ),
         EntrySection(
+          optional: true,
           label: l10n.indicatorShownLabel,
-          hint: l10n.indicatorShownHint(formatPoints(-_rules.indicator)),
+          hint: game.config.isPairs
+              ? l10n.indicatorShownHintPairs(formatPoints(-_rules.indicator))
+              : l10n.indicatorShownHint(formatPoints(-_rules.indicator)),
           child: ChoiceGrid(
             columns: 2,
             children: [

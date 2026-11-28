@@ -1179,17 +1179,39 @@
   "@howFinishedLabel": {
     "description": "Bitiş türü seçiminin etiketi."
   },
+  "okeyHowFinishedLabel": "Nasıl bitirdi?",
+  "@okeyHowFinishedLabel": {
+    "description": "Okey: bitiş türü seçiminin etiketi."
+  },
+  "okeyFinishHint": "diğerlerinden düşer",
+  "@okeyFinishHint": {
+    "description": "Okey: bitiş puanı bitirenden değil diğer oyunculardan düşer."
+  },
+  "okeyFinishHintPairs": "rakip takımdan düşer",
+  "@okeyFinishHintPairs": {
+    "description": "Eşli Okey: bitiş puanı bitirenin takımından değil rakip takımdan düşer."
+  },
   "okeyFinishNormal": "Normal",
   "@okeyFinishNormal": {
     "description": "Okey: normal bitiş."
   },
-  "indicatorShownLabel": "Gösterge gösteren",
+  "indicatorShownLabel": "Elin başında gösterge gösteren",
   "@indicatorShownLabel": {
-    "description": "Okey: göstergeyi gösterenler."
+    "description": "Okey: elin başında göstergeyi gösterenler."
   },
-  "indicatorShownHint": "diğerlerinden {points}",
+  "indicatorShownHint": "birden çok kişi seçilebilir, her biri için diğerlerinden {points}",
   "@indicatorShownHint": {
-    "description": "Okey: göstergenin diğerlerine etkisi.",
+    "description": "Okey: birden çok gösteren seçilebilir; her gösteren için diğerlerinden puan düşer.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "−1"
+      }
+    }
+  },
+  "indicatorShownHintPairs": "birden çok kişi seçilebilir, her biri için rakip takımdan {points}",
+  "@indicatorShownHintPairs": {
+    "description": "Eşli Okey: birden çok gösteren seçilebilir; her gösteren için rakip takımdan puan düşer.",
     "placeholders": {
       "points": {
         "type": "String",
@@ -1571,11 +1593,11 @@
   "@okeyFinishOkey": {
     "description": "Okey: el girişindeki bitiş türü."
   },
-  "okeyFinishPairs": "Çifte",
+  "okeyFinishPairs": "Çift dizerek",
   "@okeyFinishPairs": {
     "description": "Okey: el girişindeki bitiş türü."
   },
-  "okeyFinishOkeyPairs": "Okey atarak çifte",
+  "okeyFinishOkeyPairs": "Çift dizip okey atarak",
   "@okeyFinishOkeyPairs": {
     "description": "Okey: el girişindeki bitiş türü."
   },

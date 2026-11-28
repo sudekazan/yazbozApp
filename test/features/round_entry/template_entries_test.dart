@@ -119,6 +119,182 @@ void main() {
   });
 
   group('Okey', () {
+    testApp('bölümler adım sırasıyla, gösterge en altta ve isteğe bağlı', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      final who = find.bySemanticsLabel(RegExp(r'^1\. adım: Kim bitirdi\?'));
+      final how = find.bySemanticsLabel(RegExp(r'^2\. adım: Nasıl bitirdi\?'));
+      final indicator = find.bySemanticsLabel(
+        RegExp(r'österge gösteren, varsa'),
+      );
+      expect(who, findsOneWidget);
+      expect(how, findsOneWidget);
+      expect(indicator, findsOneWidget);
+      final y = [
+        for (final f in [who, how, indicator]) tester.getTopLeft(f).dy,
+      ];
+      expect(y, orderedEquals([...y]..sort()));
+    });
+
+    testApp('bitiş puanının diğerlerinden düştüğü başlıkta yazar', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.textContaining('Nasıl bitirdi? · diğerlerinden düşer'),
+        findsOneWidget,
+      );
+    });
+
+    testApp('küçük ekran ve büyük yazıda bitiş seçenekleri taşmaz', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await pumpApp(
+        tester,
+        db: db,
+        location: AppRoutes.game(id),
+        size: const Size(320, 568),
+        textScale: 2,
+      );
+      await tester.tap(find.text('El Ekle'));
+      await tester.pumpAndSettle();
+      for (final label in [
+        'Normal',
+        'Okey atarak',
+        'Çift dizerek',
+        'Çift dizip okey atarak',
+      ]) {
+        await tapOn(tester, inSheet(label));
+        await tester.pumpAndSettle();
+      }
+      await tapOn(tester, inSheet('Kimse bitiremedi'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+
+    testApp('eşlide bitiş puanı rakip takımdan düşer', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+        mode: PlayMode.pairs,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.textContaining('Nasıl bitirdi? · rakip takımdan düşer'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('her biri için rakip takımdan −1'),
+        findsOneWidget,
+      );
+    });
+
+    testApp('kimse bitiremedi seçilince bitiş bölümü yumuşakça kapanır', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      final how = find.textContaining('Nasıl bitirdi?');
+      final indicator = find.textContaining('Elin başında gösterge');
+      await tapOn(tester, inSheet('Mehmet'));
+      await tapOn(tester, inSheet('Çift dizerek'));
+      final before = tester.getTopLeft(indicator).dy;
+
+      await tapOn(tester, inSheet('Kimse bitiremedi'));
+      await tester.pump(const Duration(milliseconds: 100));
+      // Kapanırken bölüm hâlâ görünür ve gösterge yolun yarısındadır.
+      expect(how, findsOneWidget);
+      final midway = tester.getTopLeft(indicator).dy;
+      expect(midway, lessThan(before));
+      await tester.pumpAndSettle();
+      expect(how, findsNothing);
+      expect(tester.getTopLeft(indicator).dy, lessThan(midway));
+
+      // Bitiren yeniden seçilince bölüm seçili bitiş türüyle geri gelir.
+      await tapOn(tester, inSheet('Mehmet'));
+      await tester.pumpAndSettle();
+      expect(how, findsOneWidget);
+      await save(tester);
+      expect((await onlyRound(db, id)).round.result.points, [-4, 0, -4, -4]);
+    });
+
+    testApp('azaltılmış harekette bitiş bölümü anında kapanır', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await openEntry(tester, db, id);
+      await tapOn(tester, inSheet('Kimse bitiremedi'));
+      await tester.pump();
+      expect(find.textContaining('Nasıl bitirdi?'), findsNothing);
+    });
+
+    testApp('göstergede birden çok kişi seçilebildiği yazar ve işler', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.okey,
+        const OkeyRuleSet(),
+        four,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.textContaining(
+          'Elin başında gösterge gösteren (varsa) · birden çok kişi '
+          'seçilebilir, her biri için diğerlerinden −1',
+        ),
+        findsOneWidget,
+      );
+      await tapOn(tester, inSheet('Kimse bitiremedi'));
+      await tester.pumpAndSettle();
+      await tapOn(tester, inSheet('Ayşe', 1));
+      await tapOn(tester, inSheet('Can', 1));
+      await save(tester);
+      expect((await onlyRound(db, id)).round.result.points, [-1, -2, -2, -1]);
+    });
+
     testApp('bitiren, bitiş türü ve gösterge birlikte hesaplanır', (
       tester,
       db,
@@ -153,8 +329,10 @@ void main() {
       await save(tester);
       expect(find.textContaining('Eli bitireni seç'), findsOneWidget);
 
+      expect(find.textContaining('Nasıl bitirdi?'), findsOneWidget);
       await tapOn(tester, inSheet('Kimse bitiremedi'));
-      expect(find.text('Nasıl bitti?'), findsNothing);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Nasıl bitirdi?'), findsNothing);
       await tapOn(tester, inSheet('Ayşe', 1));
       await save(tester);
       expect((await onlyRound(db, id)).round.result.points, [0, -1, -1, -1]);
