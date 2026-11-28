@@ -11,6 +11,7 @@ import 'package:yazboz/domain/rules/okey101_rules.dart';
 import 'package:yazboz/domain/rules/okey_rules.dart';
 import 'package:yazboz/domain/rules/pisti_rules.dart';
 import 'package:yazboz/domain/rules/tavla_rules.dart';
+import 'package:yazboz/features/round_entry/entry_widgets.dart';
 
 import '../../helpers.dart';
 
@@ -356,17 +357,142 @@ void main() {
       expect(find.textContaining('Kart çoğunluğunu alanı seç'), findsOneWidget);
 
       // Kart çoğunluğu: Ayşe, Sinek 2: Mehmet, Karo 10: Ayşe.
-      await tapOn(tester, inSheet('Ayşe', 4));
+      Finder tile(String name, int index) =>
+          find.widgetWithText(ChoiceTile, name).at(index);
+      await tapOn(tester, tile('Ayşe', 0));
       await save(tester);
       expect(find.text('Sinek 2\'yi alanı seç.'), findsOneWidget);
-      await tapOn(tester, inSheet('Mehmet', 5));
-      await tapOn(tester, inSheet('Ayşe', 6));
+      await tapOn(tester, tile('Mehmet', 1));
+      await tapOn(tester, tile('Ayşe', 2));
       await save(tester);
 
       final input = (await onlyRound(db, id)).round.input as PistiCountInput;
       // Mehmet'in ası 4'ten kalanla doldu.
       expect(input.counts.map((c) => c.aces), [3, 1]);
       expect((await onlyRound(db, id)).round.result.points, [19, 3]);
+    });
+
+    testApp('bölümler adım numaralı soru ve kural puanıyla görünür', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(ace: 2, clubTwo: 5),
+        two,
+      );
+      await openEntry(tester, db, id);
+      for (final label in [
+        '1. adım: Kaç pişti yaptı?, her biri +10',
+        '2. adım: Kaç vale piştisi yaptı?, her biri +20',
+        '3. adım: Kaç as aldı?, her biri +2 · kalan: 4 as',
+        '4. adım: Kaç vale aldı?, her biri +1 · kalan: 4 vale',
+        '5. adım: En çok kart kimde?, +3',
+        "6. adım: Sinek 2'yi kim aldı?, +5",
+        "7. adım: Karo 10'u kim aldı?, +3",
+      ]) {
+        expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);
+      }
+    });
+
+    testApp('as ve valede kalan ve fazla canlı görünür', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        two,
+      );
+      await openEntry(tester, db, id);
+      expect(
+        find.bySemanticsLabel(
+          '3. adım: Kaç as aldı?, her biri +1 · kalan: 4 as',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel(
+          '4. adım: Kaç vale aldı?, her biri +1 · kalan: 4 vale',
+        ),
+        findsOneWidget,
+      );
+
+      await tapOn(tester, find.byTooltip('Ayşe: As artır'));
+      // Mehmet'in ası 4'ten kalanla doldu.
+      expect(
+        find.bySemanticsLabel(
+          '3. adım: Kaç as aldı?, her biri +1 · kalan: 0 as',
+        ),
+        findsOneWidget,
+      );
+
+      // Fazlası kaydetmeyi beklemeden söylenir.
+      await tapOn(tester, find.byTooltip('Mehmet: As artır'));
+      expect(
+        find.text('Destede 4 as var, şu an toplam 5. Birinin sayısını azalt.'),
+        findsOneWidget,
+      );
+    });
+
+    testApp('bu elin puanı seçimler bitmeden canlı görünür', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        two,
+      );
+      await openEntry(tester, db, id);
+      Finder preview(String text) => find.descendant(
+        of: find.byType(PointsPreview),
+        matching: find.text(text),
+      );
+      await tapOn(tester, find.byTooltip('Ayşe: Pişti artır'));
+      expect(preview('10'), findsOneWidget);
+      expect(preview('0'), findsOneWidget);
+
+      // Ayşe 3 as, Mehmet'e kalan 1 as yazılır.
+      for (var i = 0; i < 3; i++) {
+        await tapOn(tester, find.byTooltip('Ayşe: As artır'));
+      }
+      expect(preview('13'), findsOneWidget);
+      expect(preview('1'), findsOneWidget);
+
+      // As 4'ü geçince puan gösterilmez.
+      await tapOn(tester, find.byTooltip('Mehmet: As artır'));
+      expect(preview('–'), findsNWidgets(2));
+    });
+
+    testApp('SE boyutunda ve büyük yazıda eşli oyunda taşmaz', (
+      tester,
+      db,
+    ) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        four,
+        mode: PlayMode.pairs,
+      );
+      await pumpApp(
+        tester,
+        db: db,
+        location: AppRoutes.game(id),
+        size: const Size(375, 667),
+        textScale: 2,
+      );
+      await tester.tap(find.text('El Ekle'));
+      await tester.pumpAndSettle();
+      // Fazla as uyarısı da sığar.
+      for (var i = 0; i < 4; i++) {
+        await tapOn(tester, find.byTooltip('Ayşe & Zeynep: As artır'));
+      }
+      await tapOn(tester, find.byTooltip('Mehmet & Can: As artır'));
+      expect(tester.takeException(), isNull);
+      await tapOn(tester, find.text('Puanı yaz'));
+      expect(tester.takeException(), isNull);
     });
 
     testApp('doğrudan puan girilebilir', (tester, db) async {
@@ -377,10 +503,35 @@ void main() {
         two,
       );
       await openEntry(tester, db, id);
-      await tapOn(tester, find.text('Doğrudan puan'));
+      expect(
+        find.text('Pişti ve kartları say, puanı uygulama hesaplar.'),
+        findsOneWidget,
+      );
+      await tapOn(tester, find.text('Puanı yaz'));
+      expect(find.text('Sıradaki: Mehmet'), findsOneWidget);
+      expect(
+        find.text('Masada hesaplanan puanı doğrudan yaz.'),
+        findsOneWidget,
+      );
       await press(tester, '25v7');
       await save(tester);
       expect((await onlyRound(db, id)).round.result.points, [25, 7]);
+    });
+
+    testApp('son elin modu yeni elde seçili gelir', (tester, db) async {
+      final id = await createGame(
+        db,
+        GameTemplate.pisti,
+        const PistiRuleSet(),
+        two,
+      );
+      await GameRepository(db).addRound(id, const PistiDirectInput([12, 4]));
+      await openEntry(tester, db, id);
+      expect(find.bySemanticsLabel('Sayı tuşları'), findsOneWidget);
+      expect(
+        find.text('Masada hesaplanan puanı doğrudan yaz.'),
+        findsOneWidget,
+      );
     });
   });
 

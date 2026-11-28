@@ -54,7 +54,10 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   late final PistiCountInput? _oldCounts = editingInput<PistiCountInput>();
   late final PistiDirectInput? _oldDirect = editingInput<PistiDirectInput>();
 
-  late bool _direct = _oldDirect != null;
+  /// Düzenlenen elin modu; yeni elde oyunun son elindeki mod (hatırlanır).
+  late bool _direct = widget.editing == null
+      ? game.rounds.lastOrNull?.round.input is PistiDirectInput
+      : _oldDirect != null;
 
   late final List<Map<_Counter, int>> _counts = [
     for (var unit = 0; unit < _units; unit++)
@@ -103,6 +106,32 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
     _Counter.aces || _Counter.jacks => PistiCounts.cardsPerRank,
   };
 
+  /// Destedeki 4 astan (ya da valeden) henüz yazılmayan; eksiyse fazla.
+  int _left(_Counter counter) =>
+      PistiCounts.cardsPerRank - _counts.fold(0, (sum, c) => sum + c[counter]!);
+
+  /// Başlığın yanındaki puan; as ve valede canlı "kalan: 1 as" da yazar.
+  String _counterHint(AppLocalizations l10n, _Counter counter) {
+    final points = _counterPoints(counter);
+    final left = _left(counter);
+    return switch (counter) {
+      _Counter.aces when left >= 0 => l10n.pistiAcesHint(points, left),
+      _Counter.jacks when left >= 0 => l10n.pistiJacksHint(points, left),
+      _ => l10n.perItem(points),
+    };
+  }
+
+  /// As ya da vale 4'ü geçtiyse sayaçların altında hemen görünen uyarı.
+  String? _overLimit(AppLocalizations l10n, _Counter counter) {
+    final total = PistiCounts.cardsPerRank - _left(counter);
+    if (total <= PistiCounts.cardsPerRank) return null;
+    return switch (counter) {
+      _Counter.aces => l10n.errorAcesOverLimit(total),
+      _Counter.jacks => l10n.errorJacksOverLimit(total),
+      _ => null,
+    };
+  }
+
   void _setCount(_Counter counter, int unit, int value) => change(() {
     _counts[unit][counter] = value;
     final shared = counter == _Counter.aces || counter == _Counter.jacks;
@@ -143,6 +172,17 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
     );
   }
 
+  /// Sayaç modunda puan, seçimler bitmeden de canlı görünür: henüz
+  /// seçilmeyen kart kimseye yazılmaz. As ya da vale 4'ü geçerse "–".
+  @override
+  List<int>? get previewPoints {
+    if (_direct) return super.previewPoints;
+    if (_left(_Counter.aces) < 0 || _left(_Counter.jacks) < 0) return null;
+    return game.engine
+        .scoreValidRound(buildInput(), game.rules, game.config)
+        .points;
+  }
+
   @override
   Widget? buildKeypad(BuildContext context) => _direct
       ? _fields.keypad(context, change: change, names: unitNames)
@@ -156,17 +196,26 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
         _Counter.jacks => l10n.pistiJacks,
       };
 
-  String _counterHint(AppLocalizations l10n, _Counter counter) =>
+  /// Bölüm başlığı: ne sayıldığını soran cümle.
+  String _counterQuestion(AppLocalizations l10n, _Counter counter) =>
       switch (counter) {
-        _Counter.pisti => l10n.perItem(_rules.pisti),
-        _Counter.jackPisti => l10n.perItem(_rules.jackPisti),
-        _Counter.aces => l10n.perItemOfFour(_rules.ace),
-        _Counter.jacks => l10n.perItemOfFour(_rules.jack),
+        _Counter.pisti => l10n.pistiPistiQuestion,
+        _Counter.jackPisti => l10n.pistiJackPistiQuestion,
+        _Counter.aces => l10n.pistiAcesQuestion,
+        _Counter.jacks => l10n.pistiJacksQuestion,
       };
+
+  int _counterPoints(_Counter counter) => switch (counter) {
+    _Counter.pisti => _rules.pisti,
+    _Counter.jackPisti => _rules.jackPisti,
+    _Counter.aces => _rules.ace,
+    _Counter.jacks => _rules.jack,
+  };
 
   @override
   Widget buildBody(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -178,6 +227,13 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
           ],
           selected: {_direct},
           onSelectionChanged: (s) => change(() => _direct = s.single),
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        Text(
+          _direct ? l10n.pistiDirectModeHint : l10n.pistiCountModeHint,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         if (_direct) ..._directRows(l10n) else ..._countRows(l10n),
       ],
@@ -224,53 +280,18 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
   ];
 
   List<Widget> _countRows(AppLocalizations l10n) {
-    final theme = Theme.of(context);
     return [
       for (final counter in _Counter.values)
         EntrySection(
-          label: _counterLabel(l10n, counter),
+          step: counter.index + 1,
+          label: _counterQuestion(l10n, counter),
           hint: _counterHint(l10n, counter),
-          child: Row(
-            children: [
-              for (var unit = 0; unit < _units; unit++) ...[
-                if (unit > 0) const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Column(
-                    children: [
-                      Text(
-                        unitNames[unit],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: NumberStepper(
-                          value: _counts[unit][counter]!,
-                          max: _max(counter),
-                          decreaseLabel: l10n.counterDecrease(
-                            unitNames[unit],
-                            _counterLabel(l10n, counter),
-                          ),
-                          increaseLabel: l10n.counterIncrease(
-                            unitNames[unit],
-                            _counterLabel(l10n, counter),
-                          ),
-                          onChanged: (v) => _setCount(counter, unit, v),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
-          ),
+          child: _counterRow(l10n, counter),
         ),
       EntrySection(
-        label: l10n.ruleMajority,
-        hint: '+${_rules.majority}',
+        step: _Counter.values.length + 1,
+        label: l10n.pistiMajorityQuestion,
+        hint: l10n.pistiPoints(_rules.majority),
         child: ChoiceGrid(
           columns: 3,
           children: [
@@ -294,13 +315,15 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
         ),
       ),
       _ownerSection(
-        l10n.ruleClubTwo,
+        _Counter.values.length + 2,
+        l10n.pistiClubTwoQuestion,
         _rules.clubTwo,
         _clubTwo,
         (unit) => _clubTwo = unit,
       ),
       _ownerSection(
-        l10n.ruleDiamondTen,
+        _Counter.values.length + 3,
+        l10n.pistiDiamondTenQuestion,
         _rules.diamondTen,
         _diamondTen,
         (unit) => _diamondTen = unit,
@@ -308,14 +331,73 @@ class _PistiEntryState extends RoundFormState<PistiEntry> {
     ];
   }
 
+  /// Sütun başına bir sayaç; as ve vale 4'ü geçerse altında uyarı.
+  ///
+  /// Sütun adları yalnız ilk sayaçta yazar (küçük ekranda kaydırma azalsın);
+  /// alttaki "Bu elin puanları" aynı sırayla adları hep gösterir.
+  Widget _counterRow(AppLocalizations l10n, _Counter counter) {
+    final theme = Theme.of(context);
+    final over = _overLimit(l10n, counter);
+    final showNames = counter == _Counter.values.first;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            for (var unit = 0; unit < _units; unit++) ...[
+              if (unit > 0) const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Column(
+                  children: [
+                    if (showNames)
+                      Text(
+                        unitNames[unit],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: NumberStepper(
+                        value: _counts[unit][counter]!,
+                        max: _max(counter),
+                        decreaseLabel: l10n.counterDecrease(
+                          unitNames[unit],
+                          _counterLabel(l10n, counter),
+                        ),
+                        increaseLabel: l10n.counterIncrease(
+                          unitNames[unit],
+                          _counterLabel(l10n, counter),
+                        ),
+                        onChanged: (v) => _setCount(counter, unit, v),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (over != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          EntryErrors([over]),
+        ],
+      ],
+    );
+  }
+
   Widget _ownerSection(
+    int step,
     String label,
     int points,
     int? selected,
     void Function(int unit) select,
   ) => EntrySection(
+    step: step,
     label: label,
-    hint: '+$points',
+    hint: AppLocalizations.of(context).pistiPoints(points),
     child: ChoiceGrid(
       columns: _units,
       children: [
