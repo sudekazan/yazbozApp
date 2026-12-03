@@ -1,0 +1,76 @@
+# iOS yayın planı (Yazboz 1.0.0)
+
+Durum (2026-12-03): kod hazır, `flutter analyze` temiz, 520 test geçti, `flutter build ipa` yerelde çalıştı. App Store Connect'te kayıt var ("Yazboz - Skor Defteri", 6840089235), 6 ekran görüntüsü yüklü. Android bu planın dışında.
+
+Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için yeni bir oturumda "iOS yayın planında N. adımı yap" demen yeter.
+
+## 1. Kodda son düzeltmeler
+
+- [x] **1.1 Gizlilik bildirimi** (2026-12-03). `ios/Runner/PrivacyInfo.xcprivacy` eklendi ve Xcode projesine kaynak olarak bağlandı. `sqlite3.framework`'ün kullandığı iki API grubunu beyan ediyor: dosya zaman damgası (C617.1) ve disk alanı (E174.1). Takip, veri toplama yok. IPA içinde olduğu doğrulandı.
+- [x] **1.2 Ekran yönü** (2026-12-03). Sude'nin kararıyla iPhone'da sadece dikey; `ios/Runner/Info.plist`'te yatay yönler kaldırıldı.
+- [ ] **1.3 Açılış ekranı rengi** (isteğe bağlı, Sude karar verir). Koyu temada açılırken bir an beyaz parlıyor. Ret sebebi değil; ilk sürümde kalabilir.
+- [ ] **1.4 101'de dört satır** (isteğe bağlı, Sude karar verir). Dört oyuncu satırı aynı anda görünmüyor, kaydırmak gerekiyor. İlk sürümde kalabilir.
+
+## 2. Web sayfaları (App Store Connect ikisini de zorunlu istiyor)
+
+- [x] **2.1 İletişim e-postası** (2026-12-03). Gizlilik politikasına yazıldı.
+- [ ] **2.2 Destek sayfası** (Claude hazırlar, Sude onaylar). Gizlilik sayfasıyla aynı görünümde kısa bir `destek.html`: uygulama ne yapar, sık sorulanlar (veriler nerede, telefon değişince ne olur), iletişim e-postası.
+- [ ] **2.3 İki sayfayı yayına al** (Sude). Kendi sunucuna koy, iki adresi tarayıcıda aç ve çalıştığını gör. Adresleri not al: 4. adımda lazım.
+
+## 3. Gerçek iPhone'da son deneme
+
+- [ ] **3.1 Release modda kur** (Sude). Telefon Mac'e bağlıyken: `flutter run --release`
+- [ ] **3.2 Şunları dene** (Sude):
+  - Her oyundan (Okey, 101, Batak, Pişti, Tavla, Serbest) birer oyun aç, birkaç el gir, bir eli düzenle, sonra sil ve Geri Al'a bas.
+  - Uygulamayı tamamen kapatıp aç: oyunlar duruyor mu?
+  - Koyu tema: Ayarlar > Ekran ve Parlaklık > Koyu.
+  - Büyük yazı: Ayarlar > Erişilebilirlik > Ekran ve Metin Boyutu > Daha Büyük Metin, en büyüğe çek. Tablo ve el girişinde taşma var mı?
+  - Hareketi azalt: Ayarlar > Erişilebilirlik > Hareket > Hareketi Azalt.
+  - Tabloyu Paylaş: görsel doğru görünüyor mu, WhatsApp'a gidiyor mu?
+  - Oyun sırasında ekran kendi kendine kararıyor mu (kararmaması lazım)? Titreşim hissediliyor mu?
+- [ ] **3.3 Bulduğun sorunları yaz** (Sude). Varsa Claude düzeltir, 1. adımdaki kontroller tekrar yapılır.
+
+## 4. App Store Connect bilgileri (Sude)
+
+`docs/store/app-store-tr.md` taslağını açıp oradan kopyala. Önce taslağı onayla ya da değiştirmesini iste.
+
+- [ ] **4.1 Metinler:** alt başlık, tanıtım metni, açıklama, anahtar kelimeler. Not: kayıttaki ad "Yazboz - Skor Defteri" olduğu için alt başlıktaki "skor defteri" tekrar oluyor. Alt başlığı değiştirmek istersen Claude yeni öneri yazar.
+- [ ] **4.2 Adresler:** destek adresi ve gizlilik politikası adresi (2.3'ten).
+- [ ] **4.3 Kategori:** taslakta birincil Araçlar, ikincil Eğlence öneriliyor.
+- [ ] **4.4 Telif satırı:** ör. "2026 Ad Soyad".
+- [ ] **4.5 Uygulama Gizliliği (App Privacy):** "Veri toplanmıyor" seç ve yayımla.
+- [ ] **4.6 Yaş derecelendirmesi:** anketi doldur. Uygulama kumar simüle etmiyor, sadece puan tutuyor; sorulara buna göre cevap ver.
+- [ ] **4.7 Fiyat ve bulunabilirlik:** fiyatı ve hangi ülkelerde satılacağını seç.
+- [ ] **4.8 İnceleme bilgileri (App Review):** iletişim adı, telefon, e-posta. "Giriş gerekli" kapalı (hesap yok). Nota şunu yazabilirsin: "Uygulama internete bağlanmaz, hesap gerektirmez; tüm veriler cihazda kalır."
+- [ ] **4.9 Sürüm yayınlama şekli:** onaydan sonra otomatik mi, elle mi yayınlansın, seç.
+- [ ] **4.10 Ekran görüntülerine son bakış:** 6 görsel yüklü. İstersen 101 görselini yenile (2. ve 3. elde kimse bitirmemiş görünüyor).
+
+## 5. Kodu toparla (Claude, Sude onaylayınca)
+
+- [ ] **5.1** `dart format .`, `flutter analyze`, tam test (`flutter test -r failures-only`).
+- [ ] **5.2** 1. ve 2. adımdaki değişiklikleri commit et.
+- [ ] **5.3** Push et, PR #7'yi (`ux-iyilestirme` → `main`) birleştir. Açık eski PR #5 de bu dalın içinde; birleşince kapatılabilir.
+
+## 6. Derle ve yükle
+
+- [ ] **6.1 IPA derle** (Claude): `flutter build ipa`. Sürüm 1.0.0, build numarası 1 (ilk yükleme için uygun).
+- [ ] **6.2 Yükle** (Sude onaylar). İki yol var:
+  - Transporter uygulaması: `build/ios/ipa/Yazboz.ipa` dosyasını sürükle bırak.
+  - Ya da Claude, Team API anahtarıyla `xcrun altool` ile yükler.
+- [ ] **6.3 İşlenmesini bekle** (Sude). 10-30 dakika sürer. Apple'dan "ITMS-…" ile başlayan bir uyarı e-postası gelirse Claude'a göster.
+
+## 7. TestFlight ile son kontrol (Sude)
+
+- [ ] **7.1** App Store Connect > TestFlight'ta build görünsün, kendini iç test kullanıcısı olarak ekle.
+- [ ] **7.2** iPhone'a TestFlight uygulamasıyla kur; bir oyunu baştan sona oyna. Bu, mağazadaki halinin aynısı.
+
+## 8. İncelemeye gönder (Sude)
+
+- [ ] **8.1** Sürüm 1.0 sayfasında "Build" bölümüne 7'deki build'i ekle.
+- [ ] **8.2** Eksik alan uyarısı kalmadığını gör, "İncelemeye Gönder"e bas.
+- [ ] **8.3** Ret gelirse ret metnini Claude'a göster; düzeltme yapılınca build numarası 2 olur, 6. adımdan devam edilir.
+
+## 9. Yayından sonra (Claude, onayla)
+
+- [ ] **9.1** `main`'e `v1.0.0` etiketi koy ve push et.
+- [ ] **9.2** `CLAUDE.md` "Son kararlar"a yayın tarihini ve verilen kararları (ekran yönü vb.) ekle.
