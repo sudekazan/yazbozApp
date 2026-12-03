@@ -51,13 +51,63 @@ abstract final class AppSizes {
 
   static const double icon = 24;
   static const double iconSmall = 16;
+
+  /// Skor tablosunda el numarasının durduğu sol sütun.
+  static const double roundNumberColumn = 32;
+
+  /// Skor tablosunda bir elin satır yüksekliği (en az).
+  static const double scoreRowMinHeight = 56;
+
+  /// Skor tablosundaki oyuncu değişikliği notunun yüksekliği (en az).
+  static const double seatNoteMinHeight = 40;
+
+  /// Lider sütununun ince çerçevesi.
+  static const double leaderOutline = 1.5;
+
+  /// El girişindeki puan alanının genişliği.
+  static const double entryFieldWidth = 112;
+
+  /// El girişinde oyuncunun bu eldeki puanının durduğu sütun.
+  static const double entryPointsWidth = 56;
+
+  /// Altta sabit duran seçim alanı (Batak el çipleri) ekranın en fazla bu
+  /// kadarını kaplar; aşacaksa kayan içeriğe alınır ki satırlar görünsün.
+  static const double entryPickerMaxHeightFactor = 0.4;
+
+  /// Oyun sonundaki kupa rozeti ve içindeki ikon.
+  static const double winnerBadge = 64;
+  static const double winnerIcon = 32;
+
+  /// Odaktaki giriş alanının çerçevesi.
+  static const double focusOutline = 2;
+
+  /// Odaktaki sayı alanında rakamların sağındaki imleç çizgisi.
+  static const double cursorWidth = 2;
+  static const double cursorHeight = 24;
+
+  /// Skor tablosunun sabit başlığı gövdenin en fazla bu kadarını kaplar;
+  /// küçük ekranda ve büyük yazıda aşarsa kendi içinde kayar.
+  static const double scoreHeaderMaxHeightFactor = 0.6;
+
+  /// El girişi sayfası ekran yüksekliğinin bu kadarını kaplar.
+  static const double entrySheetHeightFactor = 1;
 }
 
-/// Animasyon süreleri. Hepsi 150-250 ms aralığında, sadece geçiş için.
+/// Saydamlık değerleri.
+abstract final class AppOpacity {
+  /// Pasif öğelerin yazı ve ikonları (Material 3).
+  static const double disabled = 0.38;
+}
+
+/// Animasyon süreleri. Geçişler 150-250 ms aralığında.
 abstract final class AppDurations {
   static const Duration short = Duration(milliseconds: 150);
   static const Duration medium = Duration(milliseconds: 200);
   static const Duration long = Duration(milliseconds: 250);
+
+  /// İmlecin yanıp sönme yarım döngüsü (1 sn'de bir görünür, bir kaybolur).
+  /// Geçiş animasyonu değil; azaltılmış harekette imleç sabit durur.
+  static const Duration cursorBlink = Duration(milliseconds: 500);
 
   /// Sistem "azaltılmış hareket" ayarı açıksa animasyonu kapatır.
   static Duration resolve(BuildContext context, Duration duration) =>

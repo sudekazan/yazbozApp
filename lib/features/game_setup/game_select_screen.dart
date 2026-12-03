@@ -7,7 +7,8 @@ import '../../domain/models/game_config.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../common/template_labels.dart';
 
-/// Oyun seçimi: altı şablon, iki sütunlu büyük kartlar.
+/// Oyun seçimi: altı şablon, iki sütunlu büyük kartlar; her kartta oyunu
+/// kimin kazandığını söyleyen tek cümle.
 class GameSelectScreen extends StatelessWidget {
   const GameSelectScreen({super.key});
 
@@ -68,8 +69,8 @@ class _TemplateCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
+              // Açıklamalar farklı uzunlukta; başlıklar aynı hizada kalsın.
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
                   width: AppSizes.templateIconBox,

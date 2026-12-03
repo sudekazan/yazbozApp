@@ -334,6 +334,8 @@ class PistiGameRules extends GameRules {
           totals.any((total) => total >= rules.target) &&
           hasSingleLeader(standings),
       standings: standings,
+      unitTotals: totals,
+      higherIsBetter: true,
       target: rules.target,
     );
   }

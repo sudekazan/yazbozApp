@@ -190,4 +190,11 @@ void main() {
       );
     });
   });
+
+  test('kazanma yönü kurulumdaki seçimden gelir', () {
+    const highest = FreeRuleSet();
+    const lowest = FreeRuleSet(winDirection: WinDirection.lowest);
+    expect(engine.evaluate(gameOf(highest, const [])).higherIsBetter, isTrue);
+    expect(engine.evaluate(gameOf(lowest, const [])).higherIsBetter, isFalse);
+  });
 }

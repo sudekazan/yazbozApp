@@ -138,6 +138,8 @@ class FreeGameRules extends GameRules {
     return GameStatus(
       isFinished: finished,
       standings: standings,
+      unitTotals: totals,
+      higherIsBetter: highestWins,
       target: target,
     );
   }

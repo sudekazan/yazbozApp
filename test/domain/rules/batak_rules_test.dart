@@ -353,4 +353,23 @@ void main() {
       );
     });
   });
+
+  test('kazanma yönü: en çok puan kazanır (el ve hedef sınırında)', () {
+    expect(engine.evaluate(gameOf(const [])).higherIsBetter, isTrue);
+    expect(
+      engine
+          .evaluate(
+            gameOf(
+              const [],
+              rules: const BatakRuleSet(
+                mode: BatakMode.plain,
+                length: BatakLength.target,
+                target: 100,
+              ),
+            ),
+          )
+          .higherIsBetter,
+      isTrue,
+    );
+  });
 }

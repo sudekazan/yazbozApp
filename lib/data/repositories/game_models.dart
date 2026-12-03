@@ -141,6 +141,11 @@ class GameSummary {
 
   /// Biten oyunda kazananlar (eşlide "Ayşe & Zeynep" biçiminde).
   final List<String> winnerNames;
+
+  /// Kurallara göre sonuçlanmış ya da elle bitirilmiş. Sonuç ekranından geri
+  /// dönülüp ana sayfaya gelinen oyun da biten sayılır; açılınca tablo hâlâ
+  /// düzeltilebilir.
+  bool get isOver => isFinished || (status?.isFinished ?? false);
 }
 
 /// Kaydedilemeyen oyuncu ismi.

@@ -4,7 +4,7 @@
 //
 import 'package:drift/drift.dart';
 
-class Games extends Table with TableInfo {
+class Games extends Table with TableInfo<Games, GamesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -141,8 +141,62 @@ class Games extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  GamesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GamesData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      template: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}template'],
+      )!,
+      playMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}play_mode'],
+      )!,
+      seatCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seat_count'],
+      )!,
+      rulesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rules_json'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      firstDealerSeat: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}first_dealer_seat'],
+      )!,
+      dealerOffset: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dealer_offset'],
+      )!,
+      dealerIndicator: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dealer_indicator'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      finishedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}finished_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
   }
 
   @override
@@ -154,7 +208,413 @@ class Games extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class SeatOccupants extends Table with TableInfo {
+class GamesData extends DataClass implements Insertable<GamesData> {
+  final int id;
+  final String template;
+  final String playMode;
+  final int seatCount;
+  final String rulesJson;
+  final String status;
+  final int firstDealerSeat;
+  final int dealerOffset;
+  final int dealerIndicator;
+  final int createdAt;
+  final int updatedAt;
+  final int? finishedAt;
+  final int? deletedAt;
+  const GamesData({
+    required this.id,
+    required this.template,
+    required this.playMode,
+    required this.seatCount,
+    required this.rulesJson,
+    required this.status,
+    required this.firstDealerSeat,
+    required this.dealerOffset,
+    required this.dealerIndicator,
+    required this.createdAt,
+    required this.updatedAt,
+    this.finishedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['template'] = Variable<String>(template);
+    map['play_mode'] = Variable<String>(playMode);
+    map['seat_count'] = Variable<int>(seatCount);
+    map['rules_json'] = Variable<String>(rulesJson);
+    map['status'] = Variable<String>(status);
+    map['first_dealer_seat'] = Variable<int>(firstDealerSeat);
+    map['dealer_offset'] = Variable<int>(dealerOffset);
+    map['dealer_indicator'] = Variable<int>(dealerIndicator);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || finishedAt != null) {
+      map['finished_at'] = Variable<int>(finishedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  GamesCompanion toCompanion(bool nullToAbsent) {
+    return GamesCompanion(
+      id: Value(id),
+      template: Value(template),
+      playMode: Value(playMode),
+      seatCount: Value(seatCount),
+      rulesJson: Value(rulesJson),
+      status: Value(status),
+      firstDealerSeat: Value(firstDealerSeat),
+      dealerOffset: Value(dealerOffset),
+      dealerIndicator: Value(dealerIndicator),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      finishedAt: finishedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory GamesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GamesData(
+      id: serializer.fromJson<int>(json['id']),
+      template: serializer.fromJson<String>(json['template']),
+      playMode: serializer.fromJson<String>(json['playMode']),
+      seatCount: serializer.fromJson<int>(json['seatCount']),
+      rulesJson: serializer.fromJson<String>(json['rulesJson']),
+      status: serializer.fromJson<String>(json['status']),
+      firstDealerSeat: serializer.fromJson<int>(json['firstDealerSeat']),
+      dealerOffset: serializer.fromJson<int>(json['dealerOffset']),
+      dealerIndicator: serializer.fromJson<int>(json['dealerIndicator']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      finishedAt: serializer.fromJson<int?>(json['finishedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'template': serializer.toJson<String>(template),
+      'playMode': serializer.toJson<String>(playMode),
+      'seatCount': serializer.toJson<int>(seatCount),
+      'rulesJson': serializer.toJson<String>(rulesJson),
+      'status': serializer.toJson<String>(status),
+      'firstDealerSeat': serializer.toJson<int>(firstDealerSeat),
+      'dealerOffset': serializer.toJson<int>(dealerOffset),
+      'dealerIndicator': serializer.toJson<int>(dealerIndicator),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'finishedAt': serializer.toJson<int?>(finishedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  GamesData copyWith({
+    int? id,
+    String? template,
+    String? playMode,
+    int? seatCount,
+    String? rulesJson,
+    String? status,
+    int? firstDealerSeat,
+    int? dealerOffset,
+    int? dealerIndicator,
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> finishedAt = const Value.absent(),
+    Value<int?> deletedAt = const Value.absent(),
+  }) => GamesData(
+    id: id ?? this.id,
+    template: template ?? this.template,
+    playMode: playMode ?? this.playMode,
+    seatCount: seatCount ?? this.seatCount,
+    rulesJson: rulesJson ?? this.rulesJson,
+    status: status ?? this.status,
+    firstDealerSeat: firstDealerSeat ?? this.firstDealerSeat,
+    dealerOffset: dealerOffset ?? this.dealerOffset,
+    dealerIndicator: dealerIndicator ?? this.dealerIndicator,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  GamesData copyWithCompanion(GamesCompanion data) {
+    return GamesData(
+      id: data.id.present ? data.id.value : this.id,
+      template: data.template.present ? data.template.value : this.template,
+      playMode: data.playMode.present ? data.playMode.value : this.playMode,
+      seatCount: data.seatCount.present ? data.seatCount.value : this.seatCount,
+      rulesJson: data.rulesJson.present ? data.rulesJson.value : this.rulesJson,
+      status: data.status.present ? data.status.value : this.status,
+      firstDealerSeat: data.firstDealerSeat.present
+          ? data.firstDealerSeat.value
+          : this.firstDealerSeat,
+      dealerOffset: data.dealerOffset.present
+          ? data.dealerOffset.value
+          : this.dealerOffset,
+      dealerIndicator: data.dealerIndicator.present
+          ? data.dealerIndicator.value
+          : this.dealerIndicator,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      finishedAt: data.finishedAt.present
+          ? data.finishedAt.value
+          : this.finishedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GamesData(')
+          ..write('id: $id, ')
+          ..write('template: $template, ')
+          ..write('playMode: $playMode, ')
+          ..write('seatCount: $seatCount, ')
+          ..write('rulesJson: $rulesJson, ')
+          ..write('status: $status, ')
+          ..write('firstDealerSeat: $firstDealerSeat, ')
+          ..write('dealerOffset: $dealerOffset, ')
+          ..write('dealerIndicator: $dealerIndicator, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    template,
+    playMode,
+    seatCount,
+    rulesJson,
+    status,
+    firstDealerSeat,
+    dealerOffset,
+    dealerIndicator,
+    createdAt,
+    updatedAt,
+    finishedAt,
+    deletedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GamesData &&
+          other.id == this.id &&
+          other.template == this.template &&
+          other.playMode == this.playMode &&
+          other.seatCount == this.seatCount &&
+          other.rulesJson == this.rulesJson &&
+          other.status == this.status &&
+          other.firstDealerSeat == this.firstDealerSeat &&
+          other.dealerOffset == this.dealerOffset &&
+          other.dealerIndicator == this.dealerIndicator &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.finishedAt == this.finishedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class GamesCompanion extends UpdateCompanion<GamesData> {
+  final Value<int> id;
+  final Value<String> template;
+  final Value<String> playMode;
+  final Value<int> seatCount;
+  final Value<String> rulesJson;
+  final Value<String> status;
+  final Value<int> firstDealerSeat;
+  final Value<int> dealerOffset;
+  final Value<int> dealerIndicator;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> finishedAt;
+  final Value<int?> deletedAt;
+  const GamesCompanion({
+    this.id = const Value.absent(),
+    this.template = const Value.absent(),
+    this.playMode = const Value.absent(),
+    this.seatCount = const Value.absent(),
+    this.rulesJson = const Value.absent(),
+    this.status = const Value.absent(),
+    this.firstDealerSeat = const Value.absent(),
+    this.dealerOffset = const Value.absent(),
+    this.dealerIndicator = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.finishedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+  });
+  GamesCompanion.insert({
+    this.id = const Value.absent(),
+    required String template,
+    required String playMode,
+    required int seatCount,
+    required String rulesJson,
+    required String status,
+    this.firstDealerSeat = const Value.absent(),
+    this.dealerOffset = const Value.absent(),
+    this.dealerIndicator = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.finishedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+  }) : template = Value(template),
+       playMode = Value(playMode),
+       seatCount = Value(seatCount),
+       rulesJson = Value(rulesJson),
+       status = Value(status),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<GamesData> custom({
+    Expression<int>? id,
+    Expression<String>? template,
+    Expression<String>? playMode,
+    Expression<int>? seatCount,
+    Expression<String>? rulesJson,
+    Expression<String>? status,
+    Expression<int>? firstDealerSeat,
+    Expression<int>? dealerOffset,
+    Expression<int>? dealerIndicator,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? finishedAt,
+    Expression<int>? deletedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (template != null) 'template': template,
+      if (playMode != null) 'play_mode': playMode,
+      if (seatCount != null) 'seat_count': seatCount,
+      if (rulesJson != null) 'rules_json': rulesJson,
+      if (status != null) 'status': status,
+      if (firstDealerSeat != null) 'first_dealer_seat': firstDealerSeat,
+      if (dealerOffset != null) 'dealer_offset': dealerOffset,
+      if (dealerIndicator != null) 'dealer_indicator': dealerIndicator,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (finishedAt != null) 'finished_at': finishedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+    });
+  }
+
+  GamesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? template,
+    Value<String>? playMode,
+    Value<int>? seatCount,
+    Value<String>? rulesJson,
+    Value<String>? status,
+    Value<int>? firstDealerSeat,
+    Value<int>? dealerOffset,
+    Value<int>? dealerIndicator,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? finishedAt,
+    Value<int?>? deletedAt,
+  }) {
+    return GamesCompanion(
+      id: id ?? this.id,
+      template: template ?? this.template,
+      playMode: playMode ?? this.playMode,
+      seatCount: seatCount ?? this.seatCount,
+      rulesJson: rulesJson ?? this.rulesJson,
+      status: status ?? this.status,
+      firstDealerSeat: firstDealerSeat ?? this.firstDealerSeat,
+      dealerOffset: dealerOffset ?? this.dealerOffset,
+      dealerIndicator: dealerIndicator ?? this.dealerIndicator,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      finishedAt: finishedAt ?? this.finishedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (template.present) {
+      map['template'] = Variable<String>(template.value);
+    }
+    if (playMode.present) {
+      map['play_mode'] = Variable<String>(playMode.value);
+    }
+    if (seatCount.present) {
+      map['seat_count'] = Variable<int>(seatCount.value);
+    }
+    if (rulesJson.present) {
+      map['rules_json'] = Variable<String>(rulesJson.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (firstDealerSeat.present) {
+      map['first_dealer_seat'] = Variable<int>(firstDealerSeat.value);
+    }
+    if (dealerOffset.present) {
+      map['dealer_offset'] = Variable<int>(dealerOffset.value);
+    }
+    if (dealerIndicator.present) {
+      map['dealer_indicator'] = Variable<int>(dealerIndicator.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (finishedAt.present) {
+      map['finished_at'] = Variable<int>(finishedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GamesCompanion(')
+          ..write('id: $id, ')
+          ..write('template: $template, ')
+          ..write('playMode: $playMode, ')
+          ..write('seatCount: $seatCount, ')
+          ..write('rulesJson: $rulesJson, ')
+          ..write('status: $status, ')
+          ..write('firstDealerSeat: $firstDealerSeat, ')
+          ..write('dealerOffset: $dealerOffset, ')
+          ..write('dealerIndicator: $dealerIndicator, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('finishedAt: $finishedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class SeatOccupants extends Table
+    with TableInfo<SeatOccupants, SeatOccupantsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -220,8 +680,30 @@ class SeatOccupants extends Table with TableInfo {
     {gameId, seat, fromSequence},
   ];
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  SeatOccupantsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SeatOccupantsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_id'],
+      )!,
+      seat: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seat'],
+      )!,
+      playerName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}player_name'],
+      )!,
+      fromSequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}from_sequence'],
+      )!,
+    );
   }
 
   @override
@@ -237,7 +719,208 @@ class SeatOccupants extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Rounds extends Table with TableInfo {
+class SeatOccupantsData extends DataClass
+    implements Insertable<SeatOccupantsData> {
+  final int id;
+  final int gameId;
+  final int seat;
+  final String playerName;
+  final int fromSequence;
+  const SeatOccupantsData({
+    required this.id,
+    required this.gameId,
+    required this.seat,
+    required this.playerName,
+    required this.fromSequence,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_id'] = Variable<int>(gameId);
+    map['seat'] = Variable<int>(seat);
+    map['player_name'] = Variable<String>(playerName);
+    map['from_sequence'] = Variable<int>(fromSequence);
+    return map;
+  }
+
+  SeatOccupantsCompanion toCompanion(bool nullToAbsent) {
+    return SeatOccupantsCompanion(
+      id: Value(id),
+      gameId: Value(gameId),
+      seat: Value(seat),
+      playerName: Value(playerName),
+      fromSequence: Value(fromSequence),
+    );
+  }
+
+  factory SeatOccupantsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SeatOccupantsData(
+      id: serializer.fromJson<int>(json['id']),
+      gameId: serializer.fromJson<int>(json['gameId']),
+      seat: serializer.fromJson<int>(json['seat']),
+      playerName: serializer.fromJson<String>(json['playerName']),
+      fromSequence: serializer.fromJson<int>(json['fromSequence']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameId': serializer.toJson<int>(gameId),
+      'seat': serializer.toJson<int>(seat),
+      'playerName': serializer.toJson<String>(playerName),
+      'fromSequence': serializer.toJson<int>(fromSequence),
+    };
+  }
+
+  SeatOccupantsData copyWith({
+    int? id,
+    int? gameId,
+    int? seat,
+    String? playerName,
+    int? fromSequence,
+  }) => SeatOccupantsData(
+    id: id ?? this.id,
+    gameId: gameId ?? this.gameId,
+    seat: seat ?? this.seat,
+    playerName: playerName ?? this.playerName,
+    fromSequence: fromSequence ?? this.fromSequence,
+  );
+  SeatOccupantsData copyWithCompanion(SeatOccupantsCompanion data) {
+    return SeatOccupantsData(
+      id: data.id.present ? data.id.value : this.id,
+      gameId: data.gameId.present ? data.gameId.value : this.gameId,
+      seat: data.seat.present ? data.seat.value : this.seat,
+      playerName: data.playerName.present
+          ? data.playerName.value
+          : this.playerName,
+      fromSequence: data.fromSequence.present
+          ? data.fromSequence.value
+          : this.fromSequence,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SeatOccupantsData(')
+          ..write('id: $id, ')
+          ..write('gameId: $gameId, ')
+          ..write('seat: $seat, ')
+          ..write('playerName: $playerName, ')
+          ..write('fromSequence: $fromSequence')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, gameId, seat, playerName, fromSequence);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SeatOccupantsData &&
+          other.id == this.id &&
+          other.gameId == this.gameId &&
+          other.seat == this.seat &&
+          other.playerName == this.playerName &&
+          other.fromSequence == this.fromSequence);
+}
+
+class SeatOccupantsCompanion extends UpdateCompanion<SeatOccupantsData> {
+  final Value<int> id;
+  final Value<int> gameId;
+  final Value<int> seat;
+  final Value<String> playerName;
+  final Value<int> fromSequence;
+  const SeatOccupantsCompanion({
+    this.id = const Value.absent(),
+    this.gameId = const Value.absent(),
+    this.seat = const Value.absent(),
+    this.playerName = const Value.absent(),
+    this.fromSequence = const Value.absent(),
+  });
+  SeatOccupantsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameId,
+    required int seat,
+    required String playerName,
+    required int fromSequence,
+  }) : gameId = Value(gameId),
+       seat = Value(seat),
+       playerName = Value(playerName),
+       fromSequence = Value(fromSequence);
+  static Insertable<SeatOccupantsData> custom({
+    Expression<int>? id,
+    Expression<int>? gameId,
+    Expression<int>? seat,
+    Expression<String>? playerName,
+    Expression<int>? fromSequence,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameId != null) 'game_id': gameId,
+      if (seat != null) 'seat': seat,
+      if (playerName != null) 'player_name': playerName,
+      if (fromSequence != null) 'from_sequence': fromSequence,
+    });
+  }
+
+  SeatOccupantsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameId,
+    Value<int>? seat,
+    Value<String>? playerName,
+    Value<int>? fromSequence,
+  }) {
+    return SeatOccupantsCompanion(
+      id: id ?? this.id,
+      gameId: gameId ?? this.gameId,
+      seat: seat ?? this.seat,
+      playerName: playerName ?? this.playerName,
+      fromSequence: fromSequence ?? this.fromSequence,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameId.present) {
+      map['game_id'] = Variable<int>(gameId.value);
+    }
+    if (seat.present) {
+      map['seat'] = Variable<int>(seat.value);
+    }
+    if (playerName.present) {
+      map['player_name'] = Variable<String>(playerName.value);
+    }
+    if (fromSequence.present) {
+      map['from_sequence'] = Variable<int>(fromSequence.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SeatOccupantsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameId: $gameId, ')
+          ..write('seat: $seat, ')
+          ..write('playerName: $playerName, ')
+          ..write('fromSequence: $fromSequence')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Rounds extends Table with TableInfo<Rounds, RoundsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -331,8 +1014,42 @@ class Rounds extends Table with TableInfo {
     {gameId, sequence},
   ];
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  RoundsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoundsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_id'],
+      )!,
+      sequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sequence'],
+      )!,
+      inputJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}input_json'],
+      )!,
+      pointsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}points_json'],
+      )!,
+      multiplier: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}multiplier'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
   }
 
   @override
@@ -346,7 +1063,284 @@ class Rounds extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class UndoActions extends Table with TableInfo {
+class RoundsData extends DataClass implements Insertable<RoundsData> {
+  final int id;
+  final int gameId;
+  final int sequence;
+  final String inputJson;
+  final String pointsJson;
+  final int multiplier;
+  final int createdAt;
+  final int updatedAt;
+  const RoundsData({
+    required this.id,
+    required this.gameId,
+    required this.sequence,
+    required this.inputJson,
+    required this.pointsJson,
+    required this.multiplier,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_id'] = Variable<int>(gameId);
+    map['sequence'] = Variable<int>(sequence);
+    map['input_json'] = Variable<String>(inputJson);
+    map['points_json'] = Variable<String>(pointsJson);
+    map['multiplier'] = Variable<int>(multiplier);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  RoundsCompanion toCompanion(bool nullToAbsent) {
+    return RoundsCompanion(
+      id: Value(id),
+      gameId: Value(gameId),
+      sequence: Value(sequence),
+      inputJson: Value(inputJson),
+      pointsJson: Value(pointsJson),
+      multiplier: Value(multiplier),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory RoundsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoundsData(
+      id: serializer.fromJson<int>(json['id']),
+      gameId: serializer.fromJson<int>(json['gameId']),
+      sequence: serializer.fromJson<int>(json['sequence']),
+      inputJson: serializer.fromJson<String>(json['inputJson']),
+      pointsJson: serializer.fromJson<String>(json['pointsJson']),
+      multiplier: serializer.fromJson<int>(json['multiplier']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameId': serializer.toJson<int>(gameId),
+      'sequence': serializer.toJson<int>(sequence),
+      'inputJson': serializer.toJson<String>(inputJson),
+      'pointsJson': serializer.toJson<String>(pointsJson),
+      'multiplier': serializer.toJson<int>(multiplier),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  RoundsData copyWith({
+    int? id,
+    int? gameId,
+    int? sequence,
+    String? inputJson,
+    String? pointsJson,
+    int? multiplier,
+    int? createdAt,
+    int? updatedAt,
+  }) => RoundsData(
+    id: id ?? this.id,
+    gameId: gameId ?? this.gameId,
+    sequence: sequence ?? this.sequence,
+    inputJson: inputJson ?? this.inputJson,
+    pointsJson: pointsJson ?? this.pointsJson,
+    multiplier: multiplier ?? this.multiplier,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  RoundsData copyWithCompanion(RoundsCompanion data) {
+    return RoundsData(
+      id: data.id.present ? data.id.value : this.id,
+      gameId: data.gameId.present ? data.gameId.value : this.gameId,
+      sequence: data.sequence.present ? data.sequence.value : this.sequence,
+      inputJson: data.inputJson.present ? data.inputJson.value : this.inputJson,
+      pointsJson: data.pointsJson.present
+          ? data.pointsJson.value
+          : this.pointsJson,
+      multiplier: data.multiplier.present
+          ? data.multiplier.value
+          : this.multiplier,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoundsData(')
+          ..write('id: $id, ')
+          ..write('gameId: $gameId, ')
+          ..write('sequence: $sequence, ')
+          ..write('inputJson: $inputJson, ')
+          ..write('pointsJson: $pointsJson, ')
+          ..write('multiplier: $multiplier, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    gameId,
+    sequence,
+    inputJson,
+    pointsJson,
+    multiplier,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoundsData &&
+          other.id == this.id &&
+          other.gameId == this.gameId &&
+          other.sequence == this.sequence &&
+          other.inputJson == this.inputJson &&
+          other.pointsJson == this.pointsJson &&
+          other.multiplier == this.multiplier &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class RoundsCompanion extends UpdateCompanion<RoundsData> {
+  final Value<int> id;
+  final Value<int> gameId;
+  final Value<int> sequence;
+  final Value<String> inputJson;
+  final Value<String> pointsJson;
+  final Value<int> multiplier;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  const RoundsCompanion({
+    this.id = const Value.absent(),
+    this.gameId = const Value.absent(),
+    this.sequence = const Value.absent(),
+    this.inputJson = const Value.absent(),
+    this.pointsJson = const Value.absent(),
+    this.multiplier = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  RoundsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameId,
+    required int sequence,
+    required String inputJson,
+    required String pointsJson,
+    this.multiplier = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+  }) : gameId = Value(gameId),
+       sequence = Value(sequence),
+       inputJson = Value(inputJson),
+       pointsJson = Value(pointsJson),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<RoundsData> custom({
+    Expression<int>? id,
+    Expression<int>? gameId,
+    Expression<int>? sequence,
+    Expression<String>? inputJson,
+    Expression<String>? pointsJson,
+    Expression<int>? multiplier,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameId != null) 'game_id': gameId,
+      if (sequence != null) 'sequence': sequence,
+      if (inputJson != null) 'input_json': inputJson,
+      if (pointsJson != null) 'points_json': pointsJson,
+      if (multiplier != null) 'multiplier': multiplier,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  RoundsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameId,
+    Value<int>? sequence,
+    Value<String>? inputJson,
+    Value<String>? pointsJson,
+    Value<int>? multiplier,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+  }) {
+    return RoundsCompanion(
+      id: id ?? this.id,
+      gameId: gameId ?? this.gameId,
+      sequence: sequence ?? this.sequence,
+      inputJson: inputJson ?? this.inputJson,
+      pointsJson: pointsJson ?? this.pointsJson,
+      multiplier: multiplier ?? this.multiplier,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameId.present) {
+      map['game_id'] = Variable<int>(gameId.value);
+    }
+    if (sequence.present) {
+      map['sequence'] = Variable<int>(sequence.value);
+    }
+    if (inputJson.present) {
+      map['input_json'] = Variable<String>(inputJson.value);
+    }
+    if (pointsJson.present) {
+      map['points_json'] = Variable<String>(pointsJson.value);
+    }
+    if (multiplier.present) {
+      map['multiplier'] = Variable<int>(multiplier.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoundsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameId: $gameId, ')
+          ..write('sequence: $sequence, ')
+          ..write('inputJson: $inputJson, ')
+          ..write('pointsJson: $pointsJson, ')
+          ..write('multiplier: $multiplier, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class UndoActions extends Table with TableInfo<UndoActions, UndoActionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -408,8 +1402,30 @@ class UndoActions extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  UndoActionsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UndoActionsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
   }
 
   @override
@@ -421,7 +1437,206 @@ class UndoActions extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class PlayerGroups extends Table with TableInfo {
+class UndoActionsData extends DataClass implements Insertable<UndoActionsData> {
+  final int id;
+  final int gameId;
+  final String kind;
+  final String payloadJson;
+  final int createdAt;
+  const UndoActionsData({
+    required this.id,
+    required this.gameId,
+    required this.kind,
+    required this.payloadJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_id'] = Variable<int>(gameId);
+    map['kind'] = Variable<String>(kind);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  UndoActionsCompanion toCompanion(bool nullToAbsent) {
+    return UndoActionsCompanion(
+      id: Value(id),
+      gameId: Value(gameId),
+      kind: Value(kind),
+      payloadJson: Value(payloadJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory UndoActionsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UndoActionsData(
+      id: serializer.fromJson<int>(json['id']),
+      gameId: serializer.fromJson<int>(json['gameId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameId': serializer.toJson<int>(gameId),
+      'kind': serializer.toJson<String>(kind),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  UndoActionsData copyWith({
+    int? id,
+    int? gameId,
+    String? kind,
+    String? payloadJson,
+    int? createdAt,
+  }) => UndoActionsData(
+    id: id ?? this.id,
+    gameId: gameId ?? this.gameId,
+    kind: kind ?? this.kind,
+    payloadJson: payloadJson ?? this.payloadJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  UndoActionsData copyWithCompanion(UndoActionsCompanion data) {
+    return UndoActionsData(
+      id: data.id.present ? data.id.value : this.id,
+      gameId: data.gameId.present ? data.gameId.value : this.gameId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UndoActionsData(')
+          ..write('id: $id, ')
+          ..write('gameId: $gameId, ')
+          ..write('kind: $kind, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, gameId, kind, payloadJson, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UndoActionsData &&
+          other.id == this.id &&
+          other.gameId == this.gameId &&
+          other.kind == this.kind &&
+          other.payloadJson == this.payloadJson &&
+          other.createdAt == this.createdAt);
+}
+
+class UndoActionsCompanion extends UpdateCompanion<UndoActionsData> {
+  final Value<int> id;
+  final Value<int> gameId;
+  final Value<String> kind;
+  final Value<String> payloadJson;
+  final Value<int> createdAt;
+  const UndoActionsCompanion({
+    this.id = const Value.absent(),
+    this.gameId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  UndoActionsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameId,
+    required String kind,
+    required String payloadJson,
+    required int createdAt,
+  }) : gameId = Value(gameId),
+       kind = Value(kind),
+       payloadJson = Value(payloadJson),
+       createdAt = Value(createdAt);
+  static Insertable<UndoActionsData> custom({
+    Expression<int>? id,
+    Expression<int>? gameId,
+    Expression<String>? kind,
+    Expression<String>? payloadJson,
+    Expression<int>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameId != null) 'game_id': gameId,
+      if (kind != null) 'kind': kind,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  UndoActionsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameId,
+    Value<String>? kind,
+    Value<String>? payloadJson,
+    Value<int>? createdAt,
+  }) {
+    return UndoActionsCompanion(
+      id: id ?? this.id,
+      gameId: gameId ?? this.gameId,
+      kind: kind ?? this.kind,
+      payloadJson: payloadJson ?? this.payloadJson,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameId.present) {
+      map['game_id'] = Variable<int>(gameId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UndoActionsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameId: $gameId, ')
+          ..write('kind: $kind, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class PlayerGroups extends Table
+    with TableInfo<PlayerGroups, PlayerGroupsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -483,8 +1698,30 @@ class PlayerGroups extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  PlayerGroupsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlayerGroupsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      membersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}members_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
   }
 
   @override
@@ -496,7 +1733,206 @@ class PlayerGroups extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class AppSettings extends Table with TableInfo {
+class PlayerGroupsData extends DataClass
+    implements Insertable<PlayerGroupsData> {
+  final int id;
+  final String name;
+  final String membersJson;
+  final int createdAt;
+  final int updatedAt;
+  const PlayerGroupsData({
+    required this.id,
+    required this.name,
+    required this.membersJson,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['members_json'] = Variable<String>(membersJson);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  PlayerGroupsCompanion toCompanion(bool nullToAbsent) {
+    return PlayerGroupsCompanion(
+      id: Value(id),
+      name: Value(name),
+      membersJson: Value(membersJson),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PlayerGroupsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlayerGroupsData(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      membersJson: serializer.fromJson<String>(json['membersJson']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'membersJson': serializer.toJson<String>(membersJson),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  PlayerGroupsData copyWith({
+    int? id,
+    String? name,
+    String? membersJson,
+    int? createdAt,
+    int? updatedAt,
+  }) => PlayerGroupsData(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    membersJson: membersJson ?? this.membersJson,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  PlayerGroupsData copyWithCompanion(PlayerGroupsCompanion data) {
+    return PlayerGroupsData(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      membersJson: data.membersJson.present
+          ? data.membersJson.value
+          : this.membersJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayerGroupsData(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('membersJson: $membersJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, membersJson, createdAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlayerGroupsData &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.membersJson == this.membersJson &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PlayerGroupsCompanion extends UpdateCompanion<PlayerGroupsData> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String> membersJson;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  const PlayerGroupsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.membersJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  PlayerGroupsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required String membersJson,
+    required int createdAt,
+    required int updatedAt,
+  }) : name = Value(name),
+       membersJson = Value(membersJson),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<PlayerGroupsData> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? membersJson,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (membersJson != null) 'members_json': membersJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  PlayerGroupsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String>? membersJson,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+  }) {
+    return PlayerGroupsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      membersJson: membersJson ?? this.membersJson,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (membersJson.present) {
+      map['members_json'] = Variable<String>(membersJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayerGroupsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('membersJson: $membersJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class AppSettings extends Table with TableInfo<AppSettings, AppSettingsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -562,8 +1998,30 @@ class AppSettings extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  AppSettingsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppSettingsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      themeMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme_mode'],
+      )!,
+      keepScreenOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}keep_screen_on'],
+      )!,
+      haptics: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}haptics'],
+      )!,
+      dealerIndicatorDefault: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dealer_indicator_default'],
+      )!,
+    );
   }
 
   @override
@@ -575,6 +2033,211 @@ class AppSettings extends Table with TableInfo {
   List<String> get customConstraints => const ['PRIMARY KEY(id)'];
   @override
   bool get dontWriteConstraints => true;
+}
+
+class AppSettingsData extends DataClass implements Insertable<AppSettingsData> {
+  final int id;
+  final String themeMode;
+  final int keepScreenOn;
+  final int haptics;
+  final int dealerIndicatorDefault;
+  const AppSettingsData({
+    required this.id,
+    required this.themeMode,
+    required this.keepScreenOn,
+    required this.haptics,
+    required this.dealerIndicatorDefault,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['theme_mode'] = Variable<String>(themeMode);
+    map['keep_screen_on'] = Variable<int>(keepScreenOn);
+    map['haptics'] = Variable<int>(haptics);
+    map['dealer_indicator_default'] = Variable<int>(dealerIndicatorDefault);
+    return map;
+  }
+
+  AppSettingsCompanion toCompanion(bool nullToAbsent) {
+    return AppSettingsCompanion(
+      id: Value(id),
+      themeMode: Value(themeMode),
+      keepScreenOn: Value(keepScreenOn),
+      haptics: Value(haptics),
+      dealerIndicatorDefault: Value(dealerIndicatorDefault),
+    );
+  }
+
+  factory AppSettingsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppSettingsData(
+      id: serializer.fromJson<int>(json['id']),
+      themeMode: serializer.fromJson<String>(json['themeMode']),
+      keepScreenOn: serializer.fromJson<int>(json['keepScreenOn']),
+      haptics: serializer.fromJson<int>(json['haptics']),
+      dealerIndicatorDefault: serializer.fromJson<int>(
+        json['dealerIndicatorDefault'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'themeMode': serializer.toJson<String>(themeMode),
+      'keepScreenOn': serializer.toJson<int>(keepScreenOn),
+      'haptics': serializer.toJson<int>(haptics),
+      'dealerIndicatorDefault': serializer.toJson<int>(dealerIndicatorDefault),
+    };
+  }
+
+  AppSettingsData copyWith({
+    int? id,
+    String? themeMode,
+    int? keepScreenOn,
+    int? haptics,
+    int? dealerIndicatorDefault,
+  }) => AppSettingsData(
+    id: id ?? this.id,
+    themeMode: themeMode ?? this.themeMode,
+    keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+    haptics: haptics ?? this.haptics,
+    dealerIndicatorDefault:
+        dealerIndicatorDefault ?? this.dealerIndicatorDefault,
+  );
+  AppSettingsData copyWithCompanion(AppSettingsCompanion data) {
+    return AppSettingsData(
+      id: data.id.present ? data.id.value : this.id,
+      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
+      keepScreenOn: data.keepScreenOn.present
+          ? data.keepScreenOn.value
+          : this.keepScreenOn,
+      haptics: data.haptics.present ? data.haptics.value : this.haptics,
+      dealerIndicatorDefault: data.dealerIndicatorDefault.present
+          ? data.dealerIndicatorDefault.value
+          : this.dealerIndicatorDefault,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsData(')
+          ..write('id: $id, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('haptics: $haptics, ')
+          ..write('dealerIndicatorDefault: $dealerIndicatorDefault')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, themeMode, keepScreenOn, haptics, dealerIndicatorDefault);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppSettingsData &&
+          other.id == this.id &&
+          other.themeMode == this.themeMode &&
+          other.keepScreenOn == this.keepScreenOn &&
+          other.haptics == this.haptics &&
+          other.dealerIndicatorDefault == this.dealerIndicatorDefault);
+}
+
+class AppSettingsCompanion extends UpdateCompanion<AppSettingsData> {
+  final Value<int> id;
+  final Value<String> themeMode;
+  final Value<int> keepScreenOn;
+  final Value<int> haptics;
+  final Value<int> dealerIndicatorDefault;
+  const AppSettingsCompanion({
+    this.id = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.keepScreenOn = const Value.absent(),
+    this.haptics = const Value.absent(),
+    this.dealerIndicatorDefault = const Value.absent(),
+  });
+  AppSettingsCompanion.insert({
+    this.id = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.keepScreenOn = const Value.absent(),
+    this.haptics = const Value.absent(),
+    this.dealerIndicatorDefault = const Value.absent(),
+  });
+  static Insertable<AppSettingsData> custom({
+    Expression<int>? id,
+    Expression<String>? themeMode,
+    Expression<int>? keepScreenOn,
+    Expression<int>? haptics,
+    Expression<int>? dealerIndicatorDefault,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (themeMode != null) 'theme_mode': themeMode,
+      if (keepScreenOn != null) 'keep_screen_on': keepScreenOn,
+      if (haptics != null) 'haptics': haptics,
+      if (dealerIndicatorDefault != null)
+        'dealer_indicator_default': dealerIndicatorDefault,
+    });
+  }
+
+  AppSettingsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? themeMode,
+    Value<int>? keepScreenOn,
+    Value<int>? haptics,
+    Value<int>? dealerIndicatorDefault,
+  }) {
+    return AppSettingsCompanion(
+      id: id ?? this.id,
+      themeMode: themeMode ?? this.themeMode,
+      keepScreenOn: keepScreenOn ?? this.keepScreenOn,
+      haptics: haptics ?? this.haptics,
+      dealerIndicatorDefault:
+          dealerIndicatorDefault ?? this.dealerIndicatorDefault,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (themeMode.present) {
+      map['theme_mode'] = Variable<String>(themeMode.value);
+    }
+    if (keepScreenOn.present) {
+      map['keep_screen_on'] = Variable<int>(keepScreenOn.value);
+    }
+    if (haptics.present) {
+      map['haptics'] = Variable<int>(haptics.value);
+    }
+    if (dealerIndicatorDefault.present) {
+      map['dealer_indicator_default'] = Variable<int>(
+        dealerIndicatorDefault.value,
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsCompanion(')
+          ..write('id: $id, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('keepScreenOn: $keepScreenOn, ')
+          ..write('haptics: $haptics, ')
+          ..write('dealerIndicatorDefault: $dealerIndicatorDefault')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

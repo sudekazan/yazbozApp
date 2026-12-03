@@ -64,27 +64,27 @@
   "@templateBatak": {
     "description": "Şablon adı (İhaleli Batak dahil)."
   },
-  "templateFreeDescription": "Her oyun için",
+  "templateFreeDescription": "Kim kazanır, sen seçersin: en yüksek ya da en düşük toplam.",
   "@templateFreeDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateOkeyDescription": "20'den geriye",
+  "templateOkeyDescription": "20 puanla başlanır; biri 0'a inince en çok puanı kalan kazanır.",
   "@templateOkeyDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateOkey101Description": "Düşük puan kazanır",
+  "templateOkey101Description": "9 el sonunda toplamı en düşük olan kazanır.",
   "@templateOkey101Description": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateTavlaDescription": "Mars ve küp",
+  "templateTavlaDescription": "5 sayıya ilk ulaşan kazanır; mars 2 sayı.",
   "@templateTavlaDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templatePistiDescription": "Sayaçla puan",
+  "templatePistiDescription": "Biri 151 puana ulaşınca en çok puanı olan kazanır.",
   "@templatePistiDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
-  "templateBatakDescription": "Düz ya da ihaleli",
+  "templateBatakDescription": "11 el sonunda en çok puanı olan kazanır.",
   "@templateBatakDescription": {
     "description": "Oyun seçimindeki tek satırlık açıklama."
   },
@@ -220,5 +220,1775 @@
         "type": "String"
       }
     }
+  },
+  "setupGroupsTitle": "Kayıtlı gruplar",
+  "@setupGroupsTitle": {
+    "description": "Kurulumda grup listesinin başlığı."
+  },
+  "setupPlayerCount": "Kişi sayısı",
+  "@setupPlayerCount": {
+    "description": "Kişi sayısı seçicisinin etiketi."
+  },
+  "decreasePlayerCount": "Kişi sayısını azalt",
+  "@decreasePlayerCount": {
+    "description": "Ekran okuyucu etiketi."
+  },
+  "increasePlayerCount": "Kişi sayısını artır",
+  "@increasePlayerCount": {
+    "description": "Ekran okuyucu etiketi."
+  },
+  "setupPlayMode": "Oynanış",
+  "@setupPlayMode": {
+    "description": "Bireysel/eşli seçiminin etiketi."
+  },
+  "playModeIndividual": "Bireysel",
+  "@playModeIndividual": {
+    "description": "Oynanış seçeneği."
+  },
+  "playModePairs": "Eşli",
+  "@playModePairs": {
+    "description": "Oynanış seçeneği (2'ye 2)."
+  },
+  "setupPlayersTitle": "Oyuncular",
+  "@setupPlayersTitle": {
+    "description": "Oyuncu listesinin başlığı."
+  },
+  "setupPlayersHint": "Oturma sırasına göre dizmek için soldaki noktalardan tutup sürükle.",
+  "@setupPlayersHint": {
+    "description": "Oyuncu listesinin açıklaması."
+  },
+  "setupPairsHint": "Karşılıklı oturanlar eş.",
+  "@setupPairsHint": {
+    "description": "Eşli oyunda takımların nasıl belirlendiği."
+  },
+  "setupDealerHint": "İlk eli kim dağıtıyor? Onun yanındaki kart simgesine dokun.",
+  "@setupDealerHint": {
+    "description": "Kurulumda ilk dağıtıcı seçiminin açıklaması."
+  },
+  "defaultPlayerName": "Oyuncu {number}",
+  "@defaultPlayerName": {
+    "description": "Kurulumda dolu gelen varsayılan isim.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "playerFieldLabel": "{number}. oyuncunun adı",
+  "@playerFieldLabel": {
+    "description": "İsim alanının ekran okuyucu etiketi.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "movePlayer": "{name} sırasını değiştir",
+  "@movePlayer": {
+    "description": "Sürükleme tutamacının etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamLetterA": "A",
+  "@teamLetterA": {
+    "description": "Birinci takımın kısa adı."
+  },
+  "teamLetterB": "B",
+  "@teamLetterB": {
+    "description": "İkinci takımın kısa adı."
+  },
+  "teamLabel": "{team} takımı",
+  "@teamLabel": {
+    "description": "Takım rozetinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "firstDealerIs": "İlk dağıtan: {name}",
+  "@firstDealerIs": {
+    "description": "İlk dağıtıcı bilgisi.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "makeFirstDealer": "{name} ilk dağıtsın",
+  "@makeFirstDealer": {
+    "description": "İlk dağıtıcıyı seçen düğmenin etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionsLabel": "Öneri:",
+  "@suggestionsLabel": {
+    "description": "Daha önce kullanılan isimlerin başındaki etiket."
+  },
+  "saveAsGroupButton": "Grup Olarak Kaydet",
+  "@saveAsGroupButton": {
+    "description": "Girilen isimleri grup olarak kaydeder."
+  },
+  "groupNameLabel": "Grup adı",
+  "@groupNameLabel": {
+    "description": "Grup adı alanının etiketi."
+  },
+  "cancelButton": "Vazgeç",
+  "@cancelButton": {
+    "description": "Diyaloğu kapatır."
+  },
+  "saveButton": "Kaydet",
+  "@saveButton": {
+    "description": "Kaydeder."
+  },
+  "groupSavedMessage": "{name} grubu kaydedildi",
+  "@groupSavedMessage": {
+    "description": "Grup kaydedilince bildirim.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupDoesNotFit": "{name} grubunda {count} kişi var; bu oyun {allowed} kişiyle oynanır.",
+  "@groupDoesNotFit": {
+    "description": "Grup şablona uymuyorsa. allowed: oynanabilen kişi sayıları (\"2 ya da 4\").",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "allowed": {
+        "type": "String"
+      }
+    }
+  },
+  "orList": "{rest} ya da {last}",
+  "@orList": {
+    "description": "Seçenek listesinin sonu: \"3, 4 ya da 5\".",
+    "placeholders": {
+      "rest": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "startGameButton": "Oyunu Başlat",
+  "@startGameButton": {
+    "description": "Kurulumdaki ana buton."
+  },
+  "nameErrorEmpty": "İsim boş kalamaz. Bir isim yaz.",
+  "@nameErrorEmpty": {
+    "description": "Boş isim hatası."
+  },
+  "nameErrorTooLong": "İsim en fazla {max} karakter olabilir.",
+  "@nameErrorTooLong": {
+    "description": "Uzun isim hatası.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "winDirectionLabel": "Kim kazanır?",
+  "@winDirectionLabel": {
+    "description": "Serbest: kazanma yönü."
+  },
+  "winHighest": "En yüksek",
+  "@winHighest": {
+    "description": "Serbest: en yüksek toplam kazanır."
+  },
+  "winLowest": "En düşük",
+  "@winLowest": {
+    "description": "Serbest: en düşük toplam kazanır."
+  },
+  "targetLabel": "Hedef puan",
+  "@targetLabel": {
+    "description": "Hedef puan alanı."
+  },
+  "freeTargetHelper": "Boş bırakırsan oyunu sen bitirirsin.",
+  "@freeTargetHelper": {
+    "description": "Serbest: hedef isteğe bağlı."
+  },
+  "freeMinusHint": "Eksi puan için − tuşuna bas.",
+  "@freeMinusHint": {
+    "description": "Serbest el girişi: oyunun ilk elinde listenin üstündeki ipucu."
+  },
+  "targetCustom": "Özel",
+  "@targetCustom": {
+    "description": "Hedef seçeneklerinde özel değer."
+  },
+  "targetRequired": "Hedef puanı gir.",
+  "@targetRequired": {
+    "description": "Hedef zorunluyken boş bırakılırsa."
+  },
+  "roundsLabel": "El sayısı",
+  "@roundsLabel": {
+    "description": "Oyunun kaç el süreceği."
+  },
+  "decreaseRounds": "El sayısını azalt",
+  "@decreaseRounds": {
+    "description": "Ekran okuyucu etiketi."
+  },
+  "increaseRounds": "El sayısını artır",
+  "@increaseRounds": {
+    "description": "Ekran okuyucu etiketi."
+  },
+  "batakModeLabel": "Mod",
+  "@batakModeLabel": {
+    "description": "Batak modu."
+  },
+  "batakPlain": "Düz Batak",
+  "@batakPlain": {
+    "description": "Batak modu."
+  },
+  "batakBidding": "İhaleli Batak",
+  "@batakBidding": {
+    "description": "Batak modu."
+  },
+  "batakPlainHint": "Herkes aldığı el kadar puan yazar.",
+  "@batakPlainHint": {
+    "description": "Düz Batak seçiliyken modun açıklaması."
+  },
+  "batakBiddingHint": "İhaleyi alan, tutturursa aldığı el kadar yazar, batarsa ihale kadar düşer. Diğerleri aldığı el kadar yazar.",
+  "@batakBiddingHint": {
+    "description": "İhaleli Batak seçiliyken modun açıklaması."
+  },
+  "gameLengthLabel": "Oyun süresi",
+  "@gameLengthLabel": {
+    "description": "El sayısı ya da hedef puan seçimi."
+  },
+  "rulesTitle": "Kurallar",
+  "@rulesTitle": {
+    "description": "Kural ayarları bölümü."
+  },
+  "rulesDefaultSubtitle": "Standart kurallar",
+  "@rulesDefaultSubtitle": {
+    "description": "Kurallar değiştirilmediyse."
+  },
+  "rulesChangedSubtitle": "Bazı kurallar değiştirildi",
+  "@rulesChangedSubtitle": {
+    "description": "Kurallar değiştirildiyse."
+  },
+  "editRulesButton": "Kuralları Değiştir",
+  "@editRulesButton": {
+    "description": "Kurulumda kapalı Kurallar bölümünü açan buton."
+  },
+  "hideRulesButton": "Kuralları Gizle",
+  "@hideRulesButton": {
+    "description": "Kurulumda açık Kurallar bölümünü kapatan buton."
+  },
+  "ruleNumberError": "Geçerli bir sayı gir.",
+  "@ruleNumberError": {
+    "description": "Sayı alanı boş ya da geçersiz."
+  },
+  "ruleRangeError": "{min} ile {max} arasında bir sayı gir.",
+  "@ruleRangeError": {
+    "description": "Sayı aralık dışında.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ruleStartingPoints": "Başlangıç puanı",
+  "@ruleStartingPoints": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleNormalFinish": "Normal bitiş",
+  "@ruleNormalFinish": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleOkeyFinish": "Okey atarak bitiş",
+  "@ruleOkeyFinish": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePairsFinish": "Çifte bitiş",
+  "@rulePairsFinish": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleOkeyPairsFinish": "Okey atarak çifte bitiş",
+  "@ruleOkeyPairsFinish": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleIndicator": "Gösterge",
+  "@ruleIndicator": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleFinishPoints": "Eli bitiren (eksi)",
+  "@ruleFinishPoints": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleNotOpenedPoints": "Hiç açamayan",
+  "@ruleNotOpenedPoints": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleOkeyMultiplier": "Okeyle bitiş çarpanı",
+  "@ruleOkeyMultiplier": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleHandFinishMultiplier": "Elden bitiş çarpanı",
+  "@ruleHandFinishMultiplier": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePairsFinishMultiplier": "Çiftten bitiş çarpanı",
+  "@rulePairsFinishMultiplier": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePairsRemainingMultiplier": "Çift açıp bitiremeyenin çarpanı",
+  "@rulePairsRemainingMultiplier": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePenaltyTileToMeld": "İşler taş atma cezası",
+  "@rulePenaltyTileToMeld": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePenaltyDiscardOkey": "Okey atma cezası",
+  "@rulePenaltyDiscardOkey": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePenaltyWrongOpen": "Yanlış açma cezası",
+  "@rulePenaltyWrongOpen": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleNormalPoints": "Normal galibiyet",
+  "@ruleNormalPoints": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleMarsPoints": "Mars",
+  "@ruleMarsPoints": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleDoublingCube": "Katlama küpü",
+  "@ruleDoublingCube": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "rulePisti": "Pişti",
+  "@rulePisti": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleJackPisti": "Vale piştisi",
+  "@ruleJackPisti": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleMajority": "Kart çoğunluğu",
+  "@ruleMajority": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleClubTwo": "Sinek 2",
+  "@ruleClubTwo": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleDiamondTen": "Karo 10",
+  "@ruleDiamondTen": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleAce": "Her as",
+  "@ruleAce": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleJack": "Her vale",
+  "@ruleJack": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleMinBid": "En az ihale",
+  "@ruleMinBid": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "ruleZeroTricksPoints": "Hiç el alamayan",
+  "@ruleZeroTricksPoints": {
+    "description": "Kurallar bölümündeki alan adı."
+  },
+  "scoreboardRoundsLeft": "{count} el kaldı",
+  "@scoreboardRoundsLeft": {
+    "description": "El sayısıyla biten oyunda kalan el.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreboardTarget": "Hedef {target}",
+  "@scoreboardTarget": {
+    "description": "Hedefli oyunda başlığın altındaki bilgi.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreboardFinished": "Oyun bitti",
+  "@scoreboardFinished": {
+    "description": "Kesin biten oyunun başlığının altındaki bilgi."
+  },
+  "scoreboardInfo": "{first} · {second}",
+  "@scoreboardInfo": {
+    "description": "Başlığın altındaki iki bilgiyi birleştirir.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "4/9 el"
+      },
+      "second": {
+        "type": "String",
+        "example": "5 el kaldı"
+      }
+    }
+  },
+  "scoreboardHighestWins": "En çok puan kazanır",
+  "@scoreboardHighestWins": {
+    "description": "Skor tablosunda isimlerin altında; puan motorundan türetilir."
+  },
+  "scoreboardLowestWins": "En az puan kazanır",
+  "@scoreboardLowestWins": {
+    "description": "Skor tablosunda isimlerin altında; puan motorundan türetilir."
+  },
+  "undoTooltip": "Son işlemi geri al",
+  "@undoTooltip": {
+    "description": "Skor tablosundaki geri al ikon butonunun etiketi."
+  },
+  "gameMenuTooltip": "Oyun menüsü",
+  "@gameMenuTooltip": {
+    "description": "Skor tablosundaki menü ikon butonunun etiketi."
+  },
+  "menuShowRules": "Kuralları Gör",
+  "@menuShowRules": {
+    "description": "Oyun menüsü öğesi; kuralları salt okunur gösterir."
+  },
+  "menuDealerIndicator": "Dağıtıcıyı Göster",
+  "@menuDealerIndicator": {
+    "description": "Oyun menüsünde dağıtıcı göstergesini açıp kapatan öğe."
+  },
+  "menuRestart": "Yeniden Başlat",
+  "@menuRestart": {
+    "description": "Oyun menüsü öğesi; elleri siler, oyuncular kalır."
+  },
+  "menuFinishGame": "Oyunu Bitir",
+  "@menuFinishGame": {
+    "description": "Oyun menüsü öğesi ve onay diyaloğundaki buton."
+  },
+  "addRoundButton": "El Ekle",
+  "@addRoundButton": {
+    "description": "Skor tablosunun altındaki ana buton."
+  },
+  "showResultButton": "Sonucu Gör",
+  "@showResultButton": {
+    "description": "Oyun bitince El Ekle yerine çıkan buton."
+  },
+  "howToTitle": "Nasıl yazılır?",
+  "@howToTitle": {
+    "description": "Hiç el yokken tablonun yerindeki rehber kartının başlığı."
+  },
+  "howToStepAdd": "El bitince alttaki El Ekle'ye dokun.",
+  "@howToStepAdd": {
+    "description": "Rehber kartının ilk adımı (tüm oyunlar)."
+  },
+  "howToStepFree": "Her oyuncunun bu elde aldığı puanı yaz; boş bırakılan 0 sayılır.",
+  "@howToStepFree": {
+    "description": "Rehber kartının ikinci adımı: Serbest."
+  },
+  "howToStepOkey": "Kimin bitirdiğini ve nasıl bittiğini seç; gösterge gösteren varsa işaretle.",
+  "@howToStepOkey": {
+    "description": "Rehber kartının ikinci adımı: Okey."
+  },
+  "howToStepOkey101": "Kimin bitirdiğini seç, diğerlerinin elinde kalan taşların toplamını yaz; ceza varsa ekle.",
+  "@howToStepOkey101": {
+    "description": "Rehber kartının ikinci adımı: 101."
+  },
+  "howToStepTavla": "Kimin kazandığını ve nasıl kazandığını seç.",
+  "@howToStepTavla": {
+    "description": "Rehber kartının ikinci adımı: Tavla."
+  },
+  "howToStepPisti": "Pişti, as ve vale sayılarını gir ya da puanları doğrudan yaz.",
+  "@howToStepPisti": {
+    "description": "Rehber kartının ikinci adımı: Pişti."
+  },
+  "howToStepBatak": "İhaleyi alanı, ihaleyi ve her oyuncunun aldığı el sayısını yaz.",
+  "@howToStepBatak": {
+    "description": "Rehber kartının ikinci adımı: Batak."
+  },
+  "howToStepSave": "Eli Kaydet'e dokun; puanlar tabloya yazılır.",
+  "@howToStepSave": {
+    "description": "Rehber kartının son adımı (tüm oyunlar)."
+  },
+  "howToStepSemantics": "{step}. {text}",
+  "@howToStepSemantics": {
+    "description": "Rehber adımının ekran okuyucu etiketi.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String",
+        "example": "El bitince alttaki El Ekle'ye dokun."
+      }
+    }
+  },
+  "seatChangeNote": "{round}. elden itibaren: {from} → {to}",
+  "@seatChangeNote": {
+    "description": "Tabloda oyuncu değişikliği notu.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "to": {
+        "type": "String",
+        "example": "Mehmet"
+      }
+    }
+  },
+  "multiplierBadge": "x{multiplier}",
+  "@multiplierBadge": {
+    "description": "El çarpanı rozeti (101).",
+    "placeholders": {
+      "multiplier": {
+        "type": "int"
+      }
+    }
+  },
+  "roundSemantics": "{number}. el: {scores}",
+  "@roundSemantics": {
+    "description": "Bir elin ekran okuyucu etiketi.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "String",
+        "example": "Ayşe 54, Mehmet −101"
+      }
+    }
+  },
+  "roundMultiplierSemantics": "{number}. el, {multiplier} kat: {scores}",
+  "@roundMultiplierSemantics": {
+    "description": "Çarpanlı elin ekran okuyucu etiketi.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "multiplier": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "String",
+        "example": "Ayşe 54, Mehmet −101"
+      }
+    }
+  },
+  "nameAndPoints": "{name} {points}",
+  "@nameAndPoints": {
+    "description": "Ekran okuyucu için isim ve puan.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "points": {
+        "type": "String",
+        "example": "54"
+      }
+    }
+  },
+  "columnSemantics": "{name}, toplam {total}",
+  "@columnSemantics": {
+    "description": "Sütun başlığının ekran okuyucu etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "total": {
+        "type": "String",
+        "example": "76"
+      }
+    }
+  },
+  "leaderSemantics": "önde",
+  "@leaderSemantics": {
+    "description": "Lider sütunun ekran okuyucu eki."
+  },
+  "dealerSemantics": "{name} sıradaki eli dağıtacak",
+  "@dealerSemantics": {
+    "description": "Dağıtıcı sütunun ekran okuyucu eki.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+  "teamTotalSemantics": "{names}, takım toplamı {total}",
+  "@teamTotalSemantics": {
+    "description": "Takım toplamının ekran okuyucu etiketi.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Ayşe & Zeynep"
+      },
+      "total": {
+        "type": "String",
+        "example": "62"
+      }
+    }
+  },
+  "playerOptionsHint": "oyuncu seçeneklerini aç",
+  "@playerOptionsHint": {
+    "description": "Sütun başlığına dokununca ne olacağı (ekran okuyucu)."
+  },
+  "replacePlayerButton": "Oyuncuyu Değiştir",
+  "@replacePlayerButton": {
+    "description": "Koltuğa yeni oyuncu oturtur."
+  },
+  "replacePlayerHelper": "{round}. elden itibaren geçerli. Puanlar bu sütunda sürer.",
+  "@replacePlayerHelper": {
+    "description": "Oyuncu değiştirme diyaloğundaki açıklama.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "renamePlayerButton": "İsmi Düzenle",
+  "@renamePlayerButton": {
+    "description": "Koltuktaki oyuncunun ismini düzeltir."
+  },
+  "renamePlayerHelper": "Sadece yazımı düzeltir; tabloda not kalmaz.",
+  "@renamePlayerHelper": {
+    "description": "İsim düzenleme diyaloğundaki açıklama."
+  },
+  "makeDealerButton": "Dağıtıcı Yap",
+  "@makeDealerButton": {
+    "description": "Sıradaki eli bu oyuncu dağıtsın."
+  },
+  "newPlayerNameLabel": "Yeni oyuncunun adı",
+  "@newPlayerNameLabel": {
+    "description": "Oyuncu değiştirme diyaloğundaki alanın etiketi."
+  },
+  "playerNameLabel": "Oyuncunun adı",
+  "@playerNameLabel": {
+    "description": "İsim düzenleme diyaloğundaki alanın etiketi."
+  },
+  "deleteRoundTitle": "{number}. el silinsin mi?",
+  "@deleteRoundTitle": {
+    "description": "El silme onayı başlığı.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteRoundMessage": "Bu elin puanları toplamdan düşülür.",
+  "@deleteRoundMessage": {
+    "description": "El silme onayı açıklaması."
+  },
+  "deleteRoundButton": "Eli Sil",
+  "@deleteRoundButton": {
+    "description": "El silme onayındaki buton ve ekran okuyucu eylemi."
+  },
+  "roundDeletedMessage": "{number}. el silindi",
+  "@roundDeletedMessage": {
+    "description": "El silinince çıkan bildirim.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "restartTitle": "Bu oyundaki {count} el silinsin mi?",
+  "@restartTitle": {
+    "description": "Yeniden başlatma onayı başlığı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restartMessage": "Oyuncular kalır, puanlar sıfırlanır. Bu işlem geri alınamaz.",
+  "@restartMessage": {
+    "description": "Yeniden başlatma onayı açıklaması."
+  },
+  "restartButton": "Elleri Sil",
+  "@restartButton": {
+    "description": "Yeniden başlatma onayındaki buton."
+  },
+  "finishTitle": "Oyun bitirilsin mi?",
+  "@finishTitle": {
+    "description": "Oyunu elle bitirme onayı başlığı."
+  },
+  "finishMessage": "Şu anki sıralamayla sonuç ekranı açılır. Bu oyuna artık el eklenemez.",
+  "@finishMessage": {
+    "description": "Oyunu elle bitirme onayı açıklaması."
+  },
+  "gameNotFoundMessage": "Bu oyun bulunamadı, silinmiş olabilir. Ana sayfadan başka bir oyun seçebilirsin.",
+  "@gameNotFoundMessage": {
+    "description": "Açılan oyun yoksa gösterilir."
+  },
+  "gameUnreadableMessage": "Bu oyun açılamadı, kaydı bozulmuş. Ana sayfada kaydırarak silebilirsin.",
+  "@gameUnreadableMessage": {
+    "description": "Oyun kaydı okunamazsa gösterilir."
+  },
+  "ruleNone": "Yok",
+  "@ruleNone": {
+    "description": "Kurallarda boş değer (ör. hedef yok)."
+  },
+  "ruleOn": "Açık",
+  "@ruleOn": {
+    "description": "Kurallarda açık ayar."
+  },
+  "ruleOff": "Kapalı",
+  "@ruleOff": {
+    "description": "Kurallarda kapalı ayar."
+  },
+  "roundEntryTitle": "{number}. el",
+  "@roundEntryTitle": {
+    "description": "El girişi sayfasının başlığı.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "closeTooltip": "Kapat",
+  "@closeTooltip": {
+    "description": "Sayfayı kaydetmeden kapatan ikon butonunun etiketi."
+  },
+  "keypadLabel": "Sayı tuşları",
+  "@keypadLabel": {
+    "description": "Numerik tuş takımının ekran okuyucu etiketi."
+  },
+  "keypadBackspace": "Son rakamı sil",
+  "@keypadBackspace": {
+    "description": "Silme tuşunun etiketi; uzun basınca alan temizlenir."
+  },
+  "keypadMinus": "Eksi",
+  "@keypadMinus": {
+    "description": "Eksi işareti tuşunun ekran okuyucu etiketi."
+  },
+  "keypadPrevious": "Önceki oyuncuya geç",
+  "@keypadPrevious": {
+    "description": "Yukarı ok tuşunun etiketi."
+  },
+  "keypadNext": "Sonraki oyuncuya geç",
+  "@keypadNext": {
+    "description": "Aşağı ok tuşunun etiketi."
+  },
+  "keypadNextNamed": "Sıradaki: {name}",
+  "@keypadNextNamed": {
+    "description": "Aşağı ok tuşunda sıradaki oyuncunun adı.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Can"
+      }
+    }
+  },
+  "fieldEmptyHint": "yaz",
+  "@fieldEmptyHint": {
+    "description": "Boş sayı alanında soluk görünen ipucu; boş alan 0 sayılır."
+  },
+  "fieldEmptySemantics": "boş",
+  "@fieldEmptySemantics": {
+    "description": "Boş sayı alanının ekran okuyucu değeri (örn. 'Ayşe, bu el boş')."
+  },
+  "pointsFieldSemantics": "{name}, bu el {points}, yeni toplam {total}",
+  "@pointsFieldSemantics": {
+    "description": "El girişindeki oyuncu satırının ekran okuyucu etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "points": {
+        "type": "String",
+        "example": "12"
+      },
+      "total": {
+        "type": "String",
+        "example": "54"
+      }
+    }
+  },
+  "newTotalPreview": "Yeni toplam {total}",
+  "@newTotalPreview": {
+    "description": "El girişinde kaydetmeden önce görünen toplam.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "54"
+      }
+    }
+  },
+  "roundSaveError": "El kaydedilemedi. Puanları kontrol edip kaydetmeyi yeniden dene.",
+  "@roundSaveError": {
+    "description": "El kaydı başarısız olursa; çözüm söyler."
+  },
+  "saveRoundButton": "Eli Kaydet",
+  "@saveRoundButton": {
+    "description": "El girişinde yeni eli kaydeden ana buton."
+  },
+  "saveRoundChangesButton": "Değişikliği Kaydet",
+  "@saveRoundChangesButton": {
+    "description": "Düzenlenen elde değişikliği kaydeden ana buton."
+  },
+  "editRoundHint": "eli düzenle",
+  "@editRoundHint": {
+    "description": "Ele dokununca ne olacağı (ekran okuyucu)."
+  },
+  "editRoundTip": "Eli düzeltmek için satıra, oyuncuyu değiştirmek için ismine dokun",
+  "@editRoundTip": {
+    "description": "İlk el kaydedilince bir kez görünen ipucu (snackbar)."
+  },
+  "errorTricksTotal": "Toplam el sayısı {expected} olmalı, şu an {actual}.",
+  "@errorTricksTotal": {
+    "description": "Batak: el sayıları toplamı tutmuyor.",
+    "placeholders": {
+      "expected": {
+        "type": "int"
+      },
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "errorBidderRequired": "İhaleyi alanı seç.",
+  "@errorBidderRequired": {
+    "description": "Batak: ihaleyi alan seçilmedi."
+  },
+  "errorClubTwoRequired": "Sinek 2'yi alanı seç.",
+  "@errorClubTwoRequired": {
+    "description": "Pişti: Sinek 2 sahibi seçilmedi."
+  },
+  "errorDiamondTenRequired": "Karo 10'u alanı seç.",
+  "@errorDiamondTenRequired": {
+    "description": "Pişti: Karo 10 sahibi seçilmedi."
+  },
+  "errorAcesOverLimit": "Destede 4 as var, şu an toplam {actual}. Birinin sayısını azalt.",
+  "@errorAcesOverLimit": {
+    "description": "Pişti: as toplamı 4'ü geçiyor.",
+    "placeholders": {
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "errorJacksOverLimit": "Destede 4 vale var, şu an toplam {actual}. Birinin sayısını azalt.",
+  "@errorJacksOverLimit": {
+    "description": "Pişti: vale toplamı 4'ü geçiyor.",
+    "placeholders": {
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "errorFinisherRequired": "Bitiş biçimi için önce bitireni seç.",
+  "@errorFinisherRequired": {
+    "description": "Bitiren seçilmeden bitiş biçimi seçildi."
+  },
+  "errorPointsTooLarge": "Bir puan en fazla {max} olabilir; büyük sayıyı küçült.",
+  "@errorPointsTooLarge": {
+    "description": "Puan sınırı aşıldı.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "errorWinnerRequired": "Eli kazananı seç.",
+  "@errorWinnerRequired": {
+    "description": "Tavla: kazanan seçilmedi."
+  },
+  "errorFinisherOrNobody": "Eli bitireni seç; kimse bitiremediyse \"Kimse bitiremedi\"yi seç.",
+  "@errorFinisherOrNobody": {
+    "description": "Okey/101: bitiren seçilmedi."
+  },
+  "errorMajorityRequired": "Kart çoğunluğunu alanı seç; kartlar eşitse \"Eşit\"i seç.",
+  "@errorMajorityRequired": {
+    "description": "Pişti: kart çoğunluğu seçilmedi."
+  },
+  "errorPenaltyPlayer": "Cezanın kime yazılacağını seç.",
+  "@errorPenaltyPlayer": {
+    "description": "Ceza diyaloğu: oyuncu seçilmedi."
+  },
+  "errorPenaltyKind": "Ceza türünü seç.",
+  "@errorPenaltyKind": {
+    "description": "Ceza diyaloğu: tür seçilmedi."
+  },
+  "errorPenaltyAmount": "Ceza tutarı 1 ile {max} arasında olmalı.",
+  "@errorPenaltyAmount": {
+    "description": "Ceza diyaloğu: tutar geçersiz.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "previewTitle": "Bu elin puanları",
+  "@previewTitle": {
+    "description": "El girişinde puan önizlemesinin başlığı."
+  },
+  "previewIncomplete": "Bu elin puanları, seçimler tamamlanınca görünür",
+  "@previewIncomplete": {
+    "description": "Önizleme eksikken ekran okuyucu etiketi."
+  },
+  "whoWonLabel": "Kim kazandı?",
+  "@whoWonLabel": {
+    "description": "Tavla: kazanan seçiminin etiketi."
+  },
+  "howWonLabel": "Nasıl kazandı?",
+  "@howWonLabel": {
+    "description": "Tavla: Normal/Mars seçiminin etiketi."
+  },
+  "tavlaNormal": "Normal",
+  "@tavlaNormal": {
+    "description": "Tavla: normal galibiyet."
+  },
+  "tavlaMars": "Mars",
+  "@tavlaMars": {
+    "description": "Tavla: mars galibiyet."
+  },
+  "tavlaCubeLabel": "Katlama küpü kaç oldu?",
+  "@tavlaCubeLabel": {
+    "description": "Tavla: katlama küpü değeri seçiminin etiketi."
+  },
+  "tavlaCubeNotDoubled": "Katlanmadı",
+  "@tavlaCubeNotDoubled": {
+    "description": "Tavla: küp hiç çevrilmedi (x1)."
+  },
+  "tavlaDefaultChoiceHint": "değiştirmezsen {choice} sayılır",
+  "@tavlaDefaultChoiceHint": {
+    "description": "Tavla: önceden seçili gelen seçeneğin bölüm başlığındaki notu.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Normal"
+      }
+    }
+  },
+  "whoFinishedLabel": "Kim bitirdi?",
+  "@whoFinishedLabel": {
+    "description": "Okey/101: bitiren seçiminin etiketi."
+  },
+  "nobodyFinished": "Kimse bitiremedi",
+  "@nobodyFinished": {
+    "description": "Okey/101: kimse bitiremedi seçeneği."
+  },
+  "howFinishedLabel": "Nasıl bitti?",
+  "@howFinishedLabel": {
+    "description": "Bitiş türü seçiminin etiketi."
+  },
+  "okeyHowFinishedLabel": "Nasıl bitirdi?",
+  "@okeyHowFinishedLabel": {
+    "description": "Okey: bitiş türü seçiminin etiketi."
+  },
+  "okeyFinishHint": "diğerlerinden düşer",
+  "@okeyFinishHint": {
+    "description": "Okey: bitiş puanı bitirenden değil diğer oyunculardan düşer."
+  },
+  "okeyFinishHintPairs": "rakip takımdan düşer",
+  "@okeyFinishHintPairs": {
+    "description": "Eşli Okey: bitiş puanı bitirenin takımından değil rakip takımdan düşer."
+  },
+  "okeyFinishNormal": "Normal",
+  "@okeyFinishNormal": {
+    "description": "Okey: normal bitiş."
+  },
+  "indicatorShownLabel": "Elin başında gösterge gösteren",
+  "@indicatorShownLabel": {
+    "description": "Okey: elin başında göstergeyi gösterenler."
+  },
+  "indicatorShownHint": "birden çok kişi seçilebilir, her biri için diğerlerinden {points}",
+  "@indicatorShownHint": {
+    "description": "Okey: birden çok gösteren seçilebilir; her gösteren için diğerlerinden puan düşer.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "−1"
+      }
+    }
+  },
+  "indicatorShownHintPairs": "birden çok kişi seçilebilir, her biri için rakip takımdan {points}",
+  "@indicatorShownHintPairs": {
+    "description": "Eşli Okey: birden çok gösteren seçilebilir; her gösteren için rakip takımdan puan düşer.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "−1"
+      }
+    }
+  },
+  "okey101HowFinishedLabel": "Nasıl bitirdi?",
+  "@okey101HowFinishedLabel": {
+    "description": "101: bitiş çarpanları bölümünün başlığı."
+  },
+  "multipliersHint": "birden çok seçilebilir",
+  "@multipliersHint": {
+    "description": "101: bitiş çarpanları açıklaması (hiçbiri seçili değilken)."
+  },
+  "okey101MultiplierTotal": "birden çok seçilebilir · toplam ×{multiplier}",
+  "@okey101MultiplierTotal": {
+    "description": "101: seçilen bitiş çarpanlarının birbiriyle çarpılmış toplamı.",
+    "placeholders": {
+      "multiplier": {
+        "type": "int"
+      }
+    }
+  },
+  "okey101WithOkey": "Okeyle",
+  "@okey101WithOkey": {
+    "description": "101: okeyle bitiş seçeneği."
+  },
+  "okey101FromHand": "Elden",
+  "@okey101FromHand": {
+    "description": "101: elden bitiş seçeneği."
+  },
+  "okey101FromPairs": "Çiftten",
+  "@okey101FromPairs": {
+    "description": "101: çiftten bitiş seçeneği."
+  },
+  "okey101MultiplierValue": "×{multiplier}",
+  "@okey101MultiplierValue": {
+    "description": "101: bitiş seçeneğinin yanında küçük yazılan çarpan.",
+    "placeholders": {
+      "multiplier": {
+        "type": "int"
+      }
+    }
+  },
+  "remainingTilesLabel": "Elinde kalan taşların toplamı",
+  "@remainingTilesLabel": {
+    "description": "101: oyuncu satırlarının başlığı."
+  },
+  "okey101PointsAfterFinisher": "puan, bitiren seçilince görünür",
+  "@okey101PointsAfterFinisher": {
+    "description": "101: bitiren seçilmeden satırlarda el puanı hesaplanamaz."
+  },
+  "playerFinished": "Bitirdi",
+  "@playerFinished": {
+    "description": "101: eli bitiren oyuncunun satırı."
+  },
+  "partnerFinished": "Eşi bitirdi, 0 yazar",
+  "@partnerFinished": {
+    "description": "101 eşli: bitirenin eşi."
+  },
+  "openedPairsChip": "Çiftten açtı",
+  "@openedPairsChip": {
+    "description": "101: çiftten açan oyuncu seçimi."
+  },
+  "openedPairsTooltip": "{name} çiftten açtı",
+  "@openedPairsTooltip": {
+    "description": "101: Çiftten açtı seçiminin açıklaması.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+  "notOpenedChip": "Açamadı",
+  "@notOpenedChip": {
+    "description": "101: hiç açamayan oyuncu seçimi."
+  },
+  "notOpenedTooltip": "{name} açamadı",
+  "@notOpenedTooltip": {
+    "description": "101: Açamadı seçiminin açıklaması.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+  "remainingFieldSemantics": "{name} kalan taş toplamı, {value}",
+  "@remainingFieldSemantics": {
+    "description": "101: kalan taş alanının ekran okuyucu etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "value": {
+        "type": "String",
+        "example": "38"
+      }
+    }
+  },
+  "roundPointsSemantics": "bu el {points}",
+  "@roundPointsSemantics": {
+    "description": "Oyuncunun bu eldeki puanı (ekran okuyucu).",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "38"
+      }
+    }
+  },
+  "penaltiesLabel": "Cezalar",
+  "@penaltiesLabel": {
+    "description": "101: ceza bölümü."
+  },
+  "penaltiesHint": "elden ayrı, çarpansız",
+  "@penaltiesHint": {
+    "description": "101: cezaların nasıl işlediği."
+  },
+  "penaltyChip": "{name} · {kind} +{amount}",
+  "@penaltyChip": {
+    "description": "101: eklenen ceza.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Zeynep"
+      },
+      "kind": {
+        "type": "String",
+        "example": "İşler taş atma"
+      },
+      "amount": {
+        "type": "String",
+        "example": "101"
+      }
+    }
+  },
+  "removePenalty": "Cezayı kaldır",
+  "@removePenalty": {
+    "description": "101: ceza silme düğmesinin etiketi."
+  },
+  "addPenaltyButton": "Ceza Ekle",
+  "@addPenaltyButton": {
+    "description": "101: ceza ekleme düğmesi ve diyalog başlığı."
+  },
+  "penaltyTileToMeld": "İşler taş atma",
+  "@penaltyTileToMeld": {
+    "description": "101 ceza türü."
+  },
+  "penaltyDiscardOkey": "Okey atma",
+  "@penaltyDiscardOkey": {
+    "description": "101 ceza türü."
+  },
+  "penaltyWrongOpen": "Yanlış açma",
+  "@penaltyWrongOpen": {
+    "description": "101 ceza türü."
+  },
+  "penaltyCustom": "Diğer",
+  "@penaltyCustom": {
+    "description": "101 ceza türü; tutar girilir."
+  },
+  "penaltyWhoLabel": "Kime?",
+  "@penaltyWhoLabel": {
+    "description": "Ceza diyaloğunda oyuncu seçimi."
+  },
+  "penaltyKindLabel": "Ceza",
+  "@penaltyKindLabel": {
+    "description": "Ceza diyaloğunda tür seçimi."
+  },
+  "penaltyAmountLabel": "Ceza tutarı",
+  "@penaltyAmountLabel": {
+    "description": "Ceza diyaloğunda tutar alanı."
+  },
+  "pistiCountMode": "Kartları say",
+  "@pistiCountMode": {
+    "description": "Pişti: sayaçla giriş."
+  },
+  "pistiDirectMode": "Puanı yaz",
+  "@pistiDirectMode": {
+    "description": "Pişti: doğrudan puan girişi."
+  },
+  "pistiCountModeHint": "Pişti ve kartları say, puanı uygulama hesaplar.",
+  "@pistiCountModeHint": {
+    "description": "Pişti: Kartları say modunun altındaki açıklama."
+  },
+  "pistiDirectModeHint": "Masada hesaplanan puanı doğrudan yaz.",
+  "@pistiDirectModeHint": {
+    "description": "Pişti: Puanı yaz modunun altındaki açıklama."
+  },
+  "pistiAces": "As",
+  "@pistiAces": {
+    "description": "Pişti: as sayacı."
+  },
+  "pistiJacks": "Vale",
+  "@pistiJacks": {
+    "description": "Pişti: vale sayacı."
+  },
+  "perItem": "her biri +{points}",
+  "@perItem": {
+    "description": "Pişti: sayacın tanesinin puanı.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiPoints": "+{points}",
+  "@pistiPoints": {
+    "description": "Pişti: tek sahipli kartın ya da kart çoğunluğunun puanı.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiPistiQuestion": "Kaç pişti yaptı?",
+  "@pistiPistiQuestion": {
+    "description": "Pişti: pişti sayacının başlığı."
+  },
+  "pistiJackPistiQuestion": "Kaç vale piştisi yaptı?",
+  "@pistiJackPistiQuestion": {
+    "description": "Pişti: vale piştisi sayacının başlığı."
+  },
+  "pistiAcesQuestion": "Kaç as aldı?",
+  "@pistiAcesQuestion": {
+    "description": "Pişti: as sayacının başlığı."
+  },
+  "pistiJacksQuestion": "Kaç vale aldı?",
+  "@pistiJacksQuestion": {
+    "description": "Pişti: vale sayacının başlığı."
+  },
+  "pistiAcesHint": "her biri +{points} · kalan: {left} as",
+  "@pistiAcesHint": {
+    "description": "Pişti: as başlığının yanındaki puan ve destede henüz yazılmayan as sayısı.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiJacksHint": "her biri +{points} · kalan: {left} vale",
+  "@pistiJacksHint": {
+    "description": "Pişti: vale başlığının yanındaki puan ve destede henüz yazılmayan vale sayısı.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "pistiMajorityQuestion": "En çok kart kimde?",
+  "@pistiMajorityQuestion": {
+    "description": "Pişti: kart çoğunluğu seçiminin başlığı."
+  },
+  "pistiClubTwoQuestion": "Sinek 2'yi kim aldı?",
+  "@pistiClubTwoQuestion": {
+    "description": "Pişti: sinek 2 seçiminin başlığı."
+  },
+  "pistiDiamondTenQuestion": "Karo 10'u kim aldı?",
+  "@pistiDiamondTenQuestion": {
+    "description": "Pişti: karo 10 seçiminin başlığı."
+  },
+  "directPointsSemantics": "{name} puanı, {value}",
+  "@directPointsSemantics": {
+    "description": "Pişti doğrudan puan alanı (ekran okuyucu).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "value": {
+        "type": "String",
+        "example": "21"
+      }
+    }
+  },
+  "counterDecrease": "{name}: {counter} azalt",
+  "@counterDecrease": {
+    "description": "Sayaç azaltma etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "counter": {
+        "type": "String",
+        "example": "Pişti"
+      }
+    }
+  },
+  "counterIncrease": "{name}: {counter} artır",
+  "@counterIncrease": {
+    "description": "Sayaç artırma etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "counter": {
+        "type": "String",
+        "example": "Pişti"
+      }
+    }
+  },
+  "majorityTie": "Eşit",
+  "@majorityTie": {
+    "description": "Pişti: kart sayıları eşit."
+  },
+  "bidderLabel": "İhaleyi kim aldı?",
+  "@bidderLabel": {
+    "description": "Batak: ihaleyi alan seçimi (bölüm başlığı, soru)."
+  },
+  "bidLabel": "İhale kaç?",
+  "@bidLabel": {
+    "description": "Batak: ihale miktarı (bölüm başlığı, soru)."
+  },
+  "bidRange": "{min}–{max}",
+  "@bidRange": {
+    "description": "Batak: ihale aralığı.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "decreaseBid": "İhaleyi azalt",
+  "@decreaseBid": {
+    "description": "Batak: ihale azaltma etiketi."
+  },
+  "increaseBid": "İhaleyi artır",
+  "@increaseBid": {
+    "description": "Batak: ihale artırma etiketi."
+  },
+  "trumpLabel": "Koz hangisi?",
+  "@trumpLabel": {
+    "description": "Batak: koz seçimi (bölüm başlığı, soru; puanı etkilemez)."
+  },
+  "entrySectionStep": "{step} · ",
+  "@entrySectionStep": {
+    "description": "El girişinde bölüm başlığının önündeki adım numarası ('1 · Kim bitirdi?').",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "entrySectionStepSemantics": "{step}. adım: {label}",
+  "@entrySectionStepSemantics": {
+    "description": "Adım numaralı bölüm başlığının ekran okuyucu etiketi.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String",
+        "example": "Kim bitirdi?"
+      }
+    }
+  },
+  "entrySectionOptional": "(varsa)",
+  "@entrySectionOptional": {
+    "description": "Doldurulması gerekmeyen bölümün başlığındaki işaret."
+  },
+  "entrySectionOptionalSemantics": "varsa",
+  "@entrySectionOptionalSemantics": {
+    "description": "'(varsa)' işaretinin ekran okuyucu karşılığı."
+  },
+  "suitClubs": "Sinek",
+  "@suitClubs": {
+    "description": "Kart rengi."
+  },
+  "suitDiamonds": "Karo",
+  "@suitDiamonds": {
+    "description": "Kart rengi."
+  },
+  "suitHearts": "Kupa",
+  "@suitHearts": {
+    "description": "Kart rengi."
+  },
+  "suitSpades": "Maça",
+  "@suitSpades": {
+    "description": "Kart rengi."
+  },
+  "tricksLabel": "Kaç el aldı?",
+  "@tricksLabel": {
+    "description": "Batak: el sayıları bölümü (bölüm başlığı, soru)."
+  },
+  "tricksTotalHint": "toplam {total}",
+  "@tricksTotalHint": {
+    "description": "Batak: bir dağıtımdaki el sayısı.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bidMade": "İhale {bid} · tuttu",
+  "@bidMade": {
+    "description": "Batak: ihaleyi alan tutturdu.",
+    "placeholders": {
+      "bid": {
+        "type": "int"
+      }
+    }
+  },
+  "bidFailed": "İhale {bid} · battı",
+  "@bidFailed": {
+    "description": "Batak: ihaleyi alan batırdı.",
+    "placeholders": {
+      "bid": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksPickerTitle": "{name} kaç el aldı?",
+  "@tricksPickerTitle": {
+    "description": "Batak: sayı çiplerinin üstünde, seçilen sayının kime yazılacağı.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+  "tricksChoice": "{count} el",
+  "@tricksChoice": {
+    "description": "Batak: el sayısı çipinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksRowSemantics": "{name}, aldığı el: {value}",
+  "@tricksRowSemantics": {
+    "description": "Batak: oyuncu satırının ekran okuyucu etiketi; value sayı ya da 'boş'.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      },
+      "value": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "tricksRemaining": "Dağıtılacak: {count} el kaldı",
+  "@tricksRemaining": {
+    "description": "Batak: canlı sayaç; dağıtımdaki elden henüz yazılmayan.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksAllDealt": "Dağıtılacak el kalmadı",
+  "@tricksAllDealt": {
+    "description": "Batak: canlı sayaç; yazılan eller toplamı tam tutuyor."
+  },
+  "tricksOver": "{count} el fazla, toplam {total} olmalı",
+  "@tricksOver": {
+    "description": "Batak: canlı sayaç; yazılan eller toplamı dağıtımı aşıyor.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tricksAutoFilled": "kalan eller yazıldı",
+  "@tricksAutoFilled": {
+    "description": "Batak: son oyuncuya kalan el sayısı kendiliğinden yazıldı; değiştirilebilir."
+  },
+  "okeyFinishOkey": "Okey atarak",
+  "@okeyFinishOkey": {
+    "description": "Okey: el girişindeki bitiş türü."
+  },
+  "okeyFinishPairs": "Çift dizerek",
+  "@okeyFinishPairs": {
+    "description": "Okey: el girişindeki bitiş türü."
+  },
+  "okeyFinishOkeyPairs": "Çift dizip okey atarak",
+  "@okeyFinishOkeyPairs": {
+    "description": "Okey: el girişindeki bitiş türü."
+  },
+  "gameOverWinner": "Kazanan",
+  "@gameOverWinner": {
+    "description": "Oyun sonunda kazanan isminin üstündeki etiket."
+  },
+  "gameOverWinners": "Kazananlar",
+  "@gameOverWinners": {
+    "description": "Berabere biten oyunda kazananların üstündeki etiket."
+  },
+  "pointsCount": "{points} puan",
+  "@pointsCount": {
+    "description": "Puan miktarı.",
+    "placeholders": {
+      "points": {
+        "type": "String",
+        "example": "148"
+      }
+    }
+  },
+  "finalRankingTitle": "Final sıralaması",
+  "@finalRankingTitle": {
+    "description": "Oyun sonundaki sıralama başlığı."
+  },
+  "replacedNote": "{round}. elden itibaren {name} yerine",
+  "@replacedNote": {
+    "description": "Oyun sonunda oyuncu değişikliği notu.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String",
+        "example": "Can"
+      }
+    }
+  },
+  "rematchButton": "Rövanş Yap",
+  "@rematchButton": {
+    "description": "Aynı oyuncu ve ayarlarla yeni oyun açar."
+  },
+  "gameNotOverMessage": "Bu oyun henüz bitmedi. Tabloya dönüp ellere devam edebilirsin.",
+  "@gameNotOverMessage": {
+    "description": "Bitmemiş oyunun sonuç ekranı açılırsa."
+  },
+  "backToTableButton": "Tabloya Dön",
+  "@backToTableButton": {
+    "description": "Skor tablosuna götüren buton."
+  },
+  "rankSemantics": "{rank}. {name}, {points} puan",
+  "@rankSemantics": {
+    "description": "Final sıralaması satırının ekran okuyucu etiketi.",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String",
+        "example": "Zeynep"
+      },
+      "points": {
+        "type": "String",
+        "example": "148"
+      }
+    }
+  },
+  "settingsThemeTitle": "Tema",
+  "@settingsThemeTitle": {
+    "description": "Ayarlar: tema bölümü."
+  },
+  "themeSystem": "Sistem",
+  "@themeSystem": {
+    "description": "Tema seçeneği."
+  },
+  "themeLight": "Açık",
+  "@themeLight": {
+    "description": "Tema seçeneği."
+  },
+  "themeDark": "Koyu",
+  "@themeDark": {
+    "description": "Tema seçeneği."
+  },
+  "settingsGameTitle": "Oyun",
+  "@settingsGameTitle": {
+    "description": "Ayarlar: oyun bölümü."
+  },
+  "keepScreenOnTitle": "Ekranı açık tut",
+  "@keepScreenOnTitle": {
+    "description": "Ayar adı."
+  },
+  "keepScreenOnHint": "Oyun tablosundayken ekran kapanmaz.",
+  "@keepScreenOnHint": {
+    "description": "Ayar açıklaması."
+  },
+  "hapticsTitle": "Titreşim",
+  "@hapticsTitle": {
+    "description": "Ayar adı."
+  },
+  "hapticsHint": "Dokunuşlarda hafif titreşim verir.",
+  "@hapticsHint": {
+    "description": "Ayar açıklaması."
+  },
+  "dealerDefaultTitle": "Dağıtıcı göstergesi",
+  "@dealerDefaultTitle": {
+    "description": "Ayar adı."
+  },
+  "dealerDefaultHint": "Yeni oyunlarda açık başlar; oyun menüsünden oyun bazında değişir.",
+  "@dealerDefaultHint": {
+    "description": "Ayar açıklaması."
+  },
+  "groupsEmptyMessage": "Henüz kayıtlı grup yok. Oyun kurarken \"Grup Olarak Kaydet\" ile ekleyebilirsin.",
+  "@groupsEmptyMessage": {
+    "description": "Grup yokken ayarlarda görünür."
+  },
+  "aboutTitle": "Hakkında",
+  "@aboutTitle": {
+    "description": "Ayarlar: hakkında satırı."
+  },
+  "aboutMessage": "Masa ve kart oyunları için puan defteri. İnternet, hesap ve reklam yok; tüm veriler bu cihazda kalır.",
+  "@aboutMessage": {
+    "description": "Hakkında diyaloğu."
+  },
+  "deleteGroupTooltip": "{name} grubunu sil",
+  "@deleteGroupTooltip": {
+    "description": "Grup silme ikon butonunun etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ailem"
+      }
+    }
+  },
+  "deleteGroupTitle": "{name} grubu silinsin mi?",
+  "@deleteGroupTitle": {
+    "description": "Grup silme onayı başlığı.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ailem"
+      }
+    }
+  },
+  "deleteGroupMessage": "Gruptaki {count} oyuncu adı silinir. Oynanmış oyunlar etkilenmez.",
+  "@deleteGroupMessage": {
+    "description": "Grup silme onayı açıklaması.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteGroupButton": "Grubu Sil",
+  "@deleteGroupButton": {
+    "description": "Grup silme onayı butonu."
+  },
+  "groupDeletedMessage": "{name} grubu silindi",
+  "@groupDeletedMessage": {
+    "description": "Grup silinince bildirim.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ailem"
+      }
+    }
+  },
+  "editGroupTitle": "Grubu Düzenle",
+  "@editGroupTitle": {
+    "description": "Grup düzenleme ekranı başlığı."
+  },
+  "addPlayerButton": "Oyuncu Ekle",
+  "@addPlayerButton": {
+    "description": "Grupta oyuncu ekler."
+  },
+  "removePlayerTooltip": "{name} adını gruptan çıkar",
+  "@removePlayerTooltip": {
+    "description": "Oyuncu çıkarma ikon butonunun etiketi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+  "groupMemberCountError": "Grupta {min} ile {max} oyuncu olmalı.",
+  "@groupMemberCountError": {
+    "description": "Grup oyuncu sayısı geçersizse.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shareTableButton": "Tabloyu Paylaş",
+  "@shareTableButton": {
+    "description": "Skor tablosunu görsel olarak paylaşır."
+  },
+  "shareTableError": "Tablo görseli hazırlanamadı. Biraz sonra yeniden Tabloyu Paylaş'a dokun.",
+  "@shareTableError": {
+    "description": "Paylaşım başarısız olursa; çözüm söyler."
+  },
+  "discardEntryTitle": "Kaydetmeden kapatılsın mı?",
+  "@discardEntryTitle": {
+    "description": "El girişi, bir şey yazılmışken kapatılınca sorulan onay başlığı."
+  },
+  "discardEntryMessage": "Bu ele girdiğin puanlar silinir.",
+  "@discardEntryMessage": {
+    "description": "Yeni elde kapatma onayının açıklaması."
+  },
+  "discardEditMessage": "Yaptığın değişiklik silinir; el eskisi gibi kalır.",
+  "@discardEditMessage": {
+    "description": "El düzenlenirken kapatma onayının açıklaması."
+  },
+  "discardEntryButton": "Kaydetmeden Kapat",
+  "@discardEntryButton": {
+    "description": "Kapatma onayındaki buton."
+  },
+  "undoRoundAdded": "{number}. el kaldırıldı",
+  "@undoRoundAdded": {
+    "description": "Geri Al, yeni eklenen eli kaldırınca çıkan bildirim.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "undoRoundEdited": "{number}. eldeki değişiklik geri alındı",
+  "@undoRoundEdited": {
+    "description": "Geri Al, bir eldeki düzeltmeyi geri alınca çıkan bildirim.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "undoRoundDeleted": "Silinen el geri getirildi",
+  "@undoRoundDeleted": {
+    "description": "Geri Al, silinen eli geri getirince çıkan bildirim."
+  },
+  "undoSeatingChanged": "Oyuncu değişikliği geri alındı",
+  "@undoSeatingChanged": {
+    "description": "Geri Al, oyuncu değiştirme ya da isim düzeltmeyi geri alınca."
+  },
+  "undoDealerChanged": "Dağıtıcı değişikliği geri alındı",
+  "@undoDealerChanged": {
+    "description": "Geri Al, dağıtıcı değişikliğini geri alınca."
+  },
+  "undoGeneric": "Son işlem geri alındı",
+  "@undoGeneric": {
+    "description": "Geri Al için genel bildirim."
+  },
+  "howToStepPlayer": "Oyuncu değişirse ya da ismi yanlışsa tablodaki ismine dokun.",
+  "@howToStepPlayer": {
+    "description": "Boş tablodaki 'Nasıl yazılır?' kartında, kaydetme adımından sonra."
+  },
+  "nameErrorDuplicate": "Bu isim başka bir oyuncuda da var. Ayırt etmek için farklı yaz (ör. soyadının baş harfi).",
+  "@nameErrorDuplicate": {
+    "description": "Aynı oyunda ya da grupta tekrar eden isim hatası."
+  },
+  "errorFreeEmpty": "En az bir oyuncuya puan yaz. Kimse puan almadıysa birine 0 yaz.",
+  "@errorFreeEmpty": {
+    "description": "Serbest oyunda tüm alanlar boşken Eli Kaydet'e basılınca."
   }
 }

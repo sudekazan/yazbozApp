@@ -53,14 +53,23 @@ class GameStatus {
   const GameStatus({
     required this.isFinished,
     required this.standings,
+    required this.unitTotals,
+    required this.higherIsBetter,
     this.target,
     this.roundsLeft,
   });
 
   final bool isFinished;
 
+  /// Her sütunun toplamı (başlangıç puanı dahil), sütun sırasıyla.
+  final List<int> unitTotals;
+
   /// Sıraya göre dizili.
   final List<Standing> standings;
+
+  /// En çok puan mı kazanır (`true`), en az puan mı (`false`). Sıralamada
+  /// kullanılan yönle aynıdır; tablo "En çok puan kazanır" diye gösterir.
+  final bool higherIsBetter;
 
   /// Hedef puanla oynanıyorsa hedef; yoksa `null`.
   final int? target;

@@ -274,4 +274,8 @@ void main() {
       );
     });
   });
+
+  test('kazanma yönü: en çok puan kazanır', () {
+    expect(engine.evaluate(gameOf(const [])).higherIsBetter, isTrue);
+  });
 }

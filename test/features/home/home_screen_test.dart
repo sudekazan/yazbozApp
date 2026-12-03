@@ -72,7 +72,7 @@ void main() {
     await pumpApp(tester, db: db);
     await tester.tap(find.text('Serbest'));
     await tester.pumpAndSettle();
-    expect(find.text('Skor Tablosu'), findsOneWidget);
+    expect(find.text('El Ekle'), findsOneWidget);
   });
 
   testApp('kaydırarak silinen oyun "Geri Al" ile döner', (tester, db) async {
@@ -122,5 +122,17 @@ void main() {
   testApp('ayarlar ikonunun ekran okuyucu etiketi vardır', (tester, db) async {
     await pumpApp(tester, db: db);
     expect(find.byTooltip('Ayarlar'), findsOneWidget);
+  });
+
+  testApp('sonucu çıkmış ama ana sayfadan bitirilmemiş oyun Biten Oyunlar\'da '
+      'kazananla görünür', (tester, db) async {
+    final repo = GameRepository(db);
+    final id = await freeGame(db, ['Elif', 'Kaan']);
+    await repo.addRound(id, const FreeRoundInput([60, 10]));
+    await pumpApp(tester, db: db);
+
+    expect(find.text('Devam Eden Oyunlar'), findsNothing);
+    expect(find.text('Biten Oyunlar'), findsOneWidget);
+    expect(find.text('Kazanan: Elif'), findsOneWidget);
   });
 }

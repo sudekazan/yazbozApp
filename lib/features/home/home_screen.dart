@@ -62,8 +62,8 @@ class HomeScreen extends ConsumerWidget {
   List<Widget> _sections(BuildContext context, List<GameSummary> games) {
     final l10n = AppLocalizations.of(context);
     if (games.isEmpty) return [_Message(l10n.homeEmptyMessage)];
-    final ongoing = games.where((g) => !g.isFinished).toList();
-    final finished = games.where((g) => g.isFinished).toList();
+    final ongoing = games.where((g) => !g.isOver).toList();
+    final finished = games.where((g) => g.isOver).toList();
     return [
       if (ongoing.isNotEmpty) _GameSection(l10n.homeOngoingTitle, ongoing),
       if (finished.isNotEmpty) _GameSection(l10n.homeFinishedTitle, finished),
@@ -255,7 +255,7 @@ class _GameTile extends ConsumerWidget {
 
   String _subtitle(AppLocalizations l10n) {
     if (!game.isReadable) return l10n.homeUnreadableSubtitle;
-    if (game.isFinished && game.winnerNames.isNotEmpty) {
+    if (game.isOver && game.winnerNames.isNotEmpty) {
       return l10n.homeWinner(game.winnerNames.join(', '));
     }
     final players = playersLine(l10n, game.playerNames, game.playMode);

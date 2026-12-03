@@ -246,6 +246,8 @@ class BatakGameRules extends GameRules {
       BatakLength.rounds => GameStatus(
         isFinished: played >= rules.rounds,
         standings: standings,
+        unitTotals: totals,
+        higherIsBetter: true,
         roundsLeft: math.max(0, rules.rounds - played),
       ),
       BatakLength.target => GameStatus(
@@ -255,6 +257,8 @@ class BatakGameRules extends GameRules {
             totals.any((total) => total >= rules.target!) &&
             hasSingleLeader(standings),
         standings: standings,
+        unitTotals: totals,
+        higherIsBetter: true,
         target: rules.target,
       ),
     };

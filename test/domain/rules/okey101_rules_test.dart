@@ -303,6 +303,7 @@ void main() {
         (0, 62),
       ]);
       expect(engine.units(pairs), hasLength(4));
+      expect(status.unitTotals, [38, -101, 24, 0]);
     });
 
     test('sonunda en düşükler eşitse birlikte kazanır', () {
@@ -359,5 +360,9 @@ void main() {
         ];
       expect(() => engine.roundInputFromJson(json), throwsFormatException);
     });
+  });
+
+  test('kazanma yönü: en az puan kazanır', () {
+    expect(engine.evaluate(gameOf(const [])).higherIsBetter, isFalse);
   });
 }

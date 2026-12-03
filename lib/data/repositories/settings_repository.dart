@@ -12,6 +12,7 @@ class AppSettingsData {
     this.keepScreenOn = true,
     this.haptics = true,
     this.dealerIndicatorDefault = true,
+    this.editHintShown = false,
   });
 
   final AppThemeMode themeMode;
@@ -21,17 +22,22 @@ class AppSettingsData {
   /// Yeni oyunlarda dağıtıcı göstergesi açık mı (oyun bazında değiştirilir).
   final bool dealerIndicatorDefault;
 
+  /// "Düzeltmek için satıra dokun" ipucu bir kez gösterildi mi.
+  final bool editHintShown;
+
   AppSettingsData copyWith({
     AppThemeMode? themeMode,
     bool? keepScreenOn,
     bool? haptics,
     bool? dealerIndicatorDefault,
+    bool? editHintShown,
   }) => AppSettingsData(
     themeMode: themeMode ?? this.themeMode,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
     haptics: haptics ?? this.haptics,
     dealerIndicatorDefault:
         dealerIndicatorDefault ?? this.dealerIndicatorDefault,
+    editHintShown: editHintShown ?? this.editHintShown,
   );
 }
 
@@ -61,6 +67,7 @@ class SettingsRepository {
           keepScreenOn: Value(settings.keepScreenOn),
           haptics: Value(settings.haptics),
           dealerIndicatorDefault: Value(settings.dealerIndicatorDefault),
+          editHintShown: Value(settings.editHintShown),
         ),
       );
 
@@ -74,6 +81,7 @@ class SettingsRepository {
       keepScreenOn: row.keepScreenOn,
       haptics: row.haptics,
       dealerIndicatorDefault: row.dealerIndicatorDefault,
+      editHintShown: row.editHintShown,
     );
   }
 }

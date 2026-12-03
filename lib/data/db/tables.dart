@@ -114,6 +114,10 @@ class AppSettings extends Table {
   BoolColumn get dealerIndicatorDefault =>
       boolean().withDefault(const Constant(true))();
 
+  /// "Düzeltmek için satıra dokun" ipucu gösterildi mi (v2).
+  BoolColumn get editHintShown =>
+      boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
