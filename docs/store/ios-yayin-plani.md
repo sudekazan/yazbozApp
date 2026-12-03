@@ -15,7 +15,9 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 
 - [x] **2.1 İletişim e-postası** (2026-12-03). Gizlilik politikasına yazıldı.
 - [x] **2.2 Destek sayfası** (2026-12-03). `docs/store/destek.html` hazırlandı: uygulama ne yapar, iletişim, sık sorulanlar. Gizlilik sayfasına `gizlilik-politikasi.html` adıyla bağlantı veriyor.
-- [ ] **2.3 İki sayfayı yayına al** (Sude). İki dosyayı sunucunda aynı klasöre koy (destek sayfası gizlilik sayfasına bu şekilde bağlanıyor), iki adresi tarayıcıda aç ve çalıştığını gör. Adresleri not al: 4. adımda lazım.
+- [x] **2.3 Sayfalar yayında** (2026-12-03). GitHub Pages, `main` dalı `docs` klasörü:
+  - Gizlilik: https://sudekazan.github.io/yazbozApp/store/gizlilik-politikasi.html
+  - Destek: https://sudekazan.github.io/yazbozApp/store/destek.html
 
 ## 3. Gerçek iPhone'da son deneme
 
@@ -35,7 +37,7 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 `docs/store/app-store-tr.md` taslağını açıp oradan kopyala. Önce taslağı onayla ya da değiştirmesini iste.
 
 - [ ] **4.1 Metinler:** alt başlık, tanıtım metni, açıklama, anahtar kelimeler. Not: kayıttaki ad "Yazboz - Skor Defteri" olduğu için alt başlıktaki "skor defteri" tekrar oluyor. Alt başlığı değiştirmek istersen Claude yeni öneri yazar.
-- [ ] **4.2 Adresler:** destek adresi ve gizlilik politikası adresi (2.3'ten).
+- [ ] **4.2 Adresler:** destek ve gizlilik politikası adresleri (2.3'teki iki bağlantı).
 - [ ] **4.3 Kategori:** taslakta birincil Araçlar, ikincil Eğlence öneriliyor.
 - [ ] **4.4 Telif satırı:** ör. "2026 Ad Soyad".
 - [ ] **4.5 Uygulama Gizliliği (App Privacy):** "Veri toplanmıyor" seç ve yayımla.
@@ -49,7 +51,7 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 
 - [ ] **5.1** `dart format .`, `flutter analyze`, tam test (`flutter test -r failures-only`).
 - [ ] **5.2** 1. ve 2. adımdaki değişiklikleri commit et.
-- [ ] **5.3** Push et, PR #7'yi (`ux-iyilestirme` → `main`) birleştir. Açık eski PR #5 de bu dalın içinde; birleşince kapatılabilir.
+- [x] **5.3** (2026-12-03) Push edildi, PR #7 (`ux-iyilestirme` → `main`) birleştirildi; PR #5 de onunla birleşmiş sayıldı. Bundan sonraki işler `main` üzerinde.
 
 ## 6. Derle ve yükle
 
