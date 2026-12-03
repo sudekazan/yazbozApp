@@ -14,8 +14,8 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 ## 2. Web sayfaları (App Store Connect ikisini de zorunlu istiyor)
 
 - [x] **2.1 İletişim e-postası** (2026-12-03). Gizlilik politikasına yazıldı.
-- [ ] **2.2 Destek sayfası** (Claude hazırlar, Sude onaylar). Gizlilik sayfasıyla aynı görünümde kısa bir `destek.html`: uygulama ne yapar, sık sorulanlar (veriler nerede, telefon değişince ne olur), iletişim e-postası.
-- [ ] **2.3 İki sayfayı yayına al** (Sude). Kendi sunucuna koy, iki adresi tarayıcıda aç ve çalıştığını gör. Adresleri not al: 4. adımda lazım.
+- [x] **2.2 Destek sayfası** (2026-12-03). `docs/store/destek.html` hazırlandı: uygulama ne yapar, iletişim, sık sorulanlar. Gizlilik sayfasına `gizlilik-politikasi.html` adıyla bağlantı veriyor.
+- [ ] **2.3 İki sayfayı yayına al** (Sude). İki dosyayı sunucunda aynı klasöre koy (destek sayfası gizlilik sayfasına bu şekilde bağlanıyor), iki adresi tarayıcıda aç ve çalıştığını gör. Adresleri not al: 4. adımda lazım.
 
 ## 3. Gerçek iPhone'da son deneme
 
