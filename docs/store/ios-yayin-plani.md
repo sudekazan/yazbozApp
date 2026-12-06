@@ -1,6 +1,6 @@
 # iOS yayın planı (Yazboz 1.0.0)
 
-Durum (2026-12-06): App Store Connect bilgileri doldu (4.5 Uygulama Gizliliği hariç), build 1 yüklendi; `flutter analyze` temiz, 520 test geçti. App Store Connect'te kayıt var ("Yazboz - Skor Defteri", 6840089235), 6 ekran görüntüsü yüklü. Android bu planın dışında.
+Durum (2026-12-06): App Store Connect bilgileri doldu, header ve arama görselleri yüklendi, build 1 yüklendi; `flutter analyze` temiz, 520 test geçti. App Store Connect'te kayıt var ("Yazboz - Skor Defteri", 6840089235), 6 ekran görüntüsü yüklü. Android bu planın dışında.
 
 Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için yeni bir oturumda "iOS yayın planında N. adımı yap" demen yeter.
 
@@ -40,7 +40,7 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 - [x] **4.2 Adresler** (2026-12-06, Claude API ile). 2.3'teki iki bağlantı.
 - [x] **4.3 Kategori** (2026-12-06, Claude API ile). Birincil Araçlar, ikincil Eğlence.
 - [x] **4.4 Telif satırı** (2026-12-06, Claude API ile). Tarifly'deki gibi. Üçüncü taraf içerik beyanı: kullanmıyor.
-- [ ] **4.5 Uygulama Gizliliği (App Privacy)** (Sude, API'de yok): "Veri toplanmıyor" seç ve yayımla.
+- [x] **4.5 Uygulama Gizliliği** (2026-12-06, Sude onayıyla tarayıcıdan). "Veri Toplanmıyor" yayımlandı.
 - [x] **4.6 Yaş derecelendirmesi** (2026-12-06, Claude API ile). Her soruya "yok/hayır"; sonuç 4+.
 - [x] **4.7 Fiyat ve bulunabilirlik** (2026-12-06, Claude API ile). Ücretsiz; Çin hariç 174 ülke (Çin ICP kayıt numarası ister), yeni ülkelere otomatik açılır.
 - [x] **4.8 İnceleme bilgileri** (2026-12-06, Claude API ile). İletişim bilgileri Tarifly'den kopyalandı, giriş gerekmiyor, İngilizce not: internetsiz, hesapsız, veri cihazda, kumar simülasyonu değil.
