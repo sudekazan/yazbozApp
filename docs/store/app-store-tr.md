@@ -1,6 +1,6 @@
 # App Store metinleri (Türkçe, taslak)
 
-Durum: taslak, Sude'nin onayını bekliyor. Karakter sınırları App Store Connect'in sınırlarıdır.
+Durum (2026-12-06): Sude onayladı, App Store Connect'e yazıldı. Karakter sınırları App Store Connect'in sınırlarıdır.
 
 ## Ad (en fazla 30)
 
@@ -12,7 +12,9 @@ Ad başkası tarafından alınmışsa yedekler:
 
 ## Alt başlık (en fazla 30)
 
-Okey, 101, Tavla skor defteri
+Okey, 101, Batak, Pişti, Tavla
+
+Kayıttaki ad "Yazboz - Skor Defteri" olduğu için alt başlıkta "skor defteri" tekrar edilmedi.
 
 ## Tanıtım metni (en fazla 170)
 
@@ -53,9 +55,9 @@ Açık ve koyu tema, oyun sırasında ekranı açık tutma ve dokunuşlarda titr
 
 Ad ve alt başlıktaki kelimeler tekrar yazılmaz; App Store onları zaten arar.
 
-batak,pişti,puan,hesap,çetele,kart,oyun,eşli,ihale,kağıt,masa,sayaç
+puan,hesap,hesaplama,tutma,çetele,kart,oyun,eşli,ihale,kağıt,masa,sayaç,tablo
 
-## Kategori önerisi
+## Kategori
 
 - Birincil: Araçlar
 - İkincil: Eğlence

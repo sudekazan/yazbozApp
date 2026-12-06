@@ -1,6 +1,6 @@
 # iOS yayın planı (Yazboz 1.0.0)
 
-Durum (2026-12-03): kod hazır, `flutter analyze` temiz, 520 test geçti, `flutter build ipa` yerelde çalıştı. App Store Connect'te kayıt var ("Yazboz - Skor Defteri", 6840089235), 6 ekran görüntüsü yüklü. Android bu planın dışında.
+Durum (2026-12-06): App Store Connect bilgileri doldu (4.5 Uygulama Gizliliği hariç), build 1 yüklendi; `flutter analyze` temiz, 520 test geçti. App Store Connect'te kayıt var ("Yazboz - Skor Defteri", 6840089235), 6 ekran görüntüsü yüklü. Android bu planın dışında.
 
 Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için yeni bir oturumda "iOS yayın planında N. adımı yap" demen yeter.
 
@@ -36,27 +36,27 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 
 `docs/store/app-store-tr.md` taslağını açıp oradan kopyala. Önce taslağı onayla ya da değiştirmesini iste.
 
-- [ ] **4.1 Metinler:** alt başlık, tanıtım metni, açıklama, anahtar kelimeler. Not: kayıttaki ad "Yazboz - Skor Defteri" olduğu için alt başlıktaki "skor defteri" tekrar oluyor. Alt başlığı değiştirmek istersen Claude yeni öneri yazar.
-- [ ] **4.2 Adresler:** destek ve gizlilik politikası adresleri (2.3'teki iki bağlantı).
-- [ ] **4.3 Kategori:** taslakta birincil Araçlar, ikincil Eğlence öneriliyor.
-- [ ] **4.4 Telif satırı:** ör. "2026 Ad Soyad".
-- [ ] **4.5 Uygulama Gizliliği (App Privacy):** "Veri toplanmıyor" seç ve yayımla.
-- [ ] **4.6 Yaş derecelendirmesi:** anketi doldur. Uygulama kumar simüle etmiyor, sadece puan tutuyor; sorulara buna göre cevap ver.
-- [ ] **4.7 Fiyat ve bulunabilirlik:** fiyatı ve hangi ülkelerde satılacağını seç.
-- [ ] **4.8 İnceleme bilgileri (App Review):** iletişim adı, telefon, e-posta. "Giriş gerekli" kapalı (hesap yok). Nota şunu yazabilirsin: "Uygulama internete bağlanmaz, hesap gerektirmez; tüm veriler cihazda kalır."
-- [ ] **4.9 Sürüm yayınlama şekli:** onaydan sonra otomatik mi, elle mi yayınlansın, seç.
+- [x] **4.1 Metinler** (2026-12-06, Claude API ile). `app-store-tr.md`'deki açıklama ve tanıtım metni; alt başlık "Okey, 101, Batak, Pişti, Tavla", anahtar kelimeler buna göre güncellendi.
+- [x] **4.2 Adresler** (2026-12-06, Claude API ile). 2.3'teki iki bağlantı.
+- [x] **4.3 Kategori** (2026-12-06, Claude API ile). Birincil Araçlar, ikincil Eğlence.
+- [x] **4.4 Telif satırı** (2026-12-06, Claude API ile). Tarifly'deki gibi. Üçüncü taraf içerik beyanı: kullanmıyor.
+- [ ] **4.5 Uygulama Gizliliği (App Privacy)** (Sude, API'de yok): "Veri toplanmıyor" seç ve yayımla.
+- [x] **4.6 Yaş derecelendirmesi** (2026-12-06, Claude API ile). Her soruya "yok/hayır"; sonuç 4+.
+- [x] **4.7 Fiyat ve bulunabilirlik** (2026-12-06, Claude API ile). Ücretsiz; Çin hariç 174 ülke (Çin ICP kayıt numarası ister), yeni ülkelere otomatik açılır.
+- [x] **4.8 İnceleme bilgileri** (2026-12-06, Claude API ile). İletişim bilgileri Tarifly'den kopyalandı, giriş gerekmiyor, İngilizce not: internetsiz, hesapsız, veri cihazda, kumar simülasyonu değil.
+- [x] **4.9 Sürüm yayınlama şekli** (2026-12-06). Onaylanınca otomatik.
 - [ ] **4.10 Ekran görüntülerine son bakış:** 6 görsel yüklü. İstersen 101 görselini yenile (2. ve 3. elde kimse bitirmemiş görünüyor).
 
 ## 5. Kodu toparla (Claude, Sude onaylayınca)
 
-- [ ] **5.1** `dart format .`, `flutter analyze`, tam test (`flutter test -r failures-only`).
+- [x] **5.1** (2026-12-06) `dart format .` değişiklik yok, `flutter analyze` temiz, 520 test geçti.
 - [ ] **5.2** 1. ve 2. adımdaki değişiklikleri commit et.
 - [x] **5.3** (2026-12-03) Push edildi, PR #7 (`ux-iyilestirme` → `main`) birleştirildi; PR #5 de onunla birleşmiş sayıldı. Bundan sonraki işler `main` üzerinde.
 
 ## 6. Derle ve yükle
 
-- [ ] **6.1 IPA derle** (Claude): `flutter build ipa`. Sürüm 1.0.0, build numarası 1 (ilk yükleme için uygun).
-- [ ] **6.2 Yükle** (Sude onaylar). İki yol var:
+- [x] **6.1 IPA derle** (2026-12-06): `flutter build ipa`. Sürüm 1.0.0, build numarası 1 (ilk yükleme için uygun).
+- [x] **6.2 Yükle** (2026-12-06, Sude onayıyla `xcrun altool` ile; tek uyarı: Nisan 2027'den sonra Xcode 27 gerekecek). İki yol var:
   - Transporter uygulaması: `build/ios/ipa/Yazboz.ipa` dosyasını sürükle bırak.
   - Ya da Claude, Team API anahtarıyla `xcrun altool` ile yükler.
 - [ ] **6.3 İşlenmesini bekle** (Sude). 10-30 dakika sürer. Apple'dan "ITMS-…" ile başlayan bir uyarı e-postası gelirse Claude'a göster.
