@@ -50,7 +50,7 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 ## 5. Kodu toparla (Claude, Sude onaylayınca)
 
 - [x] **5.1** (2026-12-06) `dart format .` değişiklik yok, `flutter analyze` temiz, 520 test geçti.
-- [ ] **5.2** 1. ve 2. adımdaki değişiklikleri commit et.
+- [x] **5.2** (2026-12-03) 1. ve 2. adımdaki değişiklikler commit edildi.
 - [x] **5.3** (2026-12-03) Push edildi, PR #7 (`ux-iyilestirme` → `main`) birleştirildi; PR #5 de onunla birleşmiş sayıldı. Bundan sonraki işler `main` üzerinde.
 
 ## 6. Derle ve yükle
@@ -59,16 +59,16 @@ Her adımın yanında kimin yapacağı yazıyor. "Claude" olan adımlar için ye
 - [x] **6.2 Yükle** (2026-12-06, Sude onayıyla `xcrun altool` ile; tek uyarı: Nisan 2027'den sonra Xcode 27 gerekecek). İki yol var:
   - Transporter uygulaması: `build/ios/ipa/Yazboz.ipa` dosyasını sürükle bırak.
   - Ya da Claude, Team API anahtarıyla `xcrun altool` ile yükler.
-- [ ] **6.3 İşlenmesini bekle** (Sude). 10-30 dakika sürer. Apple'dan "ITMS-…" ile başlayan bir uyarı e-postası gelirse Claude'a göster.
+- [x] **6.3 İşlenmesini bekle** (2026-12-11, API ile bakıldı: işlendi, App Store'a uygun). 10-30 dakika sürer. Apple'dan "ITMS-…" ile başlayan bir uyarı e-postası gelirse Claude'a göster.
 
 ## 7. TestFlight ile son kontrol (Sude)
 
-- [ ] **7.1** App Store Connect > TestFlight'ta build görünsün, kendini iç test kullanıcısı olarak ekle.
-- [ ] **7.2** iPhone'a TestFlight uygulamasıyla kur; bir oyunu baştan sona oyna. Bu, mağazadaki halinin aynısı.
+- [x] **7.1** (2026-12-11) App Store Connect > TestFlight'ta build görünsün, kendini iç test kullanıcısı olarak ekle.
+- [x] **7.2** (2026-12-11, Sude denedi, sorun yok) iPhone'a TestFlight uygulamasıyla kur; bir oyunu baştan sona oyna. Bu, mağazadaki halinin aynısı.
 
 ## 8. İncelemeye gönder (Sude)
 
-- [ ] **8.1** Sürüm 1.0 sayfasında "Build" bölümüne 7'deki build'i ekle.
+- [x] **8.1** (2026-12-11, Claude API ile; şifreleme beyanı Info.plist'ten "yok") Sürüm 1.0 sayfasında "Build" bölümüne 7'deki build'i ekle.
 - [ ] **8.2** Eksik alan uyarısı kalmadığını gör, "İncelemeye Gönder"e bas.
 - [ ] **8.3** Ret gelirse ret metnini Claude'a göster; düzeltme yapılınca build numarası 2 olur, 6. adımdan devam edilir.
 
