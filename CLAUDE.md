@@ -7,7 +7,8 @@ Temel ilke: sadelik ve hız. Masada puan girişi 2-3 dokunuşu geçmemeli.
 Ayrıntılar bu dosyada yok, gerektiğinde oku:
 - `docs/plan.md`: mimari, domain modeli, şablon kuralları, veritabanı şeması, ekran akışı, paketler, CI ve güvenlik.
 - `docs/ilk-talimat.md`: ilk yazılan uzun talimat (arşiv). Plan'la çelişirse plan geçerli.
-- `README.md`: kurulum, build ve release komutları.
+- `README.md`: projenin tanıtımı, kurulum ve testler (en fazla iki ekran).
+- `docs/surum.md`: Android imzası, release build komutları ve izin kontrolü.
 
 Kapsam dışı (şimdilik yapma): bulut senkronizasyonu, hesap sistemi, reklam, istatistik ekranı, çoklu cihaz.
 

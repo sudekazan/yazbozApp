@@ -197,7 +197,7 @@ Eklemeyeceklerim: google_fonts (sistem fontu yeterli, çevrimdışı), shared_pr
 - Platformlar: sadece iOS ve Android. iOS deployment target 15.0 (Taşbaz gibi).
 - CI (`.github/workflows/ci.yml`, her push ve PR): format kontrolü, analyze, test, gitleaks, osv-scanner ve release APK'da `INTERNET` izni kontrolü. Action'lar commit SHA'sıyla sabitlenir, `permissions: contents: read`.
 - Dependabot: pub + github-actions, haftalık.
-- Release komutu (`--obfuscate --split-debug-info`) README'ye yazılır.
+- Release komutu (`--obfuscate --split-debug-info`) `docs/surum.md` dosyasında.
 - Her commit öncesi: `dart format .`, `flutter analyze`, `flutter test`, `git status`, `git diff --staged`.
 - Her aşamanın sonunda talimat gereği `git push` yapılır ve kısa özet verilir.
 
