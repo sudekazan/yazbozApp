@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:yazboz/core/router/app_router.dart';
 import 'package:yazboz/data/db/app_database.dart';
 
@@ -34,6 +35,41 @@ void main() {
     await tester.tap(settings);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Ayarlar'), findsOneWidget);
+  });
+
+  // go_router geçişi `material_ui`'daki MaterialApp'e bakarak seçer; uygulama
+  // başka bir MaterialApp kullanırsa ekranlar animasyonsuz açılır.
+  testApp('Ekranlar standart geçiş animasyonuyla açılır', (tester, db) async {
+    await openApp(tester, db);
+    await tester.tap(find.byTooltip('Ayarlar'));
+    await tester.pumpAndSettle();
+    final route = ModalRoute.of(
+      tester.element(find.widgetWithText(AppBar, 'Ayarlar')),
+    )!;
+    expect(route.settings, isA<MaterialPage<void>>());
+    expect(route.transitionDuration, greaterThan(Duration.zero));
+    // Hazır metinler de material_ui'den gelir; Türkçe kalmalı.
+    expect(find.byTooltip('Geri'), findsOneWidget);
+  });
+
+  testApp('iPhone\'da sol kenardan kaydırınca önceki ekrana dönülür', (
+    tester,
+    db,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      await openApp(tester, db);
+      await tester.tap(find.byTooltip('Ayarlar'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, 'Ayarlar'), findsOneWidget);
+
+      await tester.dragFrom(const Offset(5, 400), const Offset(300, 0));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, 'Ayarlar'), findsNothing);
+      expect(find.text('Yeni Oyun Kur'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 
   final screens = {

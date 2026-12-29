@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Yazı ölçeği. Sistem fontu kullanılır (iOS'ta SF Pro, Android'de Roboto),
 /// sadece iki ağırlık var: [regular] ve [semibold].
