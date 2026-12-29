@@ -2,6 +2,8 @@
 
 Tarih: 2026-11-08. Kapsam: ekranların tamamı bitmiş hali (ana sayfa, oyun seçimi, kurulum, skor tablosu, 6 şablonun el girişi, oyun sonu, ayarlar). Bu belge neyin kontrol edildiğini ve sonucunu yazar; kontrol edilmeyen yerler ayrıca belirtilmiştir.
 
+Güncelleme: 2026-12-29. Release APK izinleri artık CI'da denetleniyor; ilgili satırlar CI sonucuna göre düzeltildi. Diğer bölümler 2026-11-08 denetimindeki halidir.
+
 ## 1. Güvenlik
 
 | Kontrol | Nasıl bakıldı | Sonuç |
@@ -10,6 +12,7 @@ Tarih: 2026-11-08. Kapsam: ekranların tamamı bitmiş hali (ana sayfa, oyun se�
 | Gizli dosyaların git'te olmaması | `.gitignore` kalıpları ve `git ls-files` ile `key.properties`, `*.jks`, `*.keystore`, `.env`, `google-services`, `*.p8` arandı | Hiçbiri izlenmiyor; kalıpların hepsi `.gitignore`'da |
 | Ham SQL ve string birleştirme | `customSelect`, `customStatement`, `rawQuery`, `execute` arandı | Yalnızca iki sabit ifade var (`SELECT 1` değişim izleme, `PRAGMA foreign_keys = ON`). Kullanıcı girdisi SQL'e girmiyor; sorgular drift'in tip güvenli API'siyle |
 | Ağ erişimi | `lib` içinde `http://` ve `https://` arandı; Android manifesti ve iOS `Info.plist` okundu | Kodda adres yok. Ana manifestte `INTERNET` yok (yalnızca debug ve profile manifestlerinde, Flutter'ın varsayılanı). `usesCleartextTraffic="false"` |
+| Release APK izinleri | CI her push ve PR'da release APK derleyip `scripts/check_release_permissions.sh` çalıştırıyor ([2026-12-12 sonucu](https://github.com/sudekazan/yazbozApp/actions/runs/48988939890)) | Geçti. `INTERNET`, kamera, konum ve benzeri yasaklı izin yok, şifresiz trafik kapalı. APK'daki tek izin, uygulamanın kendi içinde kullandığı `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` |
 | Girdi doğrulama | `validation.dart` ve motor testleri | Oyuncu adı ≤ 20, grup adı ≤ 30 karakter (emoji dahil sayılır), puan ±99.999, sayaçlar negatif olamaz; geçersiz girdi çökertmez, hata çözüm söyler. El girişinde alanlar zaten en fazla 5 basamak alıyor |
 | Günlükleme | `print` ve `debugPrint` arandı | Kullanımı yok; kişisel veri günlüğe yazılmıyor |
 | Geçici dosya (tablo paylaşma) | Kod incelendi, testle doğrulandı | Görsel geçici dizine yazılıyor, paylaşım bitince `finally` ile siliniyor |
@@ -20,11 +23,10 @@ Tarih: 2026-11-08. Kapsam: ekranların tamamı bitmiş hali (ana sayfa, oyun se�
 ### Bulgular
 
 1. **Android otomatik yedekleme (kapatıldı, 2026-11-08).** `android:allowBackup` yazılmamıştı; Android'de varsayılanı açık olduğu için oyun verileri Google yedeğine gidebilirdi. Uygulamanın vaadi "tüm veriler cihazda kalır" olduğundan Sude'nin kararıyla `allowBackup="false"` yapıldı. Sonucu: telefon değişince oyun geçmişi yedekten gelmez.
-2. **`WAKE_LOCK` izni.** `wakelock_plus` Android manifestine `WAKE_LOCK` ekleyebilir. Bu zararsız bir izin ve `INTERNET` kuralını bozmaz, ama `scripts/check_release_permissions.sh` yasak listesinde olmayan her izni görmek için çıktısına bakılmalı.
+2. **`WAKE_LOCK` izni (kapandı, 2026-12-29).** `wakelock_plus` paketinin Android manifestine `WAKE_LOCK` ekleyebileceği düşünülmüştü. CI'ın derlediği release APK'da bu izin yok.
 
 ### Kontrol edilmeyenler
 
-- **Release APK izinleri:** `scripts/check_release_permissions.sh` çalıştırılamadı. Release APK derlemesi bu oturumda tamamlanmadı (ilk Gradle derlemesi çok uzun sürdü; ayrıca `JAVA_HOME` ayarlı değildi, `/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home` ile denendi). Yukarıdaki izin sonuçları kaynak manifestlerden, derlenmiş APK'dan değil.
 - **gitleaks ve osv-scanner yerelde yok.** Bu iki tarama yalnızca CI'da çalışıyor; yerelde elle arama yapıldı.
 - **iOS izinleri:** `Info.plist`'te kullanım açıklaması isteyen bir izin eklenmedi (kamera, konum, fotoğraf yok); paylaşma menüsü izin istemiyor.
 
