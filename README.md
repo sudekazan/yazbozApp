@@ -1,15 +1,36 @@
 # Yazboz
 
-Masa ve kart oyunları için dijital yazboz (skor tutma) uygulaması. Serbest, Okey, 101 Okey, Tavla, Pişti ve Batak şablonları; puanları kurallara göre uygulama hesaplar. İnternet, hesap ya da reklam yok; tüm veriler cihazda kalır.
+Okey, 101 Okey, Batak, Pişti, Tavla ve serbest oyunlarda skoru kâğıt kalem yerine telefonda tutan, puanı kurallara göre kendisi hesaplayan Flutter uygulaması.
 
-Platformlar: iOS ve Android (Flutter).
+**Durum:** iPhone sürümü (1.0) [App Store'da](https://apps.apple.com/tr/app/yazboz-skor-defteri/id6840089235). Android sürümü mağazada değil. İnternet, hesap ve reklam yok; veriler cihazda kalır.
 
-## Gereksinimler
+<p>
+  <img src="docs/store/ekran-goruntuleri/02-oyunlar.png" width="200" alt="Oyun seçimi ekranı: Serbest, Okey, 101 Okey, Tavla, Pişti ve Batak">
+  <img src="docs/store/ekran-goruntuleri/01-skor-tablosu.png" width="200" alt="Dört oyunculu eşli 101 Okey skor tablosu">
+  <img src="docs/store/ekran-goruntuleri/04-oyun-sonu.png" width="200" alt="Oyun sonu ekranı: kazanan takım ve final sıralaması">
+</p>
 
-- Flutter 3.47 (stable), Dart 3.13
-- Android için JDK 17, iOS için Xcode
+## Mimari
 
-## Geliştirme
+```mermaid
+flowchart LR
+  UI["Ekranlar<br/>lib/features"] --> Repo["Kayıt katmanı<br/>lib/data/repositories"]
+  Repo --> Rules["Puan motoru, saf Dart<br/>lib/domain/rules"]
+  UI --> Rules
+  Repo --> DB[("SQLite, drift<br/>lib/data/db")]
+```
+
+Puan motoru ekranlardan ve veritabanından habersizdir; her oyunun kuralı ayrı dosyadadır. Durum yönetimi Riverpod, gezinme go_router ile. Ayrıntı: [docs/plan.md](docs/plan.md).
+
+## Üç zor karar
+
+1. **Toplam değil, ham girdi saklanır.** Her elde ne girildiyse (kim bitirdi, nasıl bitirdi, kaç taş kaldı) hesaplanan el puanıyla birlikte kaydedilir; oyun toplamı hiç kaydedilmez, ellerden hesaplanır. Böylece yanlış girilen bir el açılıp düzeltilebilir ve puanı kurallarla yeniden hesaplanır. Bedeli: her oyunun girdi biçimini ayrıca tanımlamak gerekir. ([tables.dart](lib/data/db/tables.dart))
+2. **Geri alma veritabanında durur.** El ekleme, düzenleme, silme, oyuncu ve dağıtıcı değişikliği, tersine çevirecek bilgiyle aynı işlem (transaction) içinde kaydedilir; ikisi birlikte yazılır ya da hiç yazılmaz. Uygulama kapansa da kayıt kalır. Oyun başına son 50 işlem tutulur, bozuk kayıt uygulamayı çökertmez. ([game_repository.dart](lib/data/repositories/game_repository.dart))
+3. **Veritabanı geçişi test edilir.** Veriler yalnızca cihazda olduğu için bozuk bir güncelleme skorları silebilir. Her şema sürümünün dökümü repodadır; test, eski sürümle veritabanı kurup güncel sürüme geçirir, oyunların ve ayarların korunduğunu doğrular. ([migration_test.dart](test/drift/app_database/migration_test.dart))
+
+## Kurulum
+
+Flutter 3.47 (stable) gerekir; Android için JDK 17, iOS için Xcode.
 
 ```bash
 flutter pub get
@@ -17,46 +38,24 @@ dart run build_runner build
 flutter run
 ```
 
-Veritabanı tablolarını (`lib/data/db/tables.dart`) değiştirdikten sonra `dart run build_runner build` tekrar çalıştırılmalı. Üretilen `*.g.dart` dosyaları repoya girmez.
+Üretilen `*.g.dart` dosyaları repoya girmez; `lib/data/db/tables.dart` değişince `build_runner` yeniden çalıştırılır. Mağaza build'i: [docs/surum.md](docs/surum.md).
 
-Her değişiklikten sonra:
+## Testler
 
 ```bash
-dart format .
 flutter analyze
 flutter test
 ```
 
-Proje kuralları ve verilen kararlar `CLAUDE.md` dosyasında, mimari ve veri modeli `docs/plan.md` dosyasında.
+Puan motorları, veritabanı, geçişler ve ekranlar test edilir. CI her push ve PR'da biçim, analiz ve testlerin yanında gizli bilgi (gitleaks), bilinen açık (osv-scanner) ve release APK izin kontrolünü çalıştırır. Denetim notları: [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
 
-## Release
+## Bilinen sınırlar
 
-### Android imzası
+- Android sürümü CI'da derleniyor ama gerçek cihazda denenmedi.
+- Cihazlar arası eşitleme yok; aynı oyun iki telefondan birlikte tutulamaz.
+- Arayüz yalnızca Türkçe.
+- 101 Okey'de el girerken dört oyuncu satırı aynı anda görünmez, kaydırmak gerekir.
 
-`android/key.properties.example` dosyasını `android/key.properties` adıyla kopyalayıp kendi anahtar bilgilerinle doldur. Bu dosya ve anahtar dosyaları (`*.jks`, `*.keystore`) git'e girmez. `key.properties` yoksa release build debug anahtarıyla imzalanır; bu çıktı mağazaya yüklenemez.
+## Yapay zekâ kullanımı
 
-### Build komutları
-
-Kod karartma (obfuscation) açık, hata ayıklama sembolleri ayrı klasöre yazılır:
-
-```bash
-flutter build appbundle --release --obfuscate --split-debug-info=build/debug-info/android
-```
-
-```bash
-flutter build ipa --release --obfuscate --split-debug-info=build/debug-info/ios
-```
-
-`build/debug-info/` içindeki sembol dosyalarını her sürüm için sakla; çökme kayıtlarını okunur hale getirmek için gerekir. Bu klasör git'e girmez.
-
-### İzin kontrolü
-
-Release APK'da `INTERNET` izni olmamalı. Kontrol için:
-
-```bash
-scripts/check_release_permissions.sh
-```
-
-## Güvenlik
-
-Repo herkese açık. Anahtar, şifre ya da token koda veya repoya eklenmez. CI her push'ta gitleaks ile gizli bilgi, osv-scanner ile bilinen açık taraması yapar.
+Kod, Claude Code ile birlikte yazıldı; commit'lerdeki ortak yazar satırları bunu gösterir. Oyun kuralları, kapsam ve tasarım kararları Sude Kazan'a ait; kararlar [CLAUDE.md](CLAUDE.md) dosyasında tarihleriyle duruyor.
