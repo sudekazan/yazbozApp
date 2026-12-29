@@ -19,7 +19,7 @@ dependencies:
   intl: any
   material_ui: ^1.10.0
   path_provider: ^2.1.6
-  riverpod_annotation: ^4.0.7
+  riverpod_annotation: ^4.0.8
   share_plus: ^13.3.1
   wakelock_plus: ^1.8.2
 
