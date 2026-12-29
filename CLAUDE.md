@@ -81,3 +81,4 @@ scripts/check_release_permissions.sh
 - 2026-11-07: Lint için flutter_lints + ek kurallar; üretilen `*.g.dart` ve l10n dosyaları repoya girmez, CI'da üretilir.
 - 2026-11-07: iOS deployment target 15.0. Release Android build'i `key.properties` yoksa debug anahtarıyla imzalanır (sadece CI için).
 - 2026-11-08: Commit öncesi tüm testler değil, sadece değişen kısmın testleri çalışır (`-r failures-only`); tam test iş bitince bir kez.
+- 2026-12-29: Material bileşenleri `material_ui` paketinden gelir, `package:flutter/material.dart` kullanılmaz; CI'daki Flutter sürümü 3.50.3.

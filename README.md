@@ -30,7 +30,7 @@ Puan motoru ekranlardan ve veritabanından habersizdir; her oyunun kuralı ayrı
 
 ## Kurulum
 
-Flutter 3.47 (stable); Android için JDK 17, iOS için Xcode. Mağaza build'i: [docs/surum.md](docs/surum.md).
+Flutter 3.50 (stable); Android için JDK 17, iOS için Xcode. Mağaza build'i: [docs/surum.md](docs/surum.md).
 
 ```bash
 flutter pub get

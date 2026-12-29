@@ -178,6 +178,7 @@ abstract class GameRules {
 | riverpod_generator, build_runner (dev) | Riverpod ve drift kod üretimi | dash-overflow.net, tools.dart.dev |
 | drift, drift_flutter, drift_dev (dev) | Yerel SQLite; drift_flutter iOS/Android'de veritabanını açar | simonbinder.eu |
 | go_router | Navigasyon | flutter.dev |
+| material_ui | Material bileşenleri; Flutter bunları `material.dart`'tan bu pakete taşıdı, go_router da ekran geçişini buna bakarak seçer | flutter.dev |
 | wakelock_plus | Oyun ekranında ekranı açık tutma | fluttercommunity.dev |
 | share_plus | Tabloyu paylaşma | fluttercommunity.dev |
 | path_provider | Paylaşılacak görseli geçici dizine yazmak | flutter.dev |
